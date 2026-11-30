@@ -19,7 +19,7 @@ from datetime import date
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from ttana_format import lade_konfiguration, pruefe
-import steuerseite, cup_baum
+import steuerseite, cup_baum, archiv_seite
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 WTAG = ['Mo.', 'Di.', 'Mi.', 'Do.', 'Fr.', 'Sa.', 'So.']
@@ -236,7 +236,8 @@ def tabelle_html(kopf, zeilen):
 
 
 # ------------------------------------------------------------------ Seite
-def bauen(bid, konf, k_saison, daten, vorlage, alle_bewerbe):
+def bauen(bid, konf, k_saison, daten, vorlage, alle_bewerbe, archiv=None, archiv_stand=None):
+    """archiv: Liste (datei, label) für S11; archiv_stand: Text wie 'DG1 R3' wenn die Seite eine Archivseite ist."""
     verband = k_saison['verbaende'][konf['verband']]
     punkte = verband['punkte']
     F = daten['fokus']
@@ -418,8 +419,14 @@ def bauen(bid, konf, k_saison, daten, vorlage, alle_bewerbe):
   </table>
   <div class="hinweis">Einzel {es}:{en} · Doppel {dbl[0]}:{dbl[1]}{kontrolle}</div>'''))
 
-    # S11 Archiv (folgt)
-    teile.append(sektion('s11', 'ARC · Archiv', '  <p class="leer">Das Archiv je Runde wird im nächsten Schritt aus denselben Daten erzeugt.</p>'))
+    # S11 Archiv
+    if archiv:
+        links = ' '.join(f'<a href="{d}" class="sec-btn" style="display:inline-block;margin:2px">{e(l)}</a>' for d, l in archiv)
+        inhalt = (f'  <p class="leer" style="margin-bottom:6px">Eingefrorener Stand nach jeder Runde. '
+                  f'<a href="archiv.html#{bid}" style="color:var(--team-hell)">Alle Archive</a> · <a href="{bid}.html" style="color:var(--team-hell)">LIVE</a></p>\n  <div>{links}</div>')
+    else:
+        inhalt = '  <p class="leer">Noch keine abgeschlossene Runde im Archiv.</p>'
+    teile.append(sektion('s11', 'ARC · Archiv', inhalt))
 
     grund, hell = farbe(konf, verband)
     knoepfe = ''
@@ -434,9 +441,48 @@ def bauen(bid, konf, k_saison, daten, vorlage, alle_bewerbe):
              .replace('__TEAMS__', knoepfe)
              .replace('__SEKTIONEN__', ''.join(f'  <a href="#{sid}" class="sec-btn">{k}</a>\n' for sid, k in SEKTIONEN))
              .replace('__INHALT__', ''.join(teile)))
+    if archiv_stand:
+        seite = seite.replace('<body>\n', '<body>\n' + archiv_banner(f'{T} · Stand nach {archiv_stand}', bid), 1)
     return seite, {'bewerb': bid, 'fokus': F, 'gespielt': len(gespielt), 'punkte': pts, 'spielpunkte': f'{sp[0]}:{sp[1]}',
                    'rang': rang, 'mannschaften': len(tab), 'tabelle': f'{eig["einzel"]} / {eig["punkte"]} P' if eig else '–',
                    'letzte': rd, 'stand': daten['stand']}
+
+
+# ------------------------------------------------------------------ Archiv je Runde
+def archiv_banner(text, bid):
+    return ('<div style="background:#3a2f00;color:#ffd54f;font:600 12px/1.4 Segoe UI,Arial,sans-serif;padding:6px 12px;'
+            'border-bottom:1px solid #6b5a00">ARCHIV · ' + e(text) + ' · eingefroren · '
+            f'<a href="{bid}.html" style="color:#fff">zur LIVE-Seite</a> · <a href="archiv.html#{bid}" style="color:#fff">Archiv</a></div>\n')
+
+
+def archiv_runden(daten, konf):
+    """Runden der Fokus-Mannschaft, die fertig sind, in Spielfolge."""
+    F, cup = daten['fokus'], konf['typ'] == 'cup'
+    aus = []
+    for s in sorted(daten['spiele'], key=lambda s: (s['durchgang'], s['datum'], s['runde'])):
+        if F not in (s['heim'], s['gast']) or s['status'] != 'gespielt' or s['punkteHeim'] is None:
+            continue
+        # fertig = bestätigt und Einzelspiele da (oder kampflos); ohne Einzelspiele erst nach 14 Tagen (z. B. w.o.)
+        alt_genug = (date.today() - date.fromisoformat(s['datum'][:10])).days > 14
+        if not s.get('bestaetigt') or not (s['partien'] or s.get('kampflos') or alt_genug):
+            continue
+        dg, r = s['durchgang'], s['runde']
+        aus.append({'dg': dg, 'r': r, 'datum': s['datum'][:10],
+                    'datei': f'ar_{konf["id"]}_r{r}.html' if cup else f'ar_{konf["id"]}_{dg}-{r}.html',
+                    'label': f'R{r}' if cup else f'{dg}.{r}', 'stand': f'Runde {r}' if cup else f'DG{dg} R{r}'})
+    return aus
+
+
+def schnitt(daten, dg, r, bis):
+    """Kopie der Daten 'nach Runde r von Durchgang dg': Spiele späterer Runden ungespielt, spätere Tabellen weg."""
+    d = json.loads(json.dumps(daten))
+    for s in d['spiele']:
+        if (s['durchgang'], s['runde']) > (dg, r):
+            s.update(status='geplant', punkteHeim=None, punkteGast=None, partien=[], kampflos=None, bestaetigt=False,
+                     aufstellungHeim=[], aufstellungGast=[])
+    d['tabellen'] = [t for t in d['tabellen'] if (t['durchgang'], t['nachRunde']) <= (dg, r)]
+    d['stand'] = bis
+    return d
 
 
 def main():
@@ -448,28 +494,40 @@ def main():
     bewerbe, k_saison = lade_konfiguration(os.path.join(ROOT, 'konfiguration', f'{a.saison}.json'))
     vorlage = open(os.path.join(ROOT, 'vorlagen', 'live.html'), encoding='utf-8').read()
     vorhanden = {b: k for b, k in bewerbe.items() if os.path.exists(os.path.join(ROOT, 'daten', a.saison, f'{b}.json'))}
-    infos, seiten, alle, pruef = {}, {}, {}, {}
+    ziel = os.path.join(ROOT, 'seiten')
+    infos, seiten, alle, pruef, neu_archiv, archive = {}, {}, {}, {}, {}, {}
     for bid in (a.bewerb or vorhanden):
         with open(os.path.join(ROOT, 'daten', a.saison, f'{bid}.json'), encoding='utf-8') as f:
             daten = alle[bid] = json.load(f)
         pruef[bid] = pruefe(daten, bewerbe[bid])
-        seiten[bid], infos[bid] = bauen(bid, bewerbe[bid], k_saison, daten, vorlage, vorhanden)
+        # Archiv: vorhandene Seiten bleiben eingefroren, fehlende fertige Runden werden angelegt
+        runden = archiv_runden(daten, bewerbe[bid])
+        links = []
+        for rd in runden:
+            if not os.path.exists(os.path.join(ziel, rd['datei'])):
+                neu_archiv[rd['datei']] = bauen(bid, bewerbe[bid], k_saison, schnitt(daten, rd['dg'], rd['r'], rd['datum']), vorlage, vorhanden,
+                                                archiv=links + [(rd['datei'], rd['label'])], archiv_stand=rd['stand'])[0]
+            links.append((rd['datei'], rd['label']))
+        archive[bid] = runden
+        seiten[bid], infos[bid] = bauen(bid, bewerbe[bid], k_saison, daten, vorlage, vorhanden, archiv=links)
         i = infos[bid]
         print(f'{bid}: {i["gespielt"]} Spiele, {i["punkte"]} P, Spielpunkte {i["spielpunkte"]}, Rang {i["rang"]}/{i["mannschaften"]}'
               f' · Kontrolle Tabelle {i["tabelle"]} · {i["letzte"]}')
     if not a.ausfuehren:
+        print(f'Archiv: {len(neu_archiv)} neue Rundenseite(n): {", ".join(sorted(neu_archiv)) or "-"}')
         print('TESTMODUS: nichts geschrieben. Mit --ausfuehren schreiben.')
         return
-    ziel = os.path.join(ROOT, 'seiten')
     os.makedirs(ziel, exist_ok=True)
     geaendert = 0
     dateien = {f'{b}.html': s for b, s in seiten.items()}
+    dateien.update(neu_archiv)
     for b in seiten:
         if bewerbe[b]['typ'] == 'cup':
             dateien.update(cup_baum.bauen(alle[b], bewerbe[b], k_saison['saison']))
     if not a.bewerb:
         farben = {b: farbe(bewerbe[b], k_saison['verbaende'][bewerbe[b]['verband']]) for b in infos}
         dateien['index.html'] = steuerseite.bauen(infos, k_saison, bewerbe, alle, pruef, farben)
+        dateien['archiv.html'] = archiv_seite.bauen(archive, k_saison, bewerbe, farben, ziel)
     for name, inhalt in dateien.items():
         pfad = os.path.join(ziel, name)
         if not os.path.exists(pfad) or open(pfad, encoding='utf-8').read() != inhalt:

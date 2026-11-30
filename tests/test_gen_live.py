@@ -89,6 +89,28 @@ class GenLive(unittest.TestCase):
         r1 = [s for s in d["spiele"] if s["runde"] == 1]
         self.assertTrue(all(s["heim"] in teams and s["gast"] in teams for s in r1))
 
+    def test_archiv_schnitt(self):
+        with open(os.path.join(ROOT, "daten", "2026-27", "ugaen1.json"), encoding="utf-8") as f:
+            d = json.load(f)
+        k = self.bewerbe["ugaen1"]
+        runden = G.archiv_runden(d, k)
+        self.assertEqual([r["r"] for r in runden], list(range(1, 10)))
+        # nach Runde 5: 5 Spiele, 10 Punkte, Rang 9 (wie im alten UGÄNAna-Archiv)
+        r5 = runden[4]
+        _, i = G.bauen("ugaen1", k, self.k, G.schnitt(d, r5["dg"], r5["r"], r5["datum"]), self.vorlage, self.bewerbe,
+                       archiv_stand="DG1 R5")
+        self.assertEqual((i["gespielt"], i["punkte"], i["rang"]), (5, 10, 9))
+
+    def test_archiv_alt_ohne_nachnamen(self):
+        # die übernommenen 2025/26-Seiten dürfen keine eigenen Nachnamen mehr im Text haben
+        import glob, re
+        sys.path.insert(0, os.path.join(ROOT, "tools"))
+        import archiv_alt as A
+        for f in glob.glob(os.path.join(ROOT, "seiten", "ar2526_*.html")):
+            s = open(f, encoding="utf-8").read()
+            self.assertIn('content="noindex', s, f)
+            self.assertNotIn("<b>Ort:</b> ", re.sub(r"<b>Ort:</b> (H|A|Heim|Auswärts)<", "", s), f)
+
 
 if __name__ == "__main__":
     unittest.main()

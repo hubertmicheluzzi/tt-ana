@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>TT-Ana · Cup C · Runde 2 · 14.10.2026</title>
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Segoe UI', Arial, sans-serif;
+  background: #0d1117;
+  color: #c9d1d9;
+  font-size: 14px;
+  line-height: 1.5;
+  padding-top: 110px;
+}
+:root {
+  --wttv-1: #1565c0;
+  --wttv-2: #1976d2;
+  --voeb-1: #e65100;
+  --voeb-2: #f57c00;
+  --archiv: #546e7a;
+  --regeln: #c62828;
+  --team: #8e24aa;
+  --team-hell: #ce93d8;
+  --border: #30363d;
+  --bg-card: #161b22;
+  --text-muted: #8b949e;
+  --text-dim: #6e7681;
+  --green: #2ea043;
+  --red: #da3633;
+  --yellow: #d29922;
+}
+#bar1::-webkit-scrollbar{display:none;}
+#bar1 {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  background: #161b22;
+  border-bottom: 1px solid var(--border);
+  padding: 5px 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+}
+#bar1 .title { font-size: 13px; color: #e6edf3; font-weight: 600; white-space: nowrap; margin-right: 4px; }
+#bar1 .sep { color: var(--text-dim); }
+.team-btn {
+  padding: 3px 5px; border-radius: 4px; font-size: 11px; font-weight: 600;
+  text-decoration: none; border: 1px solid transparent; cursor: pointer; white-space: nowrap;
+}
+.btn-team { background: transparent; color: var(--btn-farbe); border-color: var(--btn-farbe); }
+.btn-team.aktiv { background: var(--btn-farbe); color: #fff; }
+.btn-arc { background: transparent; color: #90a4ae; border-color: var(--archiv); }
+.btn-reg { background: transparent; color: #ef9a9a; border-color: var(--regeln); }
+#bar2 {
+  position: fixed; top: 62px; left: 0; right: 0; z-index: 99;
+  background: #0d1117; border-bottom: 2px solid var(--team);
+  padding: 5px 10px; display: flex; align-items: center; gap: 2px;
+  overflow-x: auto; scrollbar-width: none;
+}
+#bar2::-webkit-scrollbar { display: none; }
+.sec-btn {
+  padding: 2px 3px; border-radius: 2px; font-size: 10px; font-weight: 500;
+  text-decoration: none; color: var(--text-muted); border: 1px solid var(--border);
+  white-space: nowrap; flex-shrink: 0;
+}
+.sec-btn.active { background: var(--team); color: #fff; border-color: var(--team); }
+
+.section { border-bottom: 1px solid var(--border); padding: 16px 12px; scroll-margin-top: 96px; }
+.section:last-child { border-bottom: none; }
+.sec-header {
+  font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+  margin-bottom: 10px; padding-bottom: 4px; border-bottom: 1px solid var(--border);
+  color: var(--team-hell);
+}
+table { width: 100%; border-collapse: collapse; }
+th { font-size: 11px; font-weight: 600; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.05em; border-bottom: 1px solid var(--border); padding: 4px 8px; text-align: left; }
+td { padding: 5px 8px; border-bottom: 1px solid #1f2937; font-size: 13px; }
+tr:last-child td { border-bottom: none; }
+tr:hover td { background: #1a2030; }
+.c { text-align: center; } .r { text-align: right; } .num { font-variant-numeric: tabular-nums; }
+.highlight-row td { background: #0d2545; }
+.highlight-row:hover td { background: #102d55; }
+.win { color: #2ea043; font-weight: 600; } .loss { color: #da3633; } .draw { color: #d29922; }
+.badge { display: inline-block; padding: 2px 7px; border-radius: 3px; font-size: 13px; font-weight: 700; font-variant-numeric: tabular-nums; vertical-align: middle; }
+.badge-win  { background: #0d3521; color: #3fb950; border: 1px solid #2ea043; }
+.badge-loss { background: #3d1010; color: #f85149; border: 1px solid #da3633; }
+.badge-draw { background: #3d2c00; color: #e3b341; border: 1px solid #d29922; }
+.result-big { display: flex; align-items: center; gap: 16px; margin-bottom: 10px; flex-wrap: wrap; }
+.result-score { font-size: 32px; font-weight: 700; font-variant-numeric: tabular-nums; color: #e6edf3; }
+.result-meta { font-size: 12px; color: var(--text-muted); }
+.result-comment { font-size: 13px; color: #c9d1d9; line-height: 1.6; }
+.pos-badge { display: inline-block; width: 22px; height: 22px; border-radius: 50%; font-size: 11px; font-weight: 700; text-align: center; line-height: 22px; background: var(--border); color: var(--text-muted); }
+.pos-badge.top3 { background: #1a3a6e; color: #64b5f6; }
+.next-match { background: var(--bg-card); border: 1px solid var(--border); border-radius: 6px; padding: 10px 12px; margin-bottom: 10px; }
+.next-match-title { font-size: 12px; color: var(--text-dim); margin-bottom: 4px; }
+.next-match-info  { font-size: 14px; font-weight: 600; color: #e6edf3; }
+.next-match-sub   { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+.winner { color: #3fb950; font-weight: 600; }
+.arc-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 6px; }
+.arc-link { display: block; padding: 6px 10px; background: var(--bg-card); border: 1px solid var(--border); border-radius: 4px; font-size: 12px; color: var(--text-muted); text-decoration: none; }
+.arc-link:hover { background: #1f2d40; color: #e6edf3; }
+.hinweis { margin-top:6px; font-size:11px; color:var(--text-dim); }
+.auto { }
+.leer { font-size:12px; color:var(--text-dim); }
+@media (max-width: 420px) { td, th { padding: 4px 5px; } .result-score { font-size: 26px; } }
+</style>
+</head>
+<body>
+<div style="background:#3a2f00;color:#ffd54f;font:600 12px/1.4 Segoe UI,Arial,sans-serif;padding:6px 12px;border-bottom:1px solid #6b5a00">ARCHIV · Cup C · Stand nach Runde 2 · eingefroren · <a href="cupc.html" style="color:#fff">zur LIVE-Seite</a> · <a href="archiv.html#cupc" style="color:#fff">Archiv</a></div>
+
+<div id="bar1">
+  <div style="display:flex;align-items:center;gap:6px;"><span class="title"><a href="index.html" style="color:inherit;text-decoration:none;">TT-Ana</a></span><span class="sep">·</span><span style="font-size:11px;color:var(--text-dim)">Datenstand: 14.10.2026</span></div>
+  <div style="display:flex;gap:4px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;max-width:100%;">
+    <a href="w1.html" class="team-btn btn-team" style="--btn-farbe:#1976d2">W1</a>
+    <a href="w2.html" class="team-btn btn-team" style="--btn-farbe:#1976d2">W2</a>
+    <a href="v1.html" class="team-btn btn-team" style="--btn-farbe:#f57c00">V1</a>
+    <a href="v2.html" class="team-btn btn-team" style="--btn-farbe:#f57c00">V2</a>
+    <a href="cupc.html" class="team-btn btn-team aktiv" style="--btn-farbe:#8e24aa">Cup C</a>
+    <a href="ugaen1.html" class="team-btn btn-team" style="--btn-farbe:#00897b">UGÄN1</a>
+    <a href="index.html" class="team-btn btn-arc">Übersicht</a>
+  </div>
+</div>
+
+<div id="bar2">
+  <a href="#s01" class="sec-btn">ERG</a>
+  <a href="#s02" class="sec-btn">LEIS</a>
+  <a href="#s03" class="sec-btn">VERL</a>
+  <a href="#s04" class="sec-btn">STAT</a>
+  <a href="#s05" class="sec-btn">TAB</a>
+  <a href="#s06" class="sec-btn">DEMN</a>
+  <a href="#s07" class="sec-btn">MTX</a>
+  <a href="#s08" class="sec-btn">ANA</a>
+  <a href="#s09" class="sec-btn">GEG</a>
+  <a href="#s10" class="sec-btn">KEN</a>
+  <a href="#s11" class="sec-btn">ARC</a>
+</div>
+
+<section id="s01" class="section">
+  <div class="sec-header">Cup C · WTTV · WTTV-Cup, Bewerb C · Runde 2 · 14.10.2026</div>
+  <div class="result-big"><div>
+    <div class="result-meta">Auswärts · HAK1</div>
+    <div style="display:flex;align-items:center;gap:10px;margin-top:4px"><span class="result-score">4 : 0</span><span class="badge badge-win">S</span></div>
+    <div class="result-meta" style="margin-top:3px">Mi. 14.10.2026 · 19:00 · bestätigt</div>
+  </div></div>
+  <p class="result-comment auto">Auswärtssieg 4:0 bei HAK1 nach zuletzt einer Niederlage. Carsten, Hubert und Johannes holten je einen Punkt. Das Doppel Hubert/Johannes gewann 3:1. Nach 2 Spielen: 1S-0U-1N, 2 Punkte.</p>
+</section>
+<section id="s02" class="section">
+  <div class="sec-header">LEIS · Spielerleistung · Runde 2 · 14.10.2026</div>
+  <div style="overflow-x:auto"><table>
+    <thead><tr><th>Spieler</th><th class="c">E-S</th><th class="c">E-N</th><th class="c">D</th><th>Detail</th></tr></thead>
+    <tbody>
+      <tr><td>Carsten</td><td class="c win">1</td><td class="c loss">0</td><td class="c">–</td><td style="font-size:11px;color:var(--text-muted)">3:0 gg. Eli</td></tr>
+      <tr><td>Hubert</td><td class="c win">1</td><td class="c loss">0</td><td class="c win">1:0</td><td style="font-size:11px;color:var(--text-muted)">3:0 gg. Michael · (D: 3:1)</td></tr>
+      <tr><td>Johannes</td><td class="c win">1</td><td class="c loss">0</td><td class="c win">1:0</td><td style="font-size:11px;color:var(--text-muted)">3:0 gg. Karl · (D: 3:1)</td></tr>
+    </tbody>
+  </table></div>
+  <div class="hinweis">E = Einzel · D = Doppel (Siege:Niederlagen) · Ergebnisse aus Sicht von DOEB1</div>
+</section>
+<section id="s03" class="section">
+  <div class="sec-header">VERL · Saisonverlauf</div>
+  <div style="overflow-x:auto"><table>
+    <thead><tr><th>Runde</th><th>Datum</th><th>H/A</th><th>Gegner</th><th class="c">Erg</th><th class="c">MP</th><th class="c">P</th></tr></thead>
+    <tbody>
+      <tr><td>R1</td><td>16.09.</td><td>A</td><td>LSV2</td><td class="c"><span class="badge badge-loss">1:4</span></td><td class="c loss">N</td><td class="c num">0</td></tr>
+      <tr><td>R2</td><td>14.10.</td><td>A</td><td>HAK1</td><td class="c"><span class="badge badge-win">4:0</span></td><td class="c win">S</td><td class="c num">2</td></tr>
+    </tbody>
+  </table></div>
+  <div class="hinweis">Sp 2 · S 1 · U 0 · N 1 · P 2 · Spielpunkte 5:4 · WTTV: Sieg 2, Unentschieden 1, Niederlage 0</div>
+</section>
+<section id="s04" class="section">
+  <div class="sec-header">STAT · Spielerstatistik kumuliert</div>
+  <div style="overflow-x:auto"><table>
+    <thead><tr><th>Spieler</th><th class="c">E-S</th><th class="c">E-N</th><th class="c">E-%</th><th class="c">D-S</th><th class="c">D-N</th><th class="c">Ges</th></tr></thead>
+    <tbody>
+      <tr><td>Carsten</td><td class="c win">2</td><td class="c loss">0</td><td class="c">100%</td><td class="c">–</td><td class="c">–</td><td class="c num">2/2</td></tr>
+      <tr><td>Hubert</td><td class="c win">1</td><td class="c loss">0</td><td class="c">100%</td><td class="c win">1</td><td class="c loss">1</td><td class="c num">2/3</td></tr>
+      <tr><td>Johannes</td><td class="c win">1</td><td class="c loss">0</td><td class="c">100%</td><td class="c win">1</td><td class="c loss">0</td><td class="c num">2/2</td></tr>
+      <tr><td>Daniel</td><td class="c win">0</td><td class="c loss">2</td><td class="c">0%</td><td class="c">–</td><td class="c">–</td><td class="c num">0/2</td></tr>
+      <tr><td>Lukas</td><td class="c win">0</td><td class="c loss">1</td><td class="c">0%</td><td class="c win">0</td><td class="c loss">1</td><td class="c num">0/2</td></tr>
+    </tbody>
+  </table></div>
+  <div class="hinweis">Ges = Siege/Spiele (Einzel + Doppel)</div>
+</section>
+<section id="s05" class="section">
+  <div class="sec-header">TAB · Cup</div>
+  <p class="leer">Im Cup gibt es keine Tabelle. Den ganzen Bewerb zeigt der <a href="cupc_baum.html" style="color:var(--team-hell)">Turnierbaum</a>.</p>
+</section>
+<section id="s06" class="section">
+  <div class="sec-header">DEMN · Nächste Partie & Gegnereinschätzung</div>
+  <div class="next-match">
+    <div class="next-match-title">Nächstes Spiel · Runde 3</div>
+    <div class="next-match-info">SGPF1 – DOEB1</div>
+    <div class="next-match-sub">Mi. 18.11.2026 · 19:00 · Auswärtsspiel</div>
+  </div>
+  <div style="margin-bottom:8px"><strong style="font-size:13px;color:#e6edf3">SGPF1</strong><span style="font-size:11px;color:var(--text-dim);margin-left:6px"></span></div>
+  <p class="auto" style="font-size:13px;line-height:1.6"></p>
+</section>
+<section id="s07" class="section">
+  <div class="sec-header">MTX · Ergebnismatrix</div>
+  <div style="overflow-x:auto"><table><thead><tr><th>Team</th><th class="c">LSV2</th><th class="c">HAK1</th><th class="c">Σ</th></tr></thead><tbody><tr><td><strong>DOEB1</strong></td><td class="c"><span class="badge badge-loss">1:4</span></td><td class="c"><span class="badge badge-win">4:0</span></td><td class="c num">2 P</td></tr></tbody></table></div>
+</section>
+<section id="s08" class="section">
+  <div class="sec-header">ANA · Einzelpunkte · Runde 2 · 14.10.2026</div>
+  <div style="font-size:12px;color:var(--text-muted);margin-bottom:8px">DOEB1 – HAK1 · <strong>4:0</strong> · Aufstellung: –</div>
+  <div style="overflow-x:auto"><table>
+    <thead><tr><th class="c">Nr</th><th>DOEB1</th><th class="c">Ergebnis</th><th>HAK1</th><th class="c">Art</th></tr></thead>
+    <tbody>
+      <tr><td class="c" style="font-size:11px;color:var(--text-dim)">1</td><td class="winner">Carsten</td><td class="c"><span class="badge badge-win">3:0</span></td><td>Eli</td><td class="c" style="font-size:11px;color:var(--text-dim)">E</td></tr>
+      <tr><td class="c" style="font-size:11px;color:var(--text-dim)">2</td><td class="winner">Hubert</td><td class="c"><span class="badge badge-win">3:0</span></td><td>Michael</td><td class="c" style="font-size:11px;color:var(--text-dim)">E</td></tr>
+      <tr><td class="c" style="font-size:11px;color:var(--text-dim)">3</td><td class="winner">Johannes</td><td class="c"><span class="badge badge-win">3:0</span></td><td>Karl</td><td class="c" style="font-size:11px;color:var(--text-dim)">E</td></tr>
+      <tr><td class="c" style="font-size:11px;color:var(--text-dim)">4</td><td class="winner">Hubert / Johannes</td><td class="c"><span class="badge badge-win">3:1</span></td><td>Karl / Eli</td><td class="c" style="font-size:11px;color:var(--text-dim)">D</td></tr>
+    </tbody>
+  </table></div>
+  <div class="hinweis">Ergebnisse aus Sicht von DOEB1 · * = Ersatzspiel</div>
+</section>
+<section id="s09" class="section">
+  <div class="sec-header">GEG · Gegnerprofile</div>
+  <div style="overflow-x:auto"><table>
+    <thead><tr><th>Gegner</th><th class="c">Runde</th><th class="c">H/A</th><th class="c">Erg</th><th>Bemerkung</th></tr></thead>
+    <tbody>
+      <tr><td>LSV2</td><td class="c">R1</td><td class="c">A</td><td class="c"><span class="badge badge-loss">1:4</span></td><td style="font-size:11px;color:var(--text-muted)"></td></tr>
+      <tr><td>HAK1</td><td class="c">R2</td><td class="c">A</td><td class="c"><span class="badge badge-win">4:0</span></td><td style="font-size:11px;color:var(--text-muted)"></td></tr>
+    </tbody>
+  </table></div>
+</section>
+<section id="s10" class="section">
+  <div class="sec-header">KEN · Saisonkennzahlen</div>
+  <table>
+    <thead><tr><th>Kennzahl</th><th class="c">Wert</th><th>Kennzahl</th><th class="c">Wert</th></tr></thead>
+    <tbody>
+      <tr><td>Spiele gesamt</td><td class="c num">2</td><td>Mannschaftspunkte</td><td class="c num">2</td></tr>
+      <tr><td>Siege</td><td class="c win">1</td><td>Spielpunkte</td><td class="c num">5:4</td></tr>
+      <tr><td>Unentschieden</td><td class="c draw">0</td><td>Einzel-Gewinnquote</td><td class="c num">57%</td></tr>
+      <tr><td>Niederlagen</td><td class="c loss">1</td><td>Doppel-Gewinnquote</td><td class="c num">50%</td></tr>
+      <tr><td>Tabellenplatz</td><td class="c num">–</td><td>Spiele gespielt</td><td class="c num">2/4</td></tr>
+    </tbody>
+  </table>
+  <div class="hinweis">Einzel 4:3 · Doppel 1:1</div>
+</section>
+<section id="s11" class="section">
+  <div class="sec-header">ARC · Archiv</div>
+  <p class="leer" style="margin-bottom:6px">Eingefrorener Stand nach jeder Runde. <a href="archiv.html#cupc" style="color:var(--team-hell)">Alle Archive</a> · <a href="cupc.html" style="color:var(--team-hell)">LIVE</a></p>
+  <div><a href="ar_cupc_r1.html" class="sec-btn" style="display:inline-block;margin:2px">R1</a> <a href="ar_cupc_r2.html" class="sec-btn" style="display:inline-block;margin:2px">R2</a></div>
+</section>
+
+</body>
+</html>

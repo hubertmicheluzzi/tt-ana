@@ -67,7 +67,7 @@ def bauen(infos, k_saison, bewerbe, alle_daten, pruefungen, farben):
                    f'  <div class="knoepfe"><a class="knopf" href="{bid}.html">Status</a>' +
                    (f'<a class="knopf" href="{bid}_baum.html">Baum</a>' if k.get('auslosung') else '') +
                    f'<span class="knopf aus" title="folgt: Claude-Analyse per Knopf">Analyse</span>' +
-                   f'<span class="knopf aus" title="folgt: Archiv je Runde">Archiv</span></div>\n</div>\n')
+                   f'<a class="knopf" href="archiv.html#{bid}">Archiv</a></div>\n</div>\n')
 
     # ---------- Daten für das Skript im Browser
     js = {'bewerbe': {}, 'termine': [], 'lauf': LAUF_TAGE, 'rot': ROT_TAGE}
@@ -113,7 +113,7 @@ a.knopf:hover{background:var(--f);color:#fff} .knopf.aus{border-color:var(--line
 </style></head>
 <body><main>
 <h1>TT-Ana</h1>
-<p class="unter">Saison __SAISON__ · Steuerseite</p>
+<p class="unter">Saison __SAISON__ · Steuerseite · <a href="archiv.html" style="color:inherit">Archiv aller Saisonen</a></p>
 
 <h2>A · Status</h2>
 <div class="gesamt"><span class="amp grau" id="amp-gesamt"></span><div><b id="gesamt-text">Status wird geprüft …</b>
