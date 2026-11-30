@@ -1,0 +1,38 @@
+name: XTTV-Daten abrufen (Cup C, UGÄN1)
+
+on:
+  schedule:
+    - cron: "23 5,17 * * *"   # zweimal täglich, 6:23 und 18:23 Uhr Wiener Winterzeit (GitHub startet oft später)
+  workflow_dispatch: {}       # Knopf "Run workflow"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: abruf
+  cancel-in-progress: false
+
+jobs:
+  abruf:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Tests
+        run: python3 -m unittest discover -s tests
+      - name: Daten holen (nur Bewerbe mit datenweg "action")
+        env:
+          WTTV_API_KEY: ${{ secrets.WTTV_API_KEY }}
+        run: python3 tools/xttv_abruf.py --ausfuehren
+      - name: Daten prüfen
+        run: python3 tools/pruefe_daten.py daten/2026-27/*.json
+      - name: Änderungen speichern
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add daten
+          if git diff --cached --quiet; then
+            echo "Keine neuen Daten."
+          else
+            git commit -m "Daten aktualisiert $(date -u +'%Y-%m-%d %H:%M') UTC"
+            git push
+          fi

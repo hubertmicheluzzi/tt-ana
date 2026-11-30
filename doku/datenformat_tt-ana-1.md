@@ -67,11 +67,12 @@ GitHub Action (Cup C, UGÄN1). Der Generator liest nur diese Dateien.
 | `saetze` | Satzstand als Text, z. B. `"3:1"` |
 | `saetzeDetail` | Liste der Satzergebnisse, z. B. `["11:7","9:11"]`, oder null |
 | `sieger` | `heim`, `gast` oder null |
-| `ersatz` | Nummer der ersetzten Partie bei eingewechselten Spielen, sonst null |
+| `ersatz` | bei eingewechselten Spielen die Nummer der ersetzten Partie oder `true`, wenn unbekannt; sonst null |
 
 ### Spieler
 
 `{ "name": "Max", "xttvId": null }` – `name` ist schon gefiltert (Namensregel).
+XTTV-Spieler-IDs werden im öffentlichen Repo nicht gespeichert (`null`), weil sie über die XTTV-Seiten zum vollen Namen führen.
 
 ### Tabelle (eine je Runde)
 
