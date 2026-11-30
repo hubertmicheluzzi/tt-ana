@@ -169,6 +169,13 @@
             "C",
             "D",
             "E"
+          ],
+          "reihenfolge": [
+            "1:A",
+            "2:B",
+            "Doppel",
+            "1:B",
+            "2:A"
           ]
         },
         "3 Spieler": {
