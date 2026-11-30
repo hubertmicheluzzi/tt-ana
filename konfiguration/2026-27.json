@@ -45,8 +45,8 @@
       "fokus": "DOEB3",
       "verein": "Union Döbling",
       "datenweg": "macmini",
-      "leagueId": null,
-      "teamId": null,
+      "leagueId": 8957,
+      "teamId": 55340,
       "partien": [
         "I",
         "II",
@@ -58,7 +58,9 @@
         "VII",
         "VIII",
         "IX"
-      ]
+      ],
+      "idQuelle": "tt-verwaltung: WTTV_LIGEN (tt_xttv_import.py)",
+      "idOffen": "Zuordnung 55340/55341 zu W1/W2 aus Nextcloud-Tabelle Gruppen bestätigen"
     },
     {
       "id": "w2",
@@ -69,8 +71,8 @@
       "fokus": "DOEB6",
       "verein": "Union Döbling",
       "datenweg": "macmini",
-      "leagueId": null,
-      "teamId": null,
+      "leagueId": 8970,
+      "teamId": 55341,
       "partien": [
         "I",
         "II",
@@ -82,7 +84,9 @@
         "VII",
         "VIII",
         "IX"
-      ]
+      ],
+      "idQuelle": "tt-verwaltung: WTTV_LIGEN (tt_xttv_import.py)",
+      "idOffen": "Zuordnung 55340/55341 zu W1/W2 aus Nextcloud-Tabelle Gruppen bestätigen"
     },
     {
       "id": "v1",
@@ -93,8 +97,8 @@
       "fokus": "DÖB 1",
       "verein": "Union Döbling",
       "datenweg": "macmini",
-      "leagueId": null,
-      "teamId": null,
+      "leagueId": 4220124,
+      "teamId": 3106,
       "partien": [
         "I",
         "II",
@@ -106,7 +110,8 @@
         "VII",
         "VIII",
         "IX"
-      ]
+      ],
+      "idQuelle": "tt-verwaltung: VOEB_SEITEN (tt_xttv_import.py), voeb_holen.sh"
     },
     {
       "id": "v2",
@@ -117,8 +122,8 @@
       "fokus": "DÖB 2",
       "verein": "Union Döbling",
       "datenweg": "macmini",
-      "leagueId": null,
-      "teamId": null,
+      "leagueId": 4220127,
+      "teamId": 3107,
       "partien": [
         "I",
         "II",
@@ -130,7 +135,8 @@
         "VII",
         "VIII",
         "IX"
-      ]
+      ],
+      "idQuelle": "tt-verwaltung: VOEB_SEITEN (tt_xttv_import.py), voeb_holen.sh"
     },
     {
       "id": "cupc",
@@ -154,24 +160,41 @@
         "7"
       ],
       "spielformate": {
-        "2 Spieler": [
-          "1:A",
-          "2:B",
-          "Doppel 1",
-          "1:B",
-          "2:A",
-          "Doppel 2"
-        ],
-        "3 Spieler": [
-          "A1:B1",
-          "A2:B2",
-          "A3:B3",
-          "Doppel 1 (A3+?):(B3+?)",
-          "A1:B2",
-          "A2:B1",
-          "Doppel 2 A:B"
-        ],
-        "hinweis": "laut Hubert 30.11.2026; die XTTV-API liefert die entscheidende letzte Partie nicht immer mit"
+        "2 Spieler": {
+          "partien": 5,
+          "ende": "alle Partien werden gespielt",
+          "nummern": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ]
+        },
+        "3 Spieler": {
+          "partien": 7,
+          "ende": "wer zuerst 4 Siege hat, gewinnt; danach keine weiteren Partien",
+          "reihenfolge": [
+            "A1:B1",
+            "A2:B2",
+            "A3:B3",
+            "Doppel 1",
+            "A1:B2",
+            "A2:B1",
+            "Doppel 2"
+          ],
+          "nummern": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7"
+          ]
+        },
+        "wo": "tritt ein Team im 3er-Format nur mit 2 Spielern an, werden die betroffenen Partien w.o. gewertet",
+        "hinweis": "laut Hubert 30.11.2026; die XTTV-API liefert w.o.-Partien und teils die letzte Partie nicht mit"
       }
     },
     {
@@ -189,5 +212,5 @@
       "offen": "Spielreihenfolge (9 Einzel + 1 Doppel) und Mannschaftscode aus REAna/API übernehmen"
     }
   ],
-  "hinweis": "Teil A der Steuerseite. Wird einmal pro MS-Jahr (Ende Juli) neu angelegt. leagueId/teamId null = noch aus TT-Verwaltung zu übernehmen."
+  "hinweis": "Teil A der Steuerseite. Wird einmal pro MS-Jahr (Ende Juli) neu angelegt."
 }
