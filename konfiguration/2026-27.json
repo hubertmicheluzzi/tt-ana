@@ -1,32 +1,193 @@
 {
   "format": "tt-ana-saison/1",
   "saison": "2026/27",
-  "zeitraum": { "von": "2026-07", "bis": "2027-06", "hinweis": "MS-Jahr: Ende Juli bis Anfang Juni" },
+  "zeitraum": {
+    "von": "2026-07",
+    "bis": "2027-06",
+    "hinweis": "MS-Jahr: Ende Juli bis Anfang Juni"
+  },
   "verbaende": {
-    "wttv":  { "name": "WTTV",  "punkte": { "sieg": 2, "unentschieden": 1, "niederlage": 0 }, "zugang": "xttv-api", "farbschema": "blau" },
-    "voeb":  { "name": "VÖB",   "punkte": { "sieg": 3, "unentschieden": 1, "niederlage": 0 }, "zugang": "safari", "farbschema": "orange" },
-    "oettv": { "name": "ÖTTV",  "punkte": null, "zugang": "xttv-api", "farbschema": null,
-               "offen": "Punkteschema und Farbe aus REAna UGÄN1 übernehmen" }
+    "wttv": {
+      "name": "WTTV",
+      "punkte": {
+        "sieg": 2,
+        "unentschieden": 1,
+        "niederlage": 0
+      },
+      "zugang": "xttv-api",
+      "farbschema": "blau"
+    },
+    "voeb": {
+      "name": "VÖB",
+      "punkte": {
+        "sieg": 3,
+        "unentschieden": 1,
+        "niederlage": 0
+      },
+      "zugang": "safari",
+      "farbschema": "orange"
+    },
+    "oettv": {
+      "name": "ÖTTV",
+      "punkte": null,
+      "zugang": "xttv-api",
+      "farbschema": null,
+      "offen": "Punkteschema und Farbe aus REAna UGÄN1 übernehmen"
+    }
   },
   "bewerbe": [
-    { "id": "w1", "label": "W1", "verband": "wttv", "typ": "meisterschaft", "liga": "3. Klasse B",
-      "fokus": "DOEB3", "verein": "Union Döbling", "datenweg": "macmini", "leagueId": null, "teamId": null,
-      "partien": ["I","II","III","IIIA","IV","V","VI","VII","VIII","IX"] },
-    { "id": "w2", "label": "W2", "verband": "wttv", "typ": "meisterschaft", "liga": "Gruppe VIb",
-      "fokus": "DOEB6", "verein": "Union Döbling", "datenweg": "macmini", "leagueId": null, "teamId": null,
-      "partien": ["I","II","III","IIIA","IV","V","VI","VII","VIII","IX"] },
-    { "id": "v1", "label": "V1", "verband": "voeb", "typ": "meisterschaft", "liga": "1. Klasse B",
-      "fokus": "DÖB 1", "verein": "Union Döbling", "datenweg": "macmini", "leagueId": null, "teamId": null,
-      "partien": ["I","II","III","IIIA","IV","V","VI","VII","VIII","IX"] },
-    { "id": "v2", "label": "V2", "verband": "voeb", "typ": "meisterschaft", "liga": "4. Klasse",
-      "fokus": "DÖB 2", "verein": "Union Döbling", "datenweg": "macmini", "leagueId": null, "teamId": null,
-      "partien": ["I","II","III","IIIA","IV","V","VI","VII","VIII","IX"] },
-    { "id": "cupc", "label": "Cup C", "verband": "wttv", "typ": "cup", "liga": "WTTV-Cup, Bewerb C",
-      "fokus": "DOEB1", "verein": "Union Döbling", "datenweg": "action", "leagueId": 8980, "teamId": 55245,
-      "farbe": "#B100E7", "partien": ["1","2","3","4","5","6","7"] },
-    { "id": "ugaen1", "label": "UGÄN1", "verband": "oettv", "typ": "meisterschaft", "liga": "2. Herren-Bundesliga",
-      "fokus": "UGÄN1", "verein": "UTTC Gänserndorf", "datenweg": "action", "leagueId": 8904, "teamId": 54116,
-      "partien": null, "offen": "Spielreihenfolge (9 Einzel + 1 Doppel) und Mannschaftscode aus REAna/API übernehmen" }
+    {
+      "id": "w1",
+      "label": "W1",
+      "verband": "wttv",
+      "typ": "meisterschaft",
+      "liga": "3. Klasse B",
+      "fokus": "DOEB3",
+      "verein": "Union Döbling",
+      "datenweg": "macmini",
+      "leagueId": null,
+      "teamId": null,
+      "partien": [
+        "I",
+        "II",
+        "III",
+        "IIIA",
+        "IV",
+        "V",
+        "VI",
+        "VII",
+        "VIII",
+        "IX"
+      ]
+    },
+    {
+      "id": "w2",
+      "label": "W2",
+      "verband": "wttv",
+      "typ": "meisterschaft",
+      "liga": "Gruppe VIb",
+      "fokus": "DOEB6",
+      "verein": "Union Döbling",
+      "datenweg": "macmini",
+      "leagueId": null,
+      "teamId": null,
+      "partien": [
+        "I",
+        "II",
+        "III",
+        "IIIA",
+        "IV",
+        "V",
+        "VI",
+        "VII",
+        "VIII",
+        "IX"
+      ]
+    },
+    {
+      "id": "v1",
+      "label": "V1",
+      "verband": "voeb",
+      "typ": "meisterschaft",
+      "liga": "1. Klasse B",
+      "fokus": "DÖB 1",
+      "verein": "Union Döbling",
+      "datenweg": "macmini",
+      "leagueId": null,
+      "teamId": null,
+      "partien": [
+        "I",
+        "II",
+        "III",
+        "IIIA",
+        "IV",
+        "V",
+        "VI",
+        "VII",
+        "VIII",
+        "IX"
+      ]
+    },
+    {
+      "id": "v2",
+      "label": "V2",
+      "verband": "voeb",
+      "typ": "meisterschaft",
+      "liga": "4. Klasse",
+      "fokus": "DÖB 2",
+      "verein": "Union Döbling",
+      "datenweg": "macmini",
+      "leagueId": null,
+      "teamId": null,
+      "partien": [
+        "I",
+        "II",
+        "III",
+        "IIIA",
+        "IV",
+        "V",
+        "VI",
+        "VII",
+        "VIII",
+        "IX"
+      ]
+    },
+    {
+      "id": "cupc",
+      "label": "Cup C",
+      "verband": "wttv",
+      "typ": "cup",
+      "liga": "WTTV-Cup, Bewerb C",
+      "fokus": "DOEB1",
+      "verein": "Union Döbling",
+      "datenweg": "action",
+      "leagueId": 8980,
+      "teamId": 55245,
+      "farbe": "#B100E7",
+      "partien": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7"
+      ],
+      "spielformate": {
+        "2 Spieler": [
+          "1:A",
+          "2:B",
+          "Doppel 1",
+          "1:B",
+          "2:A",
+          "Doppel 2"
+        ],
+        "3 Spieler": [
+          "A1:B1",
+          "A2:B2",
+          "A3:B3",
+          "Doppel 1 (A3+?):(B3+?)",
+          "A1:B2",
+          "A2:B1",
+          "Doppel 2 A:B"
+        ],
+        "hinweis": "laut Hubert 30.11.2026; die XTTV-API liefert die entscheidende letzte Partie nicht immer mit"
+      }
+    },
+    {
+      "id": "ugaen1",
+      "label": "UGÄN1",
+      "verband": "oettv",
+      "typ": "meisterschaft",
+      "liga": "2. Herren-Bundesliga",
+      "fokus": "UGÄN1",
+      "verein": "UTTC Gänserndorf",
+      "datenweg": "action",
+      "leagueId": 8904,
+      "teamId": 54116,
+      "partien": null,
+      "offen": "Spielreihenfolge (9 Einzel + 1 Doppel) und Mannschaftscode aus REAna/API übernehmen"
+    }
   ],
   "hinweis": "Teil A der Steuerseite. Wird einmal pro MS-Jahr (Ende Juli) neu angelegt. leagueId/teamId null = noch aus TT-Verwaltung zu übernehmen."
 }
