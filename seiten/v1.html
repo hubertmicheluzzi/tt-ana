@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>TT-Ana · V1 · DG1 R10 · 23.11.2026</title>
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Segoe UI', Arial, sans-serif;
+  background: #0d1117;
+  color: #c9d1d9;
+  font-size: 14px;
+  line-height: 1.5;
+  padding-top: 110px;
+}
+:root {
+  --wttv-1: #1565c0;
+  --wttv-2: #1976d2;
+  --voeb-1: #e65100;
+  --voeb-2: #f57c00;
+  --archiv: #546e7a;
+  --regeln: #c62828;
+  --team: #f57c00;
+  --team-hell: #ffcc80;
+  --border: #30363d;
+  --bg-card: #161b22;
+  --text-muted: #8b949e;
+  --text-dim: #6e7681;
+  --green: #2ea043;
+  --red: #da3633;
+  --yellow: #d29922;
+}
+#bar1::-webkit-scrollbar{display:none;}
+#bar1 {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  background: #161b22;
+  border-bottom: 1px solid var(--border);
+  padding: 5px 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+}
+#bar1 .title { font-size: 13px; color: #e6edf3; font-weight: 600; white-space: nowrap; margin-right: 4px; }
+#bar1 .sep { color: var(--text-dim); }
+.team-btn {
+  padding: 3px 5px; border-radius: 4px; font-size: 11px; font-weight: 600;
+  text-decoration: none; border: 1px solid transparent; cursor: pointer; white-space: nowrap;
+}
+.btn-team { background: transparent; color: var(--btn-farbe); border-color: var(--btn-farbe); }
+.btn-team.aktiv { background: var(--btn-farbe); color: #fff; }
+.btn-arc { background: transparent; color: #90a4ae; border-color: var(--archiv); }
+.btn-reg { background: transparent; color: #ef9a9a; border-color: var(--regeln); }
+#bar2 {
+  position: fixed; top: 62px; left: 0; right: 0; z-index: 99;
+  background: #0d1117; border-bottom: 2px solid var(--team);
+  padding: 5px 10px; display: flex; align-items: center; gap: 2px;
+  overflow-x: auto; scrollbar-width: none;
+}
+#bar2::-webkit-scrollbar { display: none; }
+.sec-btn {
+  padding: 2px 3px; border-radius: 2px; font-size: 10px; font-weight: 500;
+  text-decoration: none; color: var(--text-muted); border: 1px solid var(--border);
+  white-space: nowrap; flex-shrink: 0;
+}
+.sec-btn.active { background: var(--team); color: #fff; border-color: var(--team); }
+
+.section { border-bottom: 1px solid var(--border); padding: 16px 12px; scroll-margin-top: 96px; }
+.section:last-child { border-bottom: none; }
+.sec-header {
+  font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+  margin-bottom: 10px; padding-bottom: 4px; border-bottom: 1px solid var(--border);
+  color: var(--team-hell);
+}
+table { width: 100%; border-collapse: collapse; }
+th { font-size: 11px; font-weight: 600; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.05em; border-bottom: 1px solid var(--border); padding: 4px 8px; text-align: left; }
+td { padding: 5px 8px; border-bottom: 1px solid #1f2937; font-size: 13px; }
+tr:last-child td { border-bottom: none; }
+tr:hover td { background: #1a2030; }
+.c { text-align: center; } .r { text-align: right; } .num { font-variant-numeric: tabular-nums; }
+.highlight-row td { background: #0d2545; }
+.highlight-row:hover td { background: #102d55; }
+.win { color: #2ea043; font-weight: 600; } .loss { color: #da3633; } .draw { color: #d29922; }
+.badge { display: inline-block; padding: 2px 7px; border-radius: 3px; font-size: 13px; font-weight: 700; font-variant-numeric: tabular-nums; vertical-align: middle; }
+.badge-win  { background: #0d3521; color: #3fb950; border: 1px solid #2ea043; }
+.badge-loss { background: #3d1010; color: #f85149; border: 1px solid #da3633; }
+.badge-draw { background: #3d2c00; color: #e3b341; border: 1px solid #d29922; }
+.result-big { display: flex; align-items: center; gap: 16px; margin-bottom: 10px; flex-wrap: wrap; }
+.result-score { font-size: 32px; font-weight: 700; font-variant-numeric: tabular-nums; color: #e6edf3; }
+.result-meta { font-size: 12px; color: var(--text-muted); }
+.result-comment { font-size: 13px; color: #c9d1d9; line-height: 1.6; }
+.pos-badge { display: inline-block; width: 22px; height: 22px; border-radius: 50%; font-size: 11px; font-weight: 700; text-align: center; line-height: 22px; background: var(--border); color: var(--text-muted); }
+.pos-badge.top3 { background: #1a3a6e; color: #64b5f6; }
+.next-match { background: var(--bg-card); border: 1px solid var(--border); border-radius: 6px; padding: 10px 12px; margin-bottom: 10px; }
+.next-match-title { font-size: 12px; color: var(--text-dim); margin-bottom: 4px; }
+.next-match-info  { font-size: 14px; font-weight: 600; color: #e6edf3; }
+.next-match-sub   { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+.winner { color: #3fb950; font-weight: 600; }
+.arc-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 6px; }
+.arc-link { display: block; padding: 6px 10px; background: var(--bg-card); border: 1px solid var(--border); border-radius: 4px; font-size: 12px; color: var(--text-muted); text-decoration: none; }
+.arc-link:hover { background: #1f2d40; color: #e6edf3; }
+.hinweis { margin-top:6px; font-size:11px; color:var(--text-dim); }
+.auto { }
+.leer { font-size:12px; color:var(--text-dim); }
+@media (max-width: 420px) { td, th { padding: 4px 5px; } .result-score { font-size: 26px; } }
+</style>
+</head>
+<body>
+
+<div id="bar1">
+  <div style="display:flex;align-items:center;gap:6px;"><span class="title"><a href="index.html" style="color:inherit;text-decoration:none;">TT-Ana</a></span><span class="sep">·</span><span style="font-size:11px;color:var(--text-dim)">Datenstand: 29.11.2026</span></div>
+  <div style="display:flex;gap:4px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;max-width:100%;">
+    <a href="w1.html" class="team-btn btn-team" style="--btn-farbe:#1976d2">W1</a>
+    <a href="w2.html" class="team-btn btn-team" style="--btn-farbe:#1976d2">W2</a>
+    <a href="v1.html" class="team-btn btn-team aktiv" style="--btn-farbe:#f57c00">V1</a>
+    <a href="v2.html" class="team-btn btn-team" style="--btn-farbe:#f57c00">V2</a>
+    <a href="cupc.html" class="team-btn btn-team" style="--btn-farbe:#8e24aa">Cup C</a>
+    <a href="ugaen1.html" class="team-btn btn-team" style="--btn-farbe:#00897b">UGÄN1</a>
+    <a href="index.html" class="team-btn btn-arc">Übersicht</a>
+  </div>
+</div>
+
+<div id="bar2">
+  <a href="#s01" class="sec-btn">ERG</a>
+  <a href="#s02" class="sec-btn">LEIS</a>
+  <a href="#s03" class="sec-btn">VERL</a>
+  <a href="#s04" class="sec-btn">STAT</a>
+  <a href="#s05" class="sec-btn">TAB</a>
+  <a href="#s06" class="sec-btn">DEMN</a>
+  <a href="#s07" class="sec-btn">MTX</a>
+  <a href="#s08" class="sec-btn">ANA</a>
+  <a href="#s09" class="sec-btn">GEG</a>
+  <a href="#s10" class="sec-btn">KEN</a>
+  <a href="#s11" class="sec-btn">ARC</a>
+</div>
+
+<section id="s01" class="section">
+  <div class="sec-header">V1 · VÖB · 1. Klasse B · DG1 R10 · 23.11.2026</div>
+  <div class="result-big"><div>
+    <div class="result-meta">Auswärts · BRZ 2</div>
+    <div style="display:flex;align-items:center;gap:10px;margin-top:4px"><span class="result-score">6 : 2</span><span class="badge badge-win">S</span></div>
+    <div class="result-meta" style="margin-top:3px">Mo. 23.11.2026 · 18:00 · bestätigt</div>
+  </div></div>
+  <p class="result-comment auto">Auswärtssieg 6:2 bei BRZ 2, der vierte Sieg in Folge. Richi und Georg gewannen alle Einzel. Bary holte dazu einen Punkt. Das Doppel Georg/Richi verlor 1:3. Zwei Spiele wurden im fünften Satz gewonnen. Nach 9 Spielen: 6S-1U-2N, 19 Punkte, Rang 3.</p>
+</section>
+<section id="s02" class="section">
+  <div class="sec-header">LEIS · Spielerleistung · DG1 R10 · 23.11.2026</div>
+  <div style="overflow-x:auto"><table>
+    <thead><tr><th>Spieler</th><th class="c">E-S</th><th class="c">E-N</th><th class="c">D</th><th>Detail</th></tr></thead>
+    <tbody>
+      <tr><td>Richi</td><td class="c win">2</td><td class="c loss">0</td><td class="c loss">0:1</td><td style="font-size:11px;color:var(--text-muted)">3:2 gg. Petar · (D: 1:3) · 3:2 gg. Felix</td></tr>
+      <tr><td>Georg</td><td class="c win">3</td><td class="c loss">0</td><td class="c loss">0:1</td><td style="font-size:11px;color:var(--text-muted)">3:0 gg. Christian · (D: 1:3) · 3:0 gg. Petar · 3:0 gg. Felix</td></tr>
+      <tr><td>Bary</td><td class="c win">1</td><td class="c loss">1</td><td class="c">–</td><td style="font-size:11px;color:var(--text-muted)">0:3 gg. Felix · 3:1 gg. Christian</td></tr>
+    </tbody>
+  </table></div>
+  <div class="hinweis">E = Einzel · D = Doppel (Siege:Niederlagen) · Ergebnisse aus Sicht von DÖB 1</div>
+</section>
+<section id="s03" class="section">
+  <div class="sec-header">VERL · Saisonverlauf</div>
+  <div style="overflow-x:auto"><table>
+    <thead><tr><th>DG.R</th><th>Datum</th><th>H/A</th><th>Gegner</th><th class="c">Erg</th><th class="c">MP</th><th class="c">P</th></tr></thead>
+    <tbody>
+      <tr><td>1.1</td><td>10.09.</td><td>A</td><td>BKA 1</td><td class="c"><span class="badge badge-loss">2:6</span></td><td class="c loss">N</td><td class="c num">0</td></tr>
+      <tr><td>1.2</td><td>17.09.</td><td>H</td><td>LAND 1 <span style="font-size:10px;color:var(--text-dim)">(Einzel ausstehend)</span></td><td class="c"><span class="badge badge-win">7:0</span></td><td class="c win">S</td><td class="c num">3</td></tr>
+      <tr><td>1.3</td><td>23.09.</td><td>A</td><td>OWA 2</td><td class="c"><span class="badge badge-loss">4:6</span></td><td class="c loss">N</td><td class="c num">3</td></tr>
+      <tr><td>1.4</td><td>07.10.</td><td>A</td><td>SKH 1</td><td class="c"><span class="badge badge-win">6:2</span></td><td class="c win">S</td><td class="c num">6</td></tr>
+      <tr><td>1.5</td><td>15.10.</td><td>H</td><td>ORF 1</td><td class="c"><span class="badge badge-draw">5:5</span></td><td class="c draw">U</td><td class="c num">7</td></tr>
+      <tr><td>1.6</td><td>22.10.</td><td>A</td><td>WILI 4</td><td class="c"><span class="badge badge-win">6:3</span></td><td class="c win">S</td><td class="c num">10</td></tr>
+      <tr><td>1.8</td><td>11.11.</td><td>A</td><td>BTTC 1</td><td class="c"><span class="badge badge-win">6:2</span></td><td class="c win">S</td><td class="c num">13</td></tr>
+      <tr><td>1.9</td><td>19.11.</td><td>H</td><td>FJB 2</td><td class="c"><span class="badge badge-win">7:0</span></td><td class="c win">S</td><td class="c num">16</td></tr>
+      <tr><td>1.10</td><td>23.11.</td><td>A</td><td>BRZ 2</td><td class="c"><span class="badge badge-win">6:2</span></td><td class="c win">S</td><td class="c num">19</td></tr>
+    </tbody>
+  </table></div>
+  <div class="hinweis">Sp 9 · S 6 · U 1 · N 2 · P 19 · Spielpunkte 49:26 · VÖB: Sieg 3, Unentschieden 1, Niederlage 0</div>
+</section>
+<section id="s04" class="section">
+  <div class="sec-header">STAT · Spielerstatistik kumuliert</div>
+  <div style="overflow-x:auto"><table>
+    <thead><tr><th>Spieler</th><th class="c">E-S</th><th class="c">E-N</th><th class="c">E-%</th><th class="c">D-S</th><th class="c">D-N</th><th class="c">Ges</th></tr></thead>
+    <tbody>
+      <tr><td>Georg</td><td class="c win">11</td><td class="c loss">0</td><td class="c">100%</td><td class="c win">3</td><td class="c loss">1</td><td class="c num">14/15</td></tr>
+      <tr><td>Bary</td><td class="c win">11</td><td class="c loss">8</td><td class="c">58%</td><td class="c">–</td><td class="c">–</td><td class="c num">11/19</td></tr>
+      <tr><td>Erik</td><td class="c win">6</td><td class="c loss">0</td><td class="c">100%</td><td class="c win">1</td><td class="c loss">1</td><td class="c num">7/8</td></tr>
+      <tr><td>Richi</td><td class="c win">7</td><td class="c loss">1</td><td class="c">88%</td><td class="c win">0</td><td class="c loss">2</td><td class="c num">7/10</td></tr>
+      <tr><td>HM</td><td class="c win">0</td><td class="c loss">7</td><td class="c">0%</td><td class="c win">4</td><td class="c loss">1</td><td class="c num">4/12</td></tr>
+      <tr><td>Gidi</td><td class="c win">1</td><td class="c loss">2</td><td class="c">33%</td><td class="c win">0</td><td class="c loss">1</td><td class="c num">1/4</td></tr>
+      <tr><td>Luke</td><td class="c win">1</td><td class="c loss">2</td><td class="c">33%</td><td class="c win">0</td><td class="c loss">1</td><td class="c num">1/4</td></tr>
+      <tr><td>Max</td><td class="c win">1</td><td class="c loss">2</td><td class="c">33%</td><td class="c win">0</td><td class="c loss">1</td><td class="c num">1/4</td></tr>
+    </tbody>
+  </table></div>
+  <div class="hinweis">Ges = Siege/Spiele (Einzel + Doppel)</div>
+</section>
+<section id="s05" class="section">
+  <div class="sec-header">TAB · VÖB · 1. Klasse B</div>
+  <div style="overflow-x:auto"><table>
+    <thead><tr><th class="c">#</th><th>Mannschaft</th><th class="c">Sp</th><th class="c">S</th><th class="c">U</th><th class="c">N</th><th class="c">Spiele</th><th class="c">P</th></tr></thead>
+    <tbody>
+      <tr><td class="c"><span class="pos-badge top3">1</span></td><td>BRZ 2</td><td class="c">9</td><td class="c win">8</td><td class="c">0</td><td class="c">1</td><td class="c">50:23</td><td class="c num">24</td></tr>
+      <tr><td class="c"><span class="pos-badge top3">2</span></td><td>BTTC 1</td><td class="c">9</td><td class="c win">6</td><td class="c">1</td><td class="c">2</td><td class="c">47:23</td><td class="c num">19</td></tr>
+      <tr class="highlight-row"><td class="c"><span class="pos-badge">3</span></td><td><strong>DÖB 1</strong></td><td class="c">9</td><td class="c win">6</td><td class="c">1</td><td class="c">2</td><td class="c">49:26</td><td class="c num"><strong>19</strong></td></tr>
+      <tr><td class="c"><span class="pos-badge">4</span></td><td>WN 1</td><td class="c">9</td><td class="c win">6</td><td class="c">1</td><td class="c">2</td><td class="c">45:27</td><td class="c num">19</td></tr>
+      <tr><td class="c"><span class="pos-badge">5</span></td><td>OWA 2</td><td class="c">8</td><td class="c win">4</td><td class="c">0</td><td class="c">4</td><td class="c">36:38</td><td class="c num">12</td></tr>
+      <tr><td class="c"><span class="pos-badge">6</span></td><td>WILI 4</td><td class="c">9</td><td class="c win">3</td><td class="c">1</td><td class="c">5</td><td class="c">36:42</td><td class="c num">10</td></tr>
+      <tr><td class="c"><span class="pos-badge">7</span></td><td>BKA 1</td><td class="c">8</td><td class="c win">3</td><td class="c">0</td><td class="c">5</td><td class="c">29:38</td><td class="c num">9</td></tr>
+      <tr><td class="c"><span class="pos-badge">8</span></td><td>LAND 1</td><td class="c">9</td><td class="c win">2</td><td class="c">1</td><td class="c">6</td><td class="c">29:50</td><td class="c num">7</td></tr>
+      <tr><td class="c"><span class="pos-badge">9</span></td><td>SKH 1</td><td class="c">8</td><td class="c win">2</td><td class="c">1</td><td class="c">5</td><td class="c">22:45</td><td class="c num">7</td></tr>
+      <tr><td class="c"><span class="pos-badge">10</span></td><td>FJB 2</td><td class="c">8</td><td class="c win">2</td><td class="c">0</td><td class="c">6</td><td class="c">25:39</td><td class="c num">6</td></tr>
+      <tr><td class="c"><span class="pos-badge">11</span></td><td>ORF 1</td><td class="c">8</td><td class="c win">1</td><td class="c">2</td><td class="c">5</td><td class="c">27:44</td><td class="c num">5</td></tr>
+    </tbody>
+  </table></div>
+  <div class="hinweis">Tabelle Verband, Stand 29.11.2026 · VÖB: Sieg 3, Unentschieden 1, Niederlage 0</div>
+</section>
+<section id="s06" class="section">
+  <div class="sec-header">DEMN · Nächste Partie & Gegnereinschätzung</div>
+  <div class="next-match">
+    <div class="next-match-title">Nächstes Spiel · DG1 R11</div>
+    <div class="next-match-info">DÖB 1 – WN 1</div>
+    <div class="next-match-sub">Do. 10.12.2026 · 18:00 · Heimspiel</div>
+  </div>
+  <div style="margin-bottom:8px"><strong style="font-size:13px;color:#e6edf3">WN 1</strong><span style="font-size:11px;color:var(--text-dim);margin-left:6px">Rang 4 · 9 Sp · 6S-1U-2N · 45:27 · 19 P</span></div>
+  <p class="auto" style="font-size:13px;line-height:1.6">WN 1 steht auf Rang 4 mit 19 Punkten aus 9 Spielen (6S-1U-2N, Spielverhältnis 45:27). Ein Gegner auf Augenhöhe: das Spiel ist offen. Heimvorteil.</p>
+</section>
+<section id="s07" class="section">
+  <div class="sec-header">MTX · Ergebnismatrix</div>
+  <div style="overflow-x:auto"><table><thead><tr><th>Team</th><th class="c">BKA 1</th><th class="c">LAND 1</th><th class="c">OWA 2</th><th class="c">SKH 1</th><th class="c">ORF 1</th><th class="c">WILI 4</th><th class="c">BTTC 1</th><th class="c">FJB 2</th><th class="c">BRZ 2</th><th class="c">Σ</th></tr></thead><tbody><tr><td><strong>DÖB 1</strong></td><td class="c"><span class="badge badge-loss">2:6</span></td><td class="c"><span class="badge badge-win">7:0</span></td><td class="c"><span class="badge badge-loss">4:6</span></td><td class="c"><span class="badge badge-win">6:2</span></td><td class="c"><span class="badge badge-draw">5:5</span></td><td class="c"><span class="badge badge-win">6:3</span></td><td class="c"><span class="badge badge-win">6:2</span></td><td class="c"><span class="badge badge-win">7:0</span></td><td class="c"><span class="badge badge-win">6:2</span></td><td class="c num">19 P</td></tr></tbody></table></div>
+</section>
+<section id="s08" class="section">
+  <div class="sec-header">ANA · Einzelpunkte · DG1 R10 · 23.11.2026</div>
+  <div style="font-size:12px;color:var(--text-muted);margin-bottom:8px">DÖB 1 – BRZ 2 · <strong>6:2</strong> · Aufstellung: Bary, Georg, Richi</div>
+  <div style="overflow-x:auto"><table>
+    <thead><tr><th class="c">Nr</th><th>DÖB 1</th><th class="c">Ergebnis</th><th>BRZ 2</th><th class="c">Art</th></tr></thead>
+    <tbody>
+      <tr><td class="c" style="font-size:11px;color:var(--text-dim)">I</td><td class="winner">Richi</td><td class="c"><span class="badge badge-win">3:2</span></td><td>Petar</td><td class="c" style="font-size:11px;color:var(--text-dim)">E</td></tr>
+      <tr><td class="c" style="font-size:11px;color:var(--text-dim)">II</td><td class="winner">Georg</td><td class="c"><span class="badge badge-win">3:0</span></td><td>Christian</td><td class="c" style="font-size:11px;color:var(--text-dim)">E</td></tr>
+      <tr><td class="c" style="font-size:11px;color:var(--text-dim)">III</td><td>Bary</td><td class="c"><span class="badge badge-loss">0:3</span></td><td class="winner">Felix</td><td class="c" style="font-size:11px;color:var(--text-dim)">E</td></tr>
+      <tr><td class="c" style="font-size:11px;color:var(--text-dim)">IIIA</td><td>Georg / Richi</td><td class="c"><span class="badge badge-loss">1:3</span></td><td class="winner">Petar / Felix</td><td class="c" style="font-size:11px;color:var(--text-dim)">D</td></tr>
+      <tr><td class="c" style="font-size:11px;color:var(--text-dim)">IV</td><td class="winner">Georg</td><td class="c"><span class="badge badge-win">3:0</span></td><td>Petar</td><td class="c" style="font-size:11px;color:var(--text-dim)">E</td></tr>
+      <tr><td class="c" style="font-size:11px;color:var(--text-dim)">V</td><td class="winner">Richi</td><td class="c"><span class="badge badge-win">3:2</span></td><td>Felix</td><td class="c" style="font-size:11px;color:var(--text-dim)">E</td></tr>
+      <tr><td class="c" style="font-size:11px;color:var(--text-dim)">VI</td><td class="winner">Bary</td><td class="c"><span class="badge badge-win">3:1</span></td><td>Christian</td><td class="c" style="font-size:11px;color:var(--text-dim)">E</td></tr>
+      <tr><td class="c" style="font-size:11px;color:var(--text-dim)">VII</td><td class="winner">Georg</td><td class="c"><span class="badge badge-win">3:0</span></td><td>Felix</td><td class="c" style="font-size:11px;color:var(--text-dim)">E</td></tr>
+    </tbody>
+  </table></div>
+  <div class="hinweis">Ergebnisse aus Sicht von DÖB 1 · * = Ersatzspiel</div>
+</section>
+<section id="s09" class="section">
+  <div class="sec-header">GEG · Gegnerprofile</div>
+  <div style="overflow-x:auto"><table>
+    <thead><tr><th>Gegner</th><th class="c">DG.R</th><th class="c">H/A</th><th class="c">Erg</th><th>Bemerkung</th></tr></thead>
+    <tbody>
+      <tr><td>BKA 1</td><td class="c">1.1</td><td class="c">A</td><td class="c"><span class="badge badge-loss">2:6</span></td><td style="font-size:11px;color:var(--text-muted)">Adam ungeschlagen (3 Siege)</td></tr>
+      <tr><td>LAND 1</td><td class="c">1.2</td><td class="c">H</td><td class="c"><span class="badge badge-win">7:0</span></td><td style="font-size:11px;color:var(--text-muted)">Einzelergebnisse ausstehend</td></tr>
+      <tr><td>OWA 2</td><td class="c">1.3</td><td class="c">A</td><td class="c"><span class="badge badge-loss">4:6</span></td><td style="font-size:11px;color:var(--text-muted)">Arnold stärkster Spieler</td></tr>
+      <tr><td>SKH 1</td><td class="c">1.4</td><td class="c">A</td><td class="c"><span class="badge badge-win">6:2</span></td><td style="font-size:11px;color:var(--text-muted)"></td></tr>
+      <tr><td>ORF 1</td><td class="c">1.5</td><td class="c">H</td><td class="c"><span class="badge badge-draw">5:5</span></td><td style="font-size:11px;color:var(--text-muted)">Mohsen stärkster Spieler</td></tr>
+      <tr><td>WILI 4</td><td class="c">1.6</td><td class="c">A</td><td class="c"><span class="badge badge-win">6:3</span></td><td style="font-size:11px;color:var(--text-muted)">Sasa stärkster Spieler</td></tr>
+      <tr><td>BTTC 1</td><td class="c">1.8</td><td class="c">A</td><td class="c"><span class="badge badge-win">6:2</span></td><td style="font-size:11px;color:var(--text-muted)"></td></tr>
+      <tr><td>FJB 2</td><td class="c">1.9</td><td class="c">H</td><td class="c"><span class="badge badge-win">7:0</span></td><td style="font-size:11px;color:var(--text-muted)"></td></tr>
+      <tr><td>BRZ 2</td><td class="c">1.10</td><td class="c">A</td><td class="c"><span class="badge badge-win">6:2</span></td><td style="font-size:11px;color:var(--text-muted)"></td></tr>
+    </tbody>
+  </table></div>
+</section>
+<section id="s10" class="section">
+  <div class="sec-header">KEN · Saisonkennzahlen</div>
+  <table>
+    <thead><tr><th>Kennzahl</th><th class="c">Wert</th><th>Kennzahl</th><th class="c">Wert</th></tr></thead>
+    <tbody>
+      <tr><td>Spiele gesamt</td><td class="c num">9</td><td>Mannschaftspunkte</td><td class="c num">19</td></tr>
+      <tr><td>Siege</td><td class="c win">6</td><td>Spielpunkte</td><td class="c num">49:26</td></tr>
+      <tr><td>Unentschieden</td><td class="c draw">1</td><td>Einzel-Gewinnquote</td><td class="c num">63%</td></tr>
+      <tr><td>Niederlagen</td><td class="c loss">2</td><td>Doppel-Gewinnquote</td><td class="c num">50%</td></tr>
+      <tr><td>Tabellenplatz</td><td class="c num">3/11</td><td>Spiele gespielt</td><td class="c num">9/20</td></tr>
+    </tbody>
+  </table>
+  <div class="hinweis">Einzel 38:22 · Doppel 4:4 · Kontrolle Tabelle: 49:26 / 19 P</div>
+</section>
+<section id="s11" class="section">
+  <div class="sec-header">ARC · Archiv</div>
+  <p class="leer">Das Archiv je Runde wird im nächsten Schritt aus denselben Daten erzeugt.</p>
+</section>
+
+</body>
+</html>

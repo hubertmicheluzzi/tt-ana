@@ -1,0 +1,55 @@
+"""Tests für tools/gen_live.py mit den Daten im Repo."""
+import json, os, sys, unittest
+HIER = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.join(HIER, "..")
+sys.path.insert(0, os.path.join(ROOT, "tools"))
+import gen_live as G
+from ttana_format import lade_konfiguration
+
+
+class GenLive(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.bewerbe, cls.k = lade_konfiguration(os.path.join(ROOT, "konfiguration", "2026-27.json"))
+        cls.vorlage = open(os.path.join(ROOT, "vorlagen", "live.html"), encoding="utf-8").read()
+        cls.erg = {}
+        for bid, konf in cls.bewerbe.items():
+            pfad = os.path.join(ROOT, "daten", "2026-27", f"{bid}.json")
+            if os.path.exists(pfad):
+                d = json.load(open(pfad, encoding="utf-8"))
+                cls.erg[bid] = G.bauen(bid, konf, cls.k, d, cls.vorlage, cls.bewerbe)
+
+    def test_kontrolle_gegen_tabelle(self):
+        # Punkte und Spielpunkte des Fokus-Teams müssen zur Tabellenzeile passen
+        for bid, (_, i) in self.erg.items():
+            if self.bewerbe[bid]["typ"] == "cup":
+                continue
+            self.assertEqual(i["tabelle"], f'{i["spielpunkte"]} / {i["punkte"]} P', bid)
+
+    def test_elf_sektionen_und_noindex(self):
+        for bid, (seite, _) in self.erg.items():
+            self.assertIn('name="robots" content="noindex', seite, bid)
+            for n in range(1, 12):
+                self.assertIn(f'id="s{n:02d}"', seite, bid)
+            self.assertNotIn("__", seite.split("<body", 1)[1], bid)  # keine offenen Platzhalter
+
+    def test_zweimal_gleich(self):
+        for bid, konf in self.bewerbe.items():
+            if bid in self.erg:
+                with open(os.path.join(ROOT, "daten", "2026-27", f"{bid}.json"), encoding="utf-8") as f:
+                    d = json.load(f)
+                self.assertEqual(G.bauen(bid, konf, self.k, d, self.vorlage, self.bewerbe)[0], self.erg[bid][0])
+
+    def test_tabelle_oettv_reihung(self):
+        d = {"spiele": [
+            {"status": "gespielt", "heim": "A", "gast": "B", "punkteHeim": 6, "punkteGast": 4, "partien": []},
+            {"status": "gespielt", "heim": "C", "gast": "D", "punkteHeim": 5, "punkteGast": 5, "partien": []},
+            {"status": "gespielt", "heim": "E", "gast": "F", "punkteHeim": 6, "punkteGast": 0, "kampflos": "gast", "partien": []},
+        ]}
+        z = {r["mannschaft"]: r for r in G.tabelle_berechnen(d, self.k["verbaende"]["oettv"]["punkte"])}
+        self.assertEqual((z["A"]["punkte"], z["B"]["punkte"], z["C"]["punkte"], z["F"]["punkte"]), (3, 1, 2, 0))
+        self.assertEqual(z["E"]["platz"], 1)  # 3 P, besseres Spielverhältnis als A
+
+
+if __name__ == "__main__":
+    unittest.main()
