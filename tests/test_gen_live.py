@@ -5,6 +5,7 @@ ROOT = os.path.join(HIER, "..")
 sys.path.insert(0, os.path.join(ROOT, "tools"))
 import gen_live as G
 import steuerseite as ST
+import cup_baum as CB
 from ttana_format import pruefe
 from ttana_format import lade_konfiguration
 
@@ -68,6 +69,25 @@ class GenLive(unittest.TestCase):
         # Termine: nur offene Spiele, keine gespielten
         t = ST.termine(alle["w1"], self.bewerbe["w1"])
         self.assertTrue(t and all(x["b"] == "w1" for x in t))
+
+    def test_cup_baum(self):
+        k = self.bewerbe["cupc"]
+        self.assertEqual(len(k["auslosung"]), 16)
+        with open(os.path.join(ROOT, "daten", "2026-27", "cupc.json"), encoding="utf-8") as f:
+            d = json.load(f)
+        seiten = CB.bauen(d, k, self.k["saison"])
+        self.assertEqual(set(seiten), {"cupc_baum.html", "cupc_baum_handy.html"})
+        for name, html in seiten.items():
+            self.assertIn('content="noindex', html, name)
+            self.assertNotIn("__CUPDATEN__", html)
+            self.assertNotIn("__EINZEL__", html)
+            # eingebetteter Text darf das Skript nicht vorzeitig beenden (Kommentar in einzel.js)
+            self.assertIn("<\\/script>", html, name)
+            self.assertEqual(html.count("</script>"), 4 if name == "cupc_baum.html" else 3, name)
+        # alle Paarungen liegen in der Auslosung
+        teams = set(k["auslosung"])
+        r1 = [s for s in d["spiele"] if s["runde"] == 1]
+        self.assertTrue(all(s["heim"] in teams and s["gast"] in teams for s in r1))
 
 
 if __name__ == "__main__":

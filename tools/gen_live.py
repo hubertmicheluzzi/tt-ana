@@ -19,7 +19,7 @@ from datetime import date
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from ttana_format import lade_konfiguration, pruefe
-import steuerseite
+import steuerseite, cup_baum
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 WTAG = ['Mo.', 'Di.', 'Mi.', 'Do.', 'Fr.', 'Sa.', 'So.']
@@ -341,7 +341,7 @@ def bauen(bid, konf, k_saison, daten, vorlage, alle_bewerbe):
 
     # S05 Tabelle
     if cup:
-        teile.append(sektion('s05', 'TAB · Cup', '  <p class="leer">Im Cup gibt es keine Tabelle; der Turnierbaum folgt als eigene Ansicht.</p>'))
+        teile.append(sektion('s05', 'TAB · Cup', f'  <p class="leer">Im Cup gibt es keine Tabelle. Den ganzen Bewerb zeigt der <a href="{bid}_baum.html" style="color:var(--team-hell)">Turnierbaum</a>.</p>' if konf.get('auslosung') else '  <p class="leer">Im Cup gibt es keine Tabelle.</p>'))
     else:
         tr = ''
         for z in tab:
@@ -464,6 +464,9 @@ def main():
     os.makedirs(ziel, exist_ok=True)
     geaendert = 0
     dateien = {f'{b}.html': s for b, s in seiten.items()}
+    for b in seiten:
+        if bewerbe[b]['typ'] == 'cup':
+            dateien.update(cup_baum.bauen(alle[b], bewerbe[b], k_saison['saison']))
     if not a.bewerb:
         farben = {b: farbe(bewerbe[b], k_saison['verbaende'][bewerbe[b]['verband']]) for b in infos}
         dateien['index.html'] = steuerseite.bauen(infos, k_saison, bewerbe, alle, pruef, farben)

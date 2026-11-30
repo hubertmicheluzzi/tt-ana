@@ -1,272 +1,293 @@
 {
-  "format": "tt-ana-saison/1",
-  "saison": "2026/27",
-  "zeitraum": {
-    "von": "2026-07",
-    "bis": "2027-06",
-    "hinweis": "MS-Jahr: Ende Juli bis Anfang Juni"
+ "format": "tt-ana-saison/1",
+ "saison": "2026/27",
+ "zeitraum": {
+  "von": "2026-07",
+  "bis": "2027-06",
+  "hinweis": "MS-Jahr: Ende Juli bis Anfang Juni"
+ },
+ "verbaende": {
+  "wttv": {
+   "name": "WTTV",
+   "punkte": {
+    "sieg": 2,
+    "unentschieden": 1,
+    "niederlage": 0,
+    "nichtAngetreten": 0
+   },
+   "zugang": "xttv-api",
+   "farbschema": "blau"
   },
-  "verbaende": {
-    "wttv": {
-      "name": "WTTV",
-      "punkte": {
-        "sieg": 2,
-        "unentschieden": 1,
-        "niederlage": 0,
-        "nichtAngetreten": 0
-      },
-      "zugang": "xttv-api",
-      "farbschema": "blau"
-    },
-    "voeb": {
-      "name": "VÖB",
-      "punkte": {
-        "sieg": 3,
-        "unentschieden": 1,
-        "niederlage": 0,
-        "nichtAngetreten": 0
-      },
-      "zugang": "safari",
-      "farbschema": "orange"
-    },
-    "oettv": {
-      "name": "ÖTTV",
-      "punkte": {
-        "sieg": 3,
-        "unentschieden": 2,
-        "niederlage": 1,
-        "nichtAngetreten": 0,
-        "hinweis": "Niederlage = 1 Antrittspunkt (Bundesligabestimmungen § 4/§ 5)"
-      },
-      "zugang": "xttv-api",
-      "farbschema": null,
-      "offen": "Farbe für ÖTTV festlegen"
-    }
+  "voeb": {
+   "name": "VÖB",
+   "punkte": {
+    "sieg": 3,
+    "unentschieden": 1,
+    "niederlage": 0,
+    "nichtAngetreten": 0
+   },
+   "zugang": "safari",
+   "farbschema": "orange"
   },
-  "bewerbe": [
-    {
-      "id": "w1",
-      "label": "W1",
-      "verband": "wttv",
-      "typ": "meisterschaft",
-      "liga": "3. Klasse B",
-      "fokus": "DOEB3",
-      "verein": "Union Döbling",
-      "datenweg": "macmini",
-      "leagueId": 8957,
-      "teamId": 55340,
-      "partien": [
-        "I",
-        "II",
-        "III",
-        "IIIA",
-        "IV",
-        "V",
-        "VI",
-        "VII",
-        "VIII",
-        "IX"
-      ],
-      "idQuelle": "tt-verwaltung: WTTV_LIGEN (tt_xttv_import.py); W1=55340 (DOEB3) von Hubert am 30.11.2026 bestätigt"
+  "oettv": {
+   "name": "ÖTTV",
+   "punkte": {
+    "sieg": 3,
+    "unentschieden": 2,
+    "niederlage": 1,
+    "nichtAngetreten": 0,
+    "hinweis": "Niederlage = 1 Antrittspunkt (Bundesligabestimmungen § 4/§ 5)"
+   },
+   "zugang": "xttv-api",
+   "farbschema": null,
+   "offen": "Farbe für ÖTTV festlegen"
+  }
+ },
+ "bewerbe": [
+  {
+   "id": "w1",
+   "label": "W1",
+   "verband": "wttv",
+   "typ": "meisterschaft",
+   "liga": "3. Klasse B",
+   "fokus": "DOEB3",
+   "verein": "Union Döbling",
+   "datenweg": "macmini",
+   "leagueId": 8957,
+   "teamId": 55340,
+   "partien": [
+    "I",
+    "II",
+    "III",
+    "IIIA",
+    "IV",
+    "V",
+    "VI",
+    "VII",
+    "VIII",
+    "IX"
+   ],
+   "idQuelle": "tt-verwaltung: WTTV_LIGEN (tt_xttv_import.py); W1=55340 (DOEB3) von Hubert am 30.11.2026 bestätigt"
+  },
+  {
+   "id": "w2",
+   "label": "W2",
+   "verband": "wttv",
+   "typ": "meisterschaft",
+   "liga": "Gruppe VIb",
+   "fokus": "DOEB6",
+   "verein": "Union Döbling",
+   "datenweg": "macmini",
+   "leagueId": 8970,
+   "teamId": 55341,
+   "partien": [
+    "I",
+    "II",
+    "III",
+    "IIIA",
+    "IV",
+    "V",
+    "VI",
+    "VII",
+    "VIII",
+    "IX"
+   ],
+   "idQuelle": "tt-verwaltung: WTTV_LIGEN (tt_xttv_import.py); W1=55340 (DOEB3) von Hubert am 30.11.2026 bestätigt"
+  },
+  {
+   "id": "v1",
+   "label": "V1",
+   "verband": "voeb",
+   "typ": "meisterschaft",
+   "liga": "1. Klasse B",
+   "fokus": "DÖB 1",
+   "verein": "Union Döbling",
+   "datenweg": "macmini",
+   "leagueId": 4220124,
+   "teamId": 3106,
+   "partien": [
+    "I",
+    "II",
+    "III",
+    "IIIA",
+    "IV",
+    "V",
+    "VI",
+    "VII",
+    "VIII",
+    "IX"
+   ],
+   "idQuelle": "tt-verwaltung: VOEB_SEITEN (tt_xttv_import.py), voeb_holen.sh"
+  },
+  {
+   "id": "v2",
+   "label": "V2",
+   "verband": "voeb",
+   "typ": "meisterschaft",
+   "liga": "4. Klasse",
+   "fokus": "DÖB 2",
+   "verein": "Union Döbling",
+   "datenweg": "macmini",
+   "leagueId": 4220127,
+   "teamId": 3107,
+   "partien": [
+    "I",
+    "II",
+    "III",
+    "IIIA",
+    "IV",
+    "V",
+    "VI",
+    "VII",
+    "VIII",
+    "IX"
+   ],
+   "idQuelle": "tt-verwaltung: VOEB_SEITEN (tt_xttv_import.py), voeb_holen.sh"
+  },
+  {
+   "id": "cupc",
+   "label": "Cup C",
+   "verband": "wttv",
+   "typ": "cup",
+   "liga": "WTTV-Cup, Bewerb C",
+   "fokus": "DOEB1",
+   "verein": "Union Döbling",
+   "datenweg": "action",
+   "leagueId": 8980,
+   "teamId": 55245,
+   "farbe": "#B100E7",
+   "partien": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7"
+   ],
+   "spielformate": {
+    "2 Spieler": {
+     "partien": 5,
+     "ende": "alle Partien werden gespielt",
+     "nummern": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E"
+     ],
+     "reihenfolge": [
+      "1:A",
+      "2:B",
+      "Doppel",
+      "1:B",
+      "2:A"
+     ]
     },
-    {
-      "id": "w2",
-      "label": "W2",
-      "verband": "wttv",
-      "typ": "meisterschaft",
-      "liga": "Gruppe VIb",
-      "fokus": "DOEB6",
-      "verein": "Union Döbling",
-      "datenweg": "macmini",
-      "leagueId": 8970,
-      "teamId": 55341,
-      "partien": [
-        "I",
-        "II",
-        "III",
-        "IIIA",
-        "IV",
-        "V",
-        "VI",
-        "VII",
-        "VIII",
-        "IX"
-      ],
-      "idQuelle": "tt-verwaltung: WTTV_LIGEN (tt_xttv_import.py); W1=55340 (DOEB3) von Hubert am 30.11.2026 bestätigt"
+    "3 Spieler": {
+     "partien": 7,
+     "ende": "wer zuerst 4 Siege hat, gewinnt; danach keine weiteren Partien",
+     "reihenfolge": [
+      "A1:B1",
+      "A2:B2",
+      "A3:B3",
+      "Doppel 1",
+      "A1:B2",
+      "A2:B1",
+      "Doppel 2"
+     ],
+     "nummern": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7"
+     ]
     },
-    {
-      "id": "v1",
-      "label": "V1",
-      "verband": "voeb",
-      "typ": "meisterschaft",
-      "liga": "1. Klasse B",
-      "fokus": "DÖB 1",
-      "verein": "Union Döbling",
-      "datenweg": "macmini",
-      "leagueId": 4220124,
-      "teamId": 3106,
-      "partien": [
-        "I",
-        "II",
-        "III",
-        "IIIA",
-        "IV",
-        "V",
-        "VI",
-        "VII",
-        "VIII",
-        "IX"
-      ],
-      "idQuelle": "tt-verwaltung: VOEB_SEITEN (tt_xttv_import.py), voeb_holen.sh"
-    },
-    {
-      "id": "v2",
-      "label": "V2",
-      "verband": "voeb",
-      "typ": "meisterschaft",
-      "liga": "4. Klasse",
-      "fokus": "DÖB 2",
-      "verein": "Union Döbling",
-      "datenweg": "macmini",
-      "leagueId": 4220127,
-      "teamId": 3107,
-      "partien": [
-        "I",
-        "II",
-        "III",
-        "IIIA",
-        "IV",
-        "V",
-        "VI",
-        "VII",
-        "VIII",
-        "IX"
-      ],
-      "idQuelle": "tt-verwaltung: VOEB_SEITEN (tt_xttv_import.py), voeb_holen.sh"
-    },
-    {
-      "id": "cupc",
-      "label": "Cup C",
-      "verband": "wttv",
-      "typ": "cup",
-      "liga": "WTTV-Cup, Bewerb C",
-      "fokus": "DOEB1",
-      "verein": "Union Döbling",
-      "datenweg": "action",
-      "leagueId": 8980,
-      "teamId": 55245,
-      "farbe": "#B100E7",
-      "partien": [
-        "1",
-        "2",
-        "3",
-        "4",
-        "5",
-        "6",
-        "7"
-      ],
-      "spielformate": {
-        "2 Spieler": {
-          "partien": 5,
-          "ende": "alle Partien werden gespielt",
-          "nummern": [
-            "A",
-            "B",
-            "C",
-            "D",
-            "E"
-          ],
-          "reihenfolge": [
-            "1:A",
-            "2:B",
-            "Doppel",
-            "1:B",
-            "2:A"
-          ]
-        },
-        "3 Spieler": {
-          "partien": 7,
-          "ende": "wer zuerst 4 Siege hat, gewinnt; danach keine weiteren Partien",
-          "reihenfolge": [
-            "A1:B1",
-            "A2:B2",
-            "A3:B3",
-            "Doppel 1",
-            "A1:B2",
-            "A2:B1",
-            "Doppel 2"
-          ],
-          "nummern": [
-            "1",
-            "2",
-            "3",
-            "4",
-            "5",
-            "6",
-            "7"
-          ]
-        },
-        "wo": "tritt ein Team im 3er-Format nur mit 2 Spielern an, werden die betroffenen Partien w.o. gewertet",
-        "hinweis": "laut Hubert 30.11.2026; die XTTV-API liefert w.o.-Partien und teils die letzte Partie nicht mit"
-      }
-    },
-    {
-      "id": "ugaen1",
-      "label": "UGÄN1",
-      "verband": "oettv",
-      "typ": "meisterschaft",
-      "liga": "2. Herren-Bundesliga",
-      "fokus": "UGÄN1",
-      "verein": "UTTC Gänserndorf",
-      "datenweg": "action",
-      "leagueId": 8904,
-      "teamId": 54116,
-      "partien": [
-        "1",
-        "2",
-        "3",
-        "4",
-        "5",
-        "6",
-        "7",
-        "8",
-        "9",
-        "10"
-      ],
-      "spielsystem": {
-        "spieler": 3,
-        "tische": 2,
-        "reihenfolge": [
-          "A1:B1",
-          "A2:B2",
-          "A3:B3 (U23)",
-          "A2:B1",
-          "A1:B3",
-          "A3:B2",
-          "A2:B3",
-          "A3:B1",
-          "A1:B2",
-          "Doppel"
-        ],
-        "ende": "Match endet mit dem 6. Siegpunkt; Doppel (Nr. 10) nur, wenn nach 9 Einzeln niemand 6 Siege hat; mögliche Endstände 6:0 bis 6:4 oder 5:5",
-        "u23": "mindestens 1 U23-Spieler auf A3/B3, sonst 0:6 strafverifiziert (Antrittspunkt bleibt)",
-        "vierterSpieler": "ein Reservespieler (AR/BR), Einwechslung vor Spiel 4 oder 7; die API vergibt Ersatzspielen eigene Nummern (z. B. 11, 12, 16)",
-        "satz5": "normal bis 11"
-      },
-      "tabellenreihung": [
-        "Punkte",
-        "Spielverhältnis (Quotient)",
-        "gewonnene Spiele",
-        "Satzverhältnis"
-      ],
-      "saisonstruktur": {
-        "durchgang1": "Sep–Feb, jeder gegen jeden, 15 Runden",
-        "durchgang2": "Feb–Mai, Play-off oben (Plätze 1–8) und unten (9–16), neue Liga-ID",
-        "bonuspunkte": "Hälfte der Punkte aus Durchgang 1, aufgerundet",
-        "aufAbstieg": "1. oben steigt auf; 2. oben Qualifikation; 14.–16. steigen ab"
-      },
-      "regeln": "doku/regeln_ugaen1_2026-27.md"
-    }
-  ],
-  "hinweis": "Teil A der Steuerseite. Wird einmal pro MS-Jahr (Ende Juli) neu angelegt."
+    "wo": "tritt ein Team im 3er-Format nur mit 2 Spielern an, werden die betroffenen Partien w.o. gewertet",
+    "hinweis": "laut Hubert 30.11.2026; die XTTV-API liefert w.o.-Partien und teils die letzte Partie nicht mit"
+   },
+   "auslosung": [
+    "HAK1",
+    "NFS1",
+    "LSV2",
+    "DOEB1",
+    "SSH1",
+    "LSV1",
+    "TT142",
+    "TT141",
+    "EDEN1",
+    "KONT1",
+    "OLYM1",
+    "SKFL1",
+    "LENZ1",
+    "SKFL2",
+    "SGPF1",
+    "Freilos"
+   ],
+   "auslosungHinweis": "16 Startplätze in Auslosungs-Reihenfolge (Platz 1-2 = Spiel 1 der 1. Runde, ungerader Platz = Heim); aus cup/data/auslosung.json übernommen",
+   "baumFarbe": "#B100E7",
+   "hervorheben": "DOEB"
+  },
+  {
+   "id": "ugaen1",
+   "label": "UGÄN1",
+   "verband": "oettv",
+   "typ": "meisterschaft",
+   "liga": "2. Herren-Bundesliga",
+   "fokus": "UGÄN1",
+   "verein": "UTTC Gänserndorf",
+   "datenweg": "action",
+   "leagueId": 8904,
+   "teamId": 54116,
+   "partien": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10"
+   ],
+   "spielsystem": {
+    "spieler": 3,
+    "tische": 2,
+    "reihenfolge": [
+     "A1:B1",
+     "A2:B2",
+     "A3:B3 (U23)",
+     "A2:B1",
+     "A1:B3",
+     "A3:B2",
+     "A2:B3",
+     "A3:B1",
+     "A1:B2",
+     "Doppel"
+    ],
+    "ende": "Match endet mit dem 6. Siegpunkt; Doppel (Nr. 10) nur, wenn nach 9 Einzeln niemand 6 Siege hat; mögliche Endstände 6:0 bis 6:4 oder 5:5",
+    "u23": "mindestens 1 U23-Spieler auf A3/B3, sonst 0:6 strafverifiziert (Antrittspunkt bleibt)",
+    "vierterSpieler": "ein Reservespieler (AR/BR), Einwechslung vor Spiel 4 oder 7; die API vergibt Ersatzspielen eigene Nummern (z. B. 11, 12, 16)",
+    "satz5": "normal bis 11"
+   },
+   "tabellenreihung": [
+    "Punkte",
+    "Spielverhältnis (Quotient)",
+    "gewonnene Spiele",
+    "Satzverhältnis"
+   ],
+   "saisonstruktur": {
+    "durchgang1": "Sep–Feb, jeder gegen jeden, 15 Runden",
+    "durchgang2": "Feb–Mai, Play-off oben (Plätze 1–8) und unten (9–16), neue Liga-ID",
+    "bonuspunkte": "Hälfte der Punkte aus Durchgang 1, aufgerundet",
+    "aufAbstieg": "1. oben steigt auf; 2. oben Qualifikation; 14.–16. steigen ab"
+   },
+   "regeln": "doku/regeln_ugaen1_2026-27.md"
+  }
+ ],
+ "hinweis": "Teil A der Steuerseite. Wird einmal pro MS-Jahr (Ende Juli) neu angelegt."
 }

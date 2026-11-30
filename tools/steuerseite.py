@@ -64,8 +64,9 @@ def bauen(infos, k_saison, bewerbe, alle_daten, pruefungen, farben):
                    f'  <div class="kopf"><span class="pill voll">{e(k["label"])}</span><span class="amp grau" id="amp2-{bid}"></span></div>\n'
                    f'  <div class="info">{i["gespielt"]} Spiele · {i["punkte"]} Punkte{rang}</div>\n'
                    f'  <div class="info dim">Zuletzt: {e(i["letzte"])}</div>\n'
-                   f'  <div class="knoepfe"><a class="knopf" href="{bid}.html">Status</a>'
-                   f'<span class="knopf aus" title="folgt: Claude-Analyse per Knopf">Analyse</span>'
+                   f'  <div class="knoepfe"><a class="knopf" href="{bid}.html">Status</a>' +
+                   (f'<a class="knopf" href="{bid}_baum.html">Baum</a>' if k.get('auslosung') else '') +
+                   f'<span class="knopf aus" title="folgt: Claude-Analyse per Knopf">Analyse</span>' +
                    f'<span class="knopf aus" title="folgt: Archiv je Runde">Archiv</span></div>\n</div>\n')
 
     # ---------- Daten für das Skript im Browser
