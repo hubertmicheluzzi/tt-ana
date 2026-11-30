@@ -4,6 +4,8 @@ HIER = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.join(HIER, "..")
 sys.path.insert(0, os.path.join(ROOT, "tools"))
 import gen_live as G
+import steuerseite as ST
+from ttana_format import pruefe
 from ttana_format import lade_konfiguration
 
 
@@ -49,6 +51,23 @@ class GenLive(unittest.TestCase):
         z = {r["mannschaft"]: r for r in G.tabelle_berechnen(d, self.k["verbaende"]["oettv"]["punkte"])}
         self.assertEqual((z["A"]["punkte"], z["B"]["punkte"], z["C"]["punkte"], z["F"]["punkte"]), (3, 1, 2, 0))
         self.assertEqual(z["E"]["platz"], 1)  # 3 P, besseres Spielverhältnis als A
+
+    def test_steuerseite(self):
+        alle, pr, fa = {}, {}, {}
+        for bid in self.erg:
+            with open(os.path.join(ROOT, "daten", "2026-27", f"{bid}.json"), encoding="utf-8") as f:
+                alle[bid] = json.load(f)
+            pr[bid] = pruefe(alle[bid], self.bewerbe[bid])
+            fa[bid] = G.farbe(self.bewerbe[bid], self.k["verbaende"][self.bewerbe[bid]["verband"]])
+        seite = ST.bauen({b: i for b, (_, i) in self.erg.items()}, self.k, self.bewerbe, alle, pr, fa)
+        self.assertIn('content="noindex', seite)
+        self.assertNotIn("__", seite.split("<body", 1)[1])
+        self.assertEqual(seite.count('class="karte"'), len(self.erg))
+        for bid in self.erg:
+            self.assertIn(f'href="{bid}.html"', seite)
+        # Termine: nur offene Spiele, keine gespielten
+        t = ST.termine(alle["w1"], self.bewerbe["w1"])
+        self.assertTrue(t and all(x["b"] == "w1" for x in t))
 
 
 if __name__ == "__main__":

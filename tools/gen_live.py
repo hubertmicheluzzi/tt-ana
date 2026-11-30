@@ -18,7 +18,8 @@ import argparse, html, json, os, sys
 from datetime import date
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from ttana_format import lade_konfiguration
+from ttana_format import lade_konfiguration, pruefe
+import steuerseite
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 WTAG = ['Mo.', 'Di.', 'Mi.', 'Do.', 'Fr.', 'Sa.', 'So.']
@@ -438,28 +439,6 @@ def bauen(bid, konf, k_saison, daten, vorlage, alle_bewerbe):
                    'letzte': rd, 'stand': daten['stand']}
 
 
-def uebersicht(infos, k_saison, bewerbe):
-    zeilen = ''
-    for bid, i in infos.items():
-        k = bewerbe[bid]
-        zeilen += (f'      <tr><td><a href="{bid}.html" style="color:#e6edf3">{e(k["label"])}</a></td><td>{e(k_saison["verbaende"][k["verband"]]["name"])} · {e(k["liga"])}</td>'
-                   f'<td class="c">{i["gespielt"]}</td><td class="c num">{i["punkte"]}</td><td class="c">{i["rang"] or "–"}</td>'
-                   f'<td style="font-size:11px;color:var(--text-muted)">{e(i["letzte"])}</td></tr>\n')
-    return f'''<!DOCTYPE html>
-<html lang="de"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="robots" content="noindex, nofollow"><title>TT-Ana · Übersicht</title>
-<style>body{{font-family:'Segoe UI',Arial,sans-serif;background:#0d1117;color:#c9d1d9;font-size:14px;padding:16px 12px}}
-h1{{font-size:18px;color:#e6edf3;margin:0 0 4px}} p{{font-size:12px;color:#6e7681;margin:0 0 12px}}
-table{{width:100%;border-collapse:collapse}} th{{font-size:11px;color:#6e7681;text-align:left;border-bottom:1px solid #30363d;padding:4px 8px}}
-td{{padding:6px 8px;border-bottom:1px solid #1f2937}} .c{{text-align:center}}</style></head>
-<body><h1>TT-Ana · Saison {e(k_saison["saison"])}</h1>
-<p>Vorläufige Übersicht; die Steuerseite mit Teil A und B folgt.</p>
-<div style="overflow-x:auto"><table><thead><tr><th>Team</th><th>Bewerb</th><th class="c">Sp</th><th class="c">P</th><th class="c">Rang</th><th>Letztes Spiel</th></tr></thead>
-<tbody>
-{zeilen}</tbody></table></div></body></html>
-'''
-
-
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--saison', default='2026-27')
@@ -469,9 +448,11 @@ def main():
     bewerbe, k_saison = lade_konfiguration(os.path.join(ROOT, 'konfiguration', f'{a.saison}.json'))
     vorlage = open(os.path.join(ROOT, 'vorlagen', 'live.html'), encoding='utf-8').read()
     vorhanden = {b: k for b, k in bewerbe.items() if os.path.exists(os.path.join(ROOT, 'daten', a.saison, f'{b}.json'))}
-    infos, seiten = {}, {}
+    infos, seiten, alle, pruef = {}, {}, {}, {}
     for bid in (a.bewerb or vorhanden):
-        daten = json.load(open(os.path.join(ROOT, 'daten', a.saison, f'{bid}.json'), encoding='utf-8'))
+        with open(os.path.join(ROOT, 'daten', a.saison, f'{bid}.json'), encoding='utf-8') as f:
+            daten = alle[bid] = json.load(f)
+        pruef[bid] = pruefe(daten, bewerbe[bid])
         seiten[bid], infos[bid] = bauen(bid, bewerbe[bid], k_saison, daten, vorlage, vorhanden)
         i = infos[bid]
         print(f'{bid}: {i["gespielt"]} Spiele, {i["punkte"]} P, Spielpunkte {i["spielpunkte"]}, Rang {i["rang"]}/{i["mannschaften"]}'
@@ -484,7 +465,8 @@ def main():
     geaendert = 0
     dateien = {f'{b}.html': s for b, s in seiten.items()}
     if not a.bewerb:
-        dateien['index.html'] = uebersicht(infos, k_saison, bewerbe)
+        farben = {b: farbe(bewerbe[b], k_saison['verbaende'][bewerbe[b]['verband']]) for b in infos}
+        dateien['index.html'] = steuerseite.bauen(infos, k_saison, bewerbe, alle, pruef, farben)
     for name, inhalt in dateien.items():
         pfad = os.path.join(ziel, name)
         if not os.path.exists(pfad) or open(pfad, encoding='utf-8').read() != inhalt:
