@@ -4,7 +4,8 @@
 Testmodus (Standard): zeigt nur, was entstehen würde, schreibt nichts.
 Scharf:               --ausfuehren  schreibt daten/<saison>/<bewerb>.json
 
-Aufruf: python3 tools/umwandeln_alt.py --doeb <doeb-termine/data> --cup <cup/data> [--ausfuehren]
+Aufruf: python3 tools/umwandeln_alt.py --doeb <doeb-termine/data> [--cup <cup/data>] [--ausfuehren]
+In der Abruf-Action nur mit --doeb (Cup C kommt dort direkt von der API).
 Zweck: das Format an echten Daten erproben. Später liefern Mac mini und Action direkt tt-ana/1.
 """
 import argparse, json, os, sys
@@ -92,7 +93,7 @@ def aus_cup(bid, konf, cup):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--doeb", required=True)
-    ap.add_argument("--cup", required=True)
+    ap.add_argument("--cup")
     ap.add_argument("--ausfuehren", action="store_true")
     a = ap.parse_args()
     hier = os.path.dirname(os.path.abspath(__file__))
@@ -102,7 +103,8 @@ def main():
     ergebnis = {}
     for bid in ("w1", "w2", "v1", "v2"):
         ergebnis[bid] = aus_doeb(bid, bewerbe[bid], termine["bewerbe"][bid], tabellen["bewerbe"].get(bid), termine["stand"])
-    ergebnis["cupc"] = aus_cup("cupc", bewerbe["cupc"], json.load(open(os.path.join(a.cup, "c.json"), encoding="utf-8")))
+    if a.cup:
+        ergebnis["cupc"] = aus_cup("cupc", bewerbe["cupc"], json.load(open(os.path.join(a.cup, "c.json"), encoding="utf-8")))
     ziel = os.path.join(hier, "..", "daten", "2026-27")
     fehler = 0
     for bid, d in ergebnis.items():

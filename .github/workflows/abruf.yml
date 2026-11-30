@@ -15,6 +15,8 @@ concurrency:
 jobs:
   abruf:
     runs-on: ubuntu-latest
+    env:
+      DOEB_TOKEN: ${{ secrets.DOEB_TERMINE_TOKEN }}   # Lesezugriff auf das private Repo doeb-termine
     steps:
       - uses: actions/checkout@v5
       - name: Tests
@@ -23,6 +25,20 @@ jobs:
         env:
           WTTV_API_KEY: ${{ secrets.WTTV_API_KEY }}
         run: python3 tools/xttv_abruf.py --ausfuehren
+      - name: W1, W2, V1, V2 aus doeb-termine holen (Mac mini schreibt dorthin)
+        if: env.DOEB_TOKEN != ''
+        uses: actions/checkout@v5
+        with:
+          repository: hubertmicheluzzi/doeb-termine
+          token: ${{ secrets.DOEB_TERMINE_TOKEN }}
+          path: _doeb
+      - name: W1, W2, V1, V2 umwandeln
+        run: |
+          if [ -d _doeb/data ]; then
+            python3 tools/umwandeln_alt.py --doeb _doeb/data --ausfuehren
+          else
+            echo "doeb-termine nicht lesbar (Secret DOEB_TERMINE_TOKEN fehlt) - W1, W2, V1, V2 bleiben unverändert."
+          fi
       - name: Daten prüfen
         run: python3 tools/pruefe_daten.py daten/2026-27/*.json
       - name: LIVE-Seiten erzeugen
