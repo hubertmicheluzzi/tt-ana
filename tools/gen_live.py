@@ -526,7 +526,12 @@ def main():
             dateien.update(cup_baum.bauen(alle[b], bewerbe[b], k_saison['saison']))
     if not a.bewerb:
         farben = {b: farbe(bewerbe[b], k_saison['verbaende'][bewerbe[b]['verband']]) for b in infos}
-        dateien['index.html'] = steuerseite.bauen(infos, k_saison, bewerbe, alle, pruef, farben)
+        status_pfad = os.path.join(ROOT, 'daten', 'status', 'macmini.json')
+        geraet = None
+        if os.path.exists(status_pfad):
+            with open(status_pfad, encoding='utf-8') as f:
+                geraet = json.load(f)
+        dateien['index.html'] = steuerseite.bauen(infos, k_saison, bewerbe, alle, pruef, farben, geraet)
         dateien['archiv.html'] = archiv_seite.bauen(archive, k_saison, bewerbe, farben, ziel)
     for name, inhalt in dateien.items():
         pfad = os.path.join(ziel, name)

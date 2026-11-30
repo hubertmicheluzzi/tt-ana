@@ -36,6 +36,7 @@ jobs:
         run: |
           if [ -d _doeb/data ]; then
             python3 tools/umwandeln_alt.py --doeb _doeb/data --ausfuehren
+            if [ -f _doeb/status/macmini.json ]; then mkdir -p daten/status && cp _doeb/status/macmini.json daten/status/macmini.json; fi
           else
             echo "doeb-termine nicht lesbar (Secret DOEB_TERMINE_TOKEN fehlt) - W1, W2, V1, V2 bleiben unverändert."
           fi

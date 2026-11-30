@@ -33,7 +33,7 @@ def termine(daten, konf):
     return aus
 
 
-def bauen(infos, k_saison, bewerbe, alle_daten, pruefungen, farben):
+def bauen(infos, k_saison, bewerbe, alle_daten, pruefungen, farben, geraet=None):
     """infos/alle_daten/pruefungen/farben: dict je Bewerb-id. pruefungen = (fehler, warnungen)."""
     ids = list(infos)
     # ---------- Teil A: Konfiguration je Verband
@@ -70,7 +70,10 @@ def bauen(infos, k_saison, bewerbe, alle_daten, pruefungen, farben):
                    f'<a class="knopf" href="archiv.html#{bid}">Archiv</a></div>\n</div>\n')
 
     # ---------- Daten für das Skript im Browser
-    js = {'bewerbe': {}, 'termine': [], 'lauf': LAUF_TAGE, 'rot': ROT_TAGE}
+    js = {'bewerbe': {}, 'termine': [], 'lauf': LAUF_TAGE, 'rot': ROT_TAGE,
+          # nur Ampelfarben und Uhrzeit, keine Details (die bleiben privat in Nextcloud)
+          'geraet': {'zeit': geraet.get('zeit'), 'bereiche': {k: v for k, v in geraet.get('bereiche', {}).items()
+                                                               if v in ('gruen', 'gelb', 'rot')}} if geraet else None}
     for bid in ids:
         k, d = bewerbe[bid], alle_daten[bid]
         fehler, _ = pruefungen[bid]
@@ -108,6 +111,8 @@ td{padding:6px;border-bottom:1px solid #1f2937;vertical-align:middle} .c{text-al
 .knoepfe{display:flex;gap:8px;margin-top:10px} .knopf{flex:1;text-align:center;border:1px solid var(--f);color:var(--fh);border-radius:6px;padding:8px 0;text-decoration:none;font-size:13px;font-weight:600}
 a.knopf:hover{background:var(--f);color:#fff} .knopf.aus{border-color:var(--line);color:var(--grau);cursor:default}
 .termin .tag{white-space:nowrap} .termin .ca{color:var(--dim);font-size:11px} .leer{color:var(--dim);font-size:13px}
+.mini{display:inline-flex;align-items:center;gap:4px;margin-right:8px;white-space:nowrap;color:var(--text)} .mini .amp{width:10px;height:10px}
+.dim2{color:var(--dim)} #geraet{align-items:flex-start} #geraet #amp-geraet{margin-top:3px;flex:none} #geraet-text{flex:1;line-height:1.7}
 .fuss{font-size:11px;color:var(--dim);margin-top:24px}
 @media (max-width:520px){body{padding:12px} .weg{display:none}}
 </style></head>
@@ -118,7 +123,7 @@ a.knopf:hover{background:var(--f);color:#fff} .knopf.aus{border-color:var(--line
 <h2>A · Status</h2>
 <div class="gesamt"><span class="amp grau" id="amp-gesamt"></span><div><b id="gesamt-text">Status wird geprüft …</b>
 <ul id="meldungen"></ul></div></div>
-<div class="zeile"><span class="amp grau"></span>Mac mini und Internet: Meldung folgt mit dem Statusbericht des Mac mini.</div>
+<div class="zeile" id="geraet"><span class="amp grau" id="amp-geraet"></span><span id="geraet-text">Mac mini: noch kein Statusbericht.</span></div>
 
 <h2>A · Mannschaften dieser Saison</h2>
 __TEIL_A__
@@ -130,7 +135,7 @@ __KARTEN__</div>
 <p class="leer" style="margin:-4px 0 8px">Meisterschaft und Cup, die nächsten 10 Spiele.</p>
 <table><thead><tr><th>Datum</th><th>Team</th><th class="c">H/A</th><th>Gegner</th></tr></thead><tbody id="termine"></tbody></table>
 
-<p class="fuss">Ampel: grün = alles aktuell · gelb = ein Ergebnis fehlt seit mehr als 2 Tagen · rot = seit mehr als 7 Tagen oder die Daten sind fehlerhaft.</p>
+<p class="fuss">Mac mini: gelb, wenn er sich seit mehr als 18 Stunden nicht gemeldet hat, rot nach 36 Stunden. Ampel: grün = alles aktuell · gelb = ein Ergebnis fehlt seit mehr als 2 Tagen · rot = seit mehr als 7 Tagen oder die Daten sind fehlerhaft.</p>
 </main>
 <script>
 const D=__DATEN__;
@@ -149,6 +154,20 @@ for(const [bid,b] of Object.entries(D.bewerbe)){
     if(n>D.rot)st='rot';else if(RANG[st]<2)st='gelb';
     meld.push(b.label+': Ergebnis gegen '+t.g+' vom '+dm(t.d)+' fehlt seit '+n+' Tagen.');}
   document.querySelectorAll('#amp-'+bid+' .amp, #amp2-'+bid).forEach(el=>el.className='amp '+st);
+  if(RANG[st]>RANG[gesamt])gesamt=st;
+}
+const NAMEN={hardware:'Hardware',internet:'Internet',nextcloud:'Nextcloud',backup:'Backup',abgleich:'Datenabgleich'};
+if(D.geraet&&D.geraet.zeit){
+  const std=Math.round((Date.now()-new Date(D.geraet.zeit))/36e5);
+  let st='gruen';for(const v of Object.values(D.geraet.bereiche))if(RANG[v]>RANG[st])st=v;
+  const probl=Object.entries(D.geraet.bereiche).filter(([k,v])=>v!=='gruen').map(([k])=>NAMEN[k]||k);
+  if(probl.length)meld.push('Mac mini: '+probl.join(', ')+' prüfen (Details in Nextcloud).');
+  if(std>36){st='rot';meld.push('Mac mini meldet sich seit '+std+' Stunden nicht.');}
+  else if(std>18){if(RANG[st]<2)st='gelb';meld.push('Mac mini meldet sich seit '+std+' Stunden nicht.');}
+  document.getElementById('amp-geraet').className='amp '+st;
+  document.getElementById('geraet-text').innerHTML='Mac mini · '+Object.entries(D.geraet.bereiche).map(([k,v])=>
+    '<span class="mini"><span class="amp '+v+'"></span>'+esc(NAMEN[k]||k)+'</span>').join(' ')+
+    ' <span class="dim2">· Meldung vor '+(std<1?'weniger als 1':std)+' Std.</span>';
   if(RANG[st]>RANG[gesamt])gesamt=st;
 }
 document.getElementById('amp-gesamt').className='amp '+gesamt;
