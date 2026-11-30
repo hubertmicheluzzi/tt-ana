@@ -12,7 +12,8 @@
       "punkte": {
         "sieg": 2,
         "unentschieden": 1,
-        "niederlage": 0
+        "niederlage": 0,
+        "nichtAngetreten": 0
       },
       "zugang": "xttv-api",
       "farbschema": "blau"
@@ -22,17 +23,24 @@
       "punkte": {
         "sieg": 3,
         "unentschieden": 1,
-        "niederlage": 0
+        "niederlage": 0,
+        "nichtAngetreten": 0
       },
       "zugang": "safari",
       "farbschema": "orange"
     },
     "oettv": {
       "name": "ÖTTV",
-      "punkte": null,
+      "punkte": {
+        "sieg": 3,
+        "unentschieden": 2,
+        "niederlage": 1,
+        "nichtAngetreten": 0,
+        "hinweis": "Niederlage = 1 Antrittspunkt (Bundesligabestimmungen § 4/§ 5)"
+      },
       "zugang": "xttv-api",
       "farbschema": null,
-      "offen": "Punkteschema und Farbe aus REAna UGÄN1 übernehmen"
+      "offen": "Farbe für ÖTTV festlegen"
     }
   },
   "bewerbe": [
@@ -213,8 +221,51 @@
       "datenweg": "action",
       "leagueId": 8904,
       "teamId": 54116,
-      "partien": null,
-      "offen": "Spielreihenfolge (9 Einzel + 1 Doppel) und Mannschaftscode aus REAna/API übernehmen"
+      "partien": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10"
+      ],
+      "spielsystem": {
+        "spieler": 3,
+        "tische": 2,
+        "reihenfolge": [
+          "A1:B1",
+          "A2:B2",
+          "A3:B3 (U23)",
+          "A2:B1",
+          "A1:B3",
+          "A3:B2",
+          "A2:B3",
+          "A3:B1",
+          "A1:B2",
+          "Doppel"
+        ],
+        "ende": "Match endet mit dem 6. Siegpunkt; Doppel (Nr. 10) nur, wenn nach 9 Einzeln niemand 6 Siege hat; mögliche Endstände 6:0 bis 6:4 oder 5:5",
+        "u23": "mindestens 1 U23-Spieler auf A3/B3, sonst 0:6 strafverifiziert (Antrittspunkt bleibt)",
+        "vierterSpieler": "ein Reservespieler (AR/BR), Einwechslung vor Spiel 4 oder 7; die API vergibt Ersatzspielen eigene Nummern (z. B. 11, 12, 16)",
+        "satz5": "normal bis 11"
+      },
+      "tabellenreihung": [
+        "Punkte",
+        "Spielverhältnis (Quotient)",
+        "gewonnene Spiele",
+        "Satzverhältnis"
+      ],
+      "saisonstruktur": {
+        "durchgang1": "Sep–Feb, jeder gegen jeden, 15 Runden",
+        "durchgang2": "Feb–Mai, Play-off oben (Plätze 1–8) und unten (9–16), neue Liga-ID",
+        "bonuspunkte": "Hälfte der Punkte aus Durchgang 1, aufgerundet",
+        "aufAbstieg": "1. oben steigt auf; 2. oben Qualifikation; 14.–16. steigen ab"
+      },
+      "regeln": "doku/regeln_ugaen1_2026-27.md"
     }
   ],
   "hinweis": "Teil A der Steuerseite. Wird einmal pro MS-Jahr (Ende Juli) neu angelegt."

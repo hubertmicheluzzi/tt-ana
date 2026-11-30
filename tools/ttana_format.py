@@ -61,7 +61,7 @@ def pruefe(daten, bewerb_konf=None):
         siege = {"heim": 0, "gast": 0}
         for p in s.get("partien") or []:
             po = f"{o} Partie {p.get('nr')}"
-            if erlaubte_nr and p.get("nr") not in erlaubte_nr:
+            if erlaubte_nr and p.get("nr") not in erlaubte_nr and p.get("ersatz") is None:
                 f(f"{po}: Nummer nicht in der Spielordnung des Bewerbs")
             if p.get("art") not in ("Einzel", "Doppel"):
                 f(f"{po}: art {p.get('art')!r} ungültig")
