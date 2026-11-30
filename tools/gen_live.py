@@ -256,7 +256,7 @@ def bauen(bid, konf, k_saison, daten, vorlage, alle_bewerbe):
     ver = mth = mtb = geg = ''
     verlauf = []
     for g in eigene:
-        dg = f'{g["durchgang"]}.{g["runde"]}'
+        dg = f'R{g["runde"]}' if cup else f'{g["durchgang"]}.{g["runde"]}'
         pt = ' <span style="font-size:10px;color:var(--text-dim)">(PT)</span>' if g['platztausch'] else ''
         if not g['gespielt']:
             if g['status'] == 'verschoben' or (gespielt and g['datum'] < gespielt[-1]['datum']):
@@ -290,7 +290,7 @@ def bauen(bid, konf, k_saison, daten, vorlage, alle_bewerbe):
     T = konf['label']
     teile = []
     letzte = gespielt[-1] if gespielt else None
-    rd = f'DG{letzte["durchgang"]} R{letzte["runde"]} · {dmy(letzte["datum"])}' if letzte else 'vor Saisonbeginn'
+    rd = (f'Runde {letzte["runde"]}' if cup else f'DG{letzte["durchgang"]} R{letzte["runde"]}') + f' · {dmy(letzte["datum"])}' if letzte else 'vor Saisonbeginn'
 
     # S01 Ergebnis
     if letzte:
@@ -325,7 +325,7 @@ def bauen(bid, konf, k_saison, daten, vorlage, alle_bewerbe):
 
     # S03 Saisonverlauf
     teile.append(sektion('s03', 'VERL · Saisonverlauf',
-                         tabelle_html([('DG.R', 0), ('Datum', 0), ('H/A', 0), ('Gegner', 0), ('Erg', 1), ('MP', 1), ('P', 1)], ver)
+                         tabelle_html([('Runde' if cup else 'DG.R', 0), ('Datum', 0), ('H/A', 0), ('Gegner', 0), ('Erg', 1), ('MP', 1), ('P', 1)], ver)
                          + f'\n  <div class="hinweis">Sp {len(gespielt)} · S {cnt["S"]} · U {cnt["U"]} · N {cnt["N"]} · P {pts} · Spielpunkte {sp[0]}:{sp[1]} · {sysnote}</div>'))
 
     # S04 Spielerstatistik
@@ -364,7 +364,7 @@ def bauen(bid, konf, k_saison, daten, vorlage, alle_bewerbe):
         info = f'{F} – {nx["gegner"]}' if nx['ha'] == 'H' else f'{nx["gegner"]} – {F}'
         stat = (f'Rang {ng["platz"]} · {ng["spiele"]} Sp · {ng["siege"]}S-{ng["unentschieden"]}U-{ng["niederlagen"]}N · {ng["einzel"]} · {ng["punkte"]} P') if ng else ''
         inhalt = f'''  <div class="next-match">
-    <div class="next-match-title">Nächstes Spiel · DG{nx["durchgang"]} R{nx["runde"]}</div>
+    <div class="next-match-title">Nächstes Spiel · {f'Runde {nx["runde"]}' if cup else f'DG{nx["durchgang"]} R{nx["runde"]}'}</div>
     <div class="next-match-info">{e(info)}</div>
     <div class="next-match-sub">{wtag(nx["datum"])} {dmy(nx["datum"])} · {e(nx["zeit"])} · {"Heimspiel" if nx["ha"] == "H" else "Auswärtsspiel"}{" · verschoben" if nx["status"] == "verschoben" else ""}</div>
   </div>
@@ -400,7 +400,7 @@ def bauen(bid, konf, k_saison, daten, vorlage, alle_bewerbe):
 
     # S09 Gegnerprofile
     teile.append(sektion('s09', 'GEG · Gegnerprofile',
-                         tabelle_html([('Gegner', 0), ('DG.R', 1), ('H/A', 1), ('Erg', 1), ('Bemerkung', 0)], geg)))
+                         tabelle_html([('Gegner', 0), ('Runde' if cup else 'DG.R', 1), ('H/A', 1), ('Erg', 1), ('Bemerkung', 0)], geg)))
 
     # S10 Kennzahlen
     es = sum(v[0] for v in st.values()); en = sum(v[1] for v in st.values())
