@@ -59,8 +59,7 @@
         "VIII",
         "IX"
       ],
-      "idQuelle": "tt-verwaltung: WTTV_LIGEN (tt_xttv_import.py)",
-      "idOffen": "Zuordnung 55340/55341 zu W1/W2 aus Nextcloud-Tabelle Gruppen bestätigen"
+      "idQuelle": "tt-verwaltung: WTTV_LIGEN (tt_xttv_import.py); W1=55340 (DOEB3) von Hubert am 30.11.2026 bestätigt"
     },
     {
       "id": "w2",
@@ -85,8 +84,7 @@
         "VIII",
         "IX"
       ],
-      "idQuelle": "tt-verwaltung: WTTV_LIGEN (tt_xttv_import.py)",
-      "idOffen": "Zuordnung 55340/55341 zu W1/W2 aus Nextcloud-Tabelle Gruppen bestätigen"
+      "idQuelle": "tt-verwaltung: WTTV_LIGEN (tt_xttv_import.py); W1=55340 (DOEB3) von Hubert am 30.11.2026 bestätigt"
     },
     {
       "id": "v1",
