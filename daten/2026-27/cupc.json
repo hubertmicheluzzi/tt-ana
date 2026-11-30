@@ -1,6 +1,6 @@
 {
  "format": "tt-ana/1",
- "stand": "2026-11-28T22:48:28Z",
+ "stand": "2026-11-30T13:18:48Z",
  "quelle": "xttv-api",
  "saison": "2026/27",
  "bewerb": "cupc",
@@ -8,77 +8,77 @@
  "mannschaften": [
   {
    "code": "DOEB1",
-   "name": "Union Döbling",
+   "name": "Union Döbling 1",
    "xttvId": 55245
   },
   {
    "code": "EDEN1",
-   "name": "TTK Eden",
+   "name": "TTK Eden 1",
    "xttvId": 55518
   },
   {
    "code": "HAK1",
-   "name": "SC Hakoah",
+   "name": "Hakoah 1",
    "xttvId": 55695
   },
   {
    "code": "KONT1",
-   "name": "TT Campus Brigittenau Kontakt Wien",
+   "name": "Kontakt 1",
    "xttvId": 55127
   },
   {
    "code": "LENZ1",
-   "name": "ATUS Langenzersdorf",
+   "name": "Langenzersdorf 1",
    "xttvId": 55292
   },
   {
    "code": "LSV1",
-   "name": "Lehrersportverein",
+   "name": "Lehrersportverein 1",
    "xttvId": 55879
   },
   {
    "code": "LSV2",
-   "name": "Lehrersportverein",
+   "name": "Lehrersportverein 2",
    "xttvId": 55911
   },
   {
    "code": "NFS1",
-   "name": "TTK Naturfreunde Stadlau",
+   "name": "Naturfreunde Stadlau 1",
    "xttvId": 55254
   },
   {
    "code": "OLYM1",
-   "name": "ASVÖ TTC Olympic Wien",
+   "name": "Olympic 1",
    "xttvId": 55848
   },
   {
    "code": "SGPF1",
-   "name": "SG Post Sport Verein Wien - ASKÖ Floridsdorf",
+   "name": "SG Post-Floridsdorf 1",
    "xttvId": 55657
   },
   {
    "code": "SKFL1",
-   "name": "SG Sportklub - Flötzersteig",
+   "name": "Sportklub / Flötzersteig 1",
    "xttvId": 55746
   },
   {
    "code": "SKFL2",
-   "name": "SG Sportklub - Flötzersteig",
+   "name": "Sportklub / Flötzersteig 2",
    "xttvId": 55797
   },
   {
    "code": "SSH1",
-   "name": "Spielgemeinschaft TTC Spar/Hobby Centre Vienna",
+   "name": "Spar/Hobby Centre Vienna 1",
    "xttvId": 55782
   },
   {
    "code": "TT141",
-   "name": "ASKÖ Tischtennis Wien 14",
+   "name": "ASKÖ TT 14 1",
    "xttvId": 55416
   },
   {
    "code": "TT142",
-   "name": "ASKÖ Tischtennis Wien 14",
+   "name": "ASKÖ TT 14 2",
    "xttvId": 55553
   }
  ],
@@ -377,9 +377,144 @@
    "bestaetigt": true,
    "punkteHeim": 4,
    "punkteGast": 1,
-   "aufstellungHeim": [],
-   "aufstellungGast": [],
-   "partien": []
+   "aufstellungHeim": [
+    {
+     "name": "Harald",
+     "xttvId": null
+    },
+    {
+     "name": "Selcuk",
+     "xttvId": null
+    },
+    {
+     "name": "Alexander",
+     "xttvId": null
+    }
+   ],
+   "aufstellungGast": [
+    {
+     "name": "Constantin",
+     "xttvId": null
+    },
+    {
+     "name": "Gabriel",
+     "xttvId": null
+    },
+    {
+     "name": "Paul",
+     "xttvId": null
+    }
+   ],
+   "partien": [
+    {
+     "nr": "1",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Constantin",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Harald",
+       "xttvId": null
+      }
+     ],
+     "saetze": "3:0",
+     "saetzeDetail": null,
+     "sieger": "heim",
+     "ersatz": null
+    },
+    {
+     "nr": "2",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Gabriel",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Selcuk",
+       "xttvId": null
+      }
+     ],
+     "saetze": "3:2",
+     "saetzeDetail": null,
+     "sieger": "heim",
+     "ersatz": null
+    },
+    {
+     "nr": "3",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Paul",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Alexander",
+       "xttvId": null
+      }
+     ],
+     "saetze": "1:3",
+     "saetzeDetail": null,
+     "sieger": "gast",
+     "ersatz": null
+    },
+    {
+     "nr": "4",
+     "art": "Doppel",
+     "heim": [
+      {
+       "name": "Gabriel",
+       "xttvId": null
+      },
+      {
+       "name": "Paul",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Alexander",
+       "xttvId": null
+      },
+      {
+       "name": "Selcuk",
+       "xttvId": null
+      }
+     ],
+     "saetze": "3:2",
+     "saetzeDetail": null,
+     "sieger": "heim",
+     "ersatz": null
+    },
+    {
+     "nr": "5",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Gabriel",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Harald",
+       "xttvId": null
+      }
+     ],
+     "saetze": "3:0",
+     "saetzeDetail": null,
+     "sieger": "heim",
+     "ersatz": null
+    }
+   ]
   },
   {
    "id": 455413,
@@ -969,7 +1104,7 @@
    "platztausch": false,
    "status": "gespielt",
    "verschobenVon": null,
-   "kampflos": null,
+   "kampflos": "gast",
    "bestaetigt": true,
    "punkteHeim": 4,
    "punkteGast": 0,
