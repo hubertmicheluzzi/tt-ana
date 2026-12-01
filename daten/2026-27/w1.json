@@ -1697,11 +1697,21 @@
   {
    "durchgang": 1,
    "nachRunde": 7,
-   "datum": "2026-11-29",
+   "datum": "2026-12-01",
    "quelle": "berechnet",
    "zeilen": [
     {
      "platz": 1,
+     "mannschaft": "NFS7",
+     "spiele": 8,
+     "siege": 6,
+     "unentschieden": 1,
+     "niederlagen": 1,
+     "einzel": "44:23",
+     "punkte": 13
+    },
+    {
+     "platz": 2,
      "mannschaft": "SGWF8",
      "spiele": 8,
      "siege": 6,
@@ -1711,7 +1721,7 @@
      "punkte": 13
     },
     {
-     "platz": 2,
+     "platz": 3,
      "mannschaft": "HAK2",
      "spiele": 7,
      "siege": 5,
@@ -1719,16 +1729,6 @@
      "niederlagen": 0,
      "einzel": "41:21",
      "punkte": 12
-    },
-    {
-     "platz": 3,
-     "mannschaft": "NFS7",
-     "spiele": 7,
-     "siege": 5,
-     "unentschieden": 1,
-     "niederlagen": 1,
-     "einzel": "38:21",
-     "punkte": 11
     },
     {
      "platz": 4,
@@ -1783,11 +1783,11 @@
     {
      "platz": 9,
      "mannschaft": "KONT7",
-     "spiele": 7,
+     "spiele": 8,
      "siege": 1,
      "unentschieden": 1,
-     "niederlagen": 5,
-     "einzel": "23:39",
+     "niederlagen": 6,
+     "einzel": "25:45",
      "punkte": 3
     },
     {
