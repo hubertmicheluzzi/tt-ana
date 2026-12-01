@@ -1,0 +1,1548 @@
+{
+ "format": "tt-ana/1",
+ "stand": "2026-12-01T16:25:25Z",
+ "quelle": "xttv-api",
+ "saison": "2026/27",
+ "bewerb": "wu15i",
+ "fokus": "DOEB1",
+ "mannschaften": [
+  {
+   "code": "DOEB1",
+   "name": "Union Döbling 1",
+   "xttvId": 56087
+  },
+  {
+   "code": "EDEN1",
+   "name": "TTK Eden 1",
+   "xttvId": 56224
+  },
+  {
+   "code": "LENZ2",
+   "name": "Langenzersdorf 2",
+   "xttvId": 56232
+  },
+  {
+   "code": "SKFL3",
+   "name": "Sportklub / Flötzersteig 3",
+   "xttvId": 56185
+  },
+  {
+   "code": "TT141",
+   "name": "ASKÖ TT 14 1",
+   "xttvId": 56090
+  }
+ ],
+ "spiele": [
+  {
+   "id": 469191,
+   "durchgang": 1,
+   "runde": 1,
+   "datum": "2026-10-03",
+   "zeit": "13:00",
+   "datumGenau": true,
+   "heim": "SKFL3",
+   "gast": "LENZ2",
+   "platztausch": false,
+   "status": "gespielt",
+   "verschobenVon": null,
+   "kampflos": null,
+   "bestaetigt": false,
+   "punkteHeim": 1,
+   "punkteGast": 3,
+   "aufstellungHeim": [
+    {
+     "name": "Laurin",
+     "xttvId": null
+    },
+    {
+     "name": "Lukas",
+     "xttvId": null
+    },
+    {
+     "name": "Moritz",
+     "xttvId": null
+    }
+   ],
+   "aufstellungGast": [
+    {
+     "name": "Tobias",
+     "xttvId": null
+    },
+    {
+     "name": "Sebastian",
+     "xttvId": null
+    },
+    {
+     "name": "Tobias",
+     "xttvId": null
+    }
+   ],
+   "partien": [
+    {
+     "nr": "I",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Laurin",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Tobias",
+       "xttvId": null
+      }
+     ],
+     "saetze": "3:0",
+     "saetzeDetail": null,
+     "sieger": "heim",
+     "ersatz": null
+    },
+    {
+     "nr": "II",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Lukas",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Sebastian",
+       "xttvId": null
+      }
+     ],
+     "saetze": "0:3",
+     "saetzeDetail": null,
+     "sieger": "gast",
+     "ersatz": null
+    },
+    {
+     "nr": "III",
+     "art": "Doppel",
+     "heim": [
+      {
+       "name": "Moritz",
+       "xttvId": null
+      },
+      {
+       "name": "Laurin",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Tobias",
+       "xttvId": null
+      },
+      {
+       "name": "Sebastian",
+       "xttvId": null
+      }
+     ],
+     "saetze": "0:3",
+     "saetzeDetail": null,
+     "sieger": "gast",
+     "ersatz": null
+    },
+    {
+     "nr": "IIIA",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Laurin",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Sebastian",
+       "xttvId": null
+      }
+     ],
+     "saetze": "0:3",
+     "saetzeDetail": null,
+     "sieger": "gast",
+     "ersatz": null
+    }
+   ]
+  },
+  {
+   "id": 469192,
+   "durchgang": 1,
+   "runde": 1,
+   "datum": "2026-10-03",
+   "zeit": "13:00",
+   "datumGenau": true,
+   "heim": "EDEN1",
+   "gast": "DOEB1",
+   "platztausch": false,
+   "status": "gespielt",
+   "verschobenVon": null,
+   "kampflos": null,
+   "bestaetigt": false,
+   "punkteHeim": 3,
+   "punkteGast": 0,
+   "aufstellungHeim": [
+    {
+     "name": "David",
+     "xttvId": null
+    },
+    {
+     "name": "Antoni",
+     "xttvId": null
+    },
+    {
+     "name": "Tobias",
+     "xttvId": null
+    }
+   ],
+   "aufstellungGast": [
+    {
+     "name": "Martin",
+     "xttvId": null
+    },
+    {
+     "name": "Aeneas",
+     "xttvId": null
+    },
+    {
+     "name": "Martin",
+     "xttvId": null
+    }
+   ],
+   "partien": [
+    {
+     "nr": "I",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Martin",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "David",
+       "xttvId": null
+      }
+     ],
+     "saetze": "3:2",
+     "saetzeDetail": null,
+     "sieger": "heim",
+     "ersatz": null
+    },
+    {
+     "nr": "II",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Aeneas",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Antoni",
+       "xttvId": null
+      }
+     ],
+     "saetze": "3:0",
+     "saetzeDetail": null,
+     "sieger": "heim",
+     "ersatz": null
+    },
+    {
+     "nr": "III",
+     "art": "Doppel",
+     "heim": [
+      {
+       "name": "Martin",
+       "xttvId": null
+      },
+      {
+       "name": "Aeneas",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Tobias",
+       "xttvId": null
+      },
+      {
+       "name": "David",
+       "xttvId": null
+      }
+     ],
+     "saetze": "3:1",
+     "saetzeDetail": null,
+     "sieger": "heim",
+     "ersatz": null
+    }
+   ]
+  },
+  {
+   "id": 469194,
+   "durchgang": 1,
+   "runde": 2,
+   "datum": "2026-10-03",
+   "zeit": "14:00",
+   "datumGenau": true,
+   "heim": "TT141",
+   "gast": "SKFL3",
+   "platztausch": false,
+   "status": "gespielt",
+   "verschobenVon": null,
+   "kampflos": null,
+   "bestaetigt": false,
+   "punkteHeim": 3,
+   "punkteGast": 0,
+   "aufstellungHeim": [
+    {
+     "name": "Elias",
+     "xttvId": null
+    },
+    {
+     "name": "Fabian",
+     "xttvId": null
+    },
+    {
+     "name": "Elias",
+     "xttvId": null
+    }
+   ],
+   "aufstellungGast": [
+    {
+     "name": "Lukas",
+     "xttvId": null
+    },
+    {
+     "name": "Moritz",
+     "xttvId": null
+    },
+    {
+     "name": "Laurin",
+     "xttvId": null
+    }
+   ],
+   "partien": [
+    {
+     "nr": "I",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Elias",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Lukas",
+       "xttvId": null
+      }
+     ],
+     "saetze": "3:0",
+     "saetzeDetail": null,
+     "sieger": "heim",
+     "ersatz": null
+    },
+    {
+     "nr": "II",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Fabian",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Moritz",
+       "xttvId": null
+      }
+     ],
+     "saetze": "3:0",
+     "saetzeDetail": null,
+     "sieger": "heim",
+     "ersatz": null
+    },
+    {
+     "nr": "III",
+     "art": "Doppel",
+     "heim": [
+      {
+       "name": "Elias",
+       "xttvId": null
+      },
+      {
+       "name": "Fabian",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Laurin",
+       "xttvId": null
+      },
+      {
+       "name": "Lukas",
+       "xttvId": null
+      }
+     ],
+     "saetze": "3:0",
+     "saetzeDetail": null,
+     "sieger": "heim",
+     "ersatz": null
+    }
+   ]
+  },
+  {
+   "id": 469193,
+   "durchgang": 1,
+   "runde": 2,
+   "datum": "2026-10-03",
+   "zeit": "14:00",
+   "datumGenau": true,
+   "heim": "LENZ2",
+   "gast": "EDEN1",
+   "platztausch": false,
+   "status": "gespielt",
+   "verschobenVon": null,
+   "kampflos": null,
+   "bestaetigt": false,
+   "punkteHeim": 1,
+   "punkteGast": 3,
+   "aufstellungHeim": [
+    {
+     "name": "Sebastian",
+     "xttvId": null
+    },
+    {
+     "name": "Tobias",
+     "xttvId": null
+    },
+    {
+     "name": "Sebastian",
+     "xttvId": null
+    }
+   ],
+   "aufstellungGast": [
+    {
+     "name": "Aeneas",
+     "xttvId": null
+    },
+    {
+     "name": "Martin",
+     "xttvId": null
+    },
+    {
+     "name": "Aeneas",
+     "xttvId": null
+    }
+   ],
+   "partien": [
+    {
+     "nr": "I",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Sebastian",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Aeneas",
+       "xttvId": null
+      }
+     ],
+     "saetze": "1:3",
+     "saetzeDetail": null,
+     "sieger": "gast",
+     "ersatz": null
+    },
+    {
+     "nr": "II",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Tobias",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Martin",
+       "xttvId": null
+      }
+     ],
+     "saetze": "0:3",
+     "saetzeDetail": null,
+     "sieger": "gast",
+     "ersatz": null
+    },
+    {
+     "nr": "III",
+     "art": "Doppel",
+     "heim": [
+      {
+       "name": "Sebastian",
+       "xttvId": null
+      },
+      {
+       "name": "Tobias",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Aeneas",
+       "xttvId": null
+      },
+      {
+       "name": "Martin",
+       "xttvId": null
+      }
+     ],
+     "saetze": "3:1",
+     "saetzeDetail": null,
+     "sieger": "heim",
+     "ersatz": null
+    },
+    {
+     "nr": "IIIA",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Sebastian",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Martin",
+       "xttvId": null
+      }
+     ],
+     "saetze": "1:3",
+     "saetzeDetail": null,
+     "sieger": "gast",
+     "ersatz": null
+    }
+   ]
+  },
+  {
+   "id": 469196,
+   "durchgang": 1,
+   "runde": 3,
+   "datum": "2026-10-03",
+   "zeit": "15:00",
+   "datumGenau": true,
+   "heim": "DOEB1",
+   "gast": "LENZ2",
+   "platztausch": false,
+   "status": "gespielt",
+   "verschobenVon": null,
+   "kampflos": null,
+   "bestaetigt": false,
+   "punkteHeim": 1,
+   "punkteGast": 3,
+   "aufstellungHeim": [
+    {
+     "name": "Tobias",
+     "xttvId": null
+    },
+    {
+     "name": "David",
+     "xttvId": null
+    },
+    {
+     "name": "Antoni",
+     "xttvId": null
+    }
+   ],
+   "aufstellungGast": [
+    {
+     "name": "Tobias",
+     "xttvId": null
+    },
+    {
+     "name": "Sebastian",
+     "xttvId": null
+    },
+    {
+     "name": "Tobias",
+     "xttvId": null
+    }
+   ],
+   "partien": [
+    {
+     "nr": "I",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Tobias",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Tobias",
+       "xttvId": null
+      }
+     ],
+     "saetze": "3:1",
+     "saetzeDetail": null,
+     "sieger": "heim",
+     "ersatz": null
+    },
+    {
+     "nr": "II",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "David",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Sebastian",
+       "xttvId": null
+      }
+     ],
+     "saetze": "2:3",
+     "saetzeDetail": null,
+     "sieger": "gast",
+     "ersatz": null
+    },
+    {
+     "nr": "III",
+     "art": "Doppel",
+     "heim": [
+      {
+       "name": "Antoni",
+       "xttvId": null
+      },
+      {
+       "name": "Tobias",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Tobias",
+       "xttvId": null
+      },
+      {
+       "name": "Sebastian",
+       "xttvId": null
+      }
+     ],
+     "saetze": "1:3",
+     "saetzeDetail": null,
+     "sieger": "gast",
+     "ersatz": null
+    },
+    {
+     "nr": "IIIA",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Tobias",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Sebastian",
+       "xttvId": null
+      }
+     ],
+     "saetze": "2:3",
+     "saetzeDetail": null,
+     "sieger": "gast",
+     "ersatz": null
+    }
+   ]
+  },
+  {
+   "id": 469195,
+   "durchgang": 1,
+   "runde": 3,
+   "datum": "2026-10-03",
+   "zeit": "15:00",
+   "datumGenau": true,
+   "heim": "EDEN1",
+   "gast": "TT141",
+   "platztausch": false,
+   "status": "gespielt",
+   "verschobenVon": null,
+   "kampflos": null,
+   "bestaetigt": false,
+   "punkteHeim": 2,
+   "punkteGast": 3,
+   "aufstellungHeim": [
+    {
+     "name": "Elias",
+     "xttvId": null
+    },
+    {
+     "name": "Fabian",
+     "xttvId": null
+    },
+    {
+     "name": "Elias",
+     "xttvId": null
+    }
+   ],
+   "aufstellungGast": [
+    {
+     "name": "Aeneas",
+     "xttvId": null
+    },
+    {
+     "name": "Martin",
+     "xttvId": null
+    },
+    {
+     "name": "Aeneas",
+     "xttvId": null
+    }
+   ],
+   "partien": [
+    {
+     "nr": "I",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Aeneas",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Elias",
+       "xttvId": null
+      }
+     ],
+     "saetze": "1:3",
+     "saetzeDetail": null,
+     "sieger": "gast",
+     "ersatz": null
+    },
+    {
+     "nr": "II",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Martin",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Fabian",
+       "xttvId": null
+      }
+     ],
+     "saetze": "3:2",
+     "saetzeDetail": null,
+     "sieger": "heim",
+     "ersatz": null
+    },
+    {
+     "nr": "III",
+     "art": "Doppel",
+     "heim": [
+      {
+       "name": "Aeneas",
+       "xttvId": null
+      },
+      {
+       "name": "Martin",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Elias",
+       "xttvId": null
+      },
+      {
+       "name": "Fabian",
+       "xttvId": null
+      }
+     ],
+     "saetze": "0:3",
+     "saetzeDetail": null,
+     "sieger": "gast",
+     "ersatz": null
+    },
+    {
+     "nr": "IIIA",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Martin",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Elias",
+       "xttvId": null
+      }
+     ],
+     "saetze": "3:2",
+     "saetzeDetail": null,
+     "sieger": "heim",
+     "ersatz": null
+    },
+    {
+     "nr": "IV",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Aeneas",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Fabian",
+       "xttvId": null
+      }
+     ],
+     "saetze": "0:3",
+     "saetzeDetail": null,
+     "sieger": "gast",
+     "ersatz": null
+    }
+   ]
+  },
+  {
+   "id": 469198,
+   "durchgang": 1,
+   "runde": 4,
+   "datum": "2026-10-03",
+   "zeit": "16:00",
+   "datumGenau": true,
+   "heim": "SKFL3",
+   "gast": "EDEN1",
+   "platztausch": false,
+   "status": "gespielt",
+   "verschobenVon": null,
+   "kampflos": null,
+   "bestaetigt": false,
+   "punkteHeim": 0,
+   "punkteGast": 3,
+   "aufstellungHeim": [
+    {
+     "name": "Laurin",
+     "xttvId": null
+    },
+    {
+     "name": "Moritz",
+     "xttvId": null
+    },
+    {
+     "name": "Laurin",
+     "xttvId": null
+    }
+   ],
+   "aufstellungGast": [
+    {
+     "name": "Martin",
+     "xttvId": null
+    },
+    {
+     "name": "Aeneas",
+     "xttvId": null
+    },
+    {
+     "name": "Martin",
+     "xttvId": null
+    }
+   ],
+   "partien": [
+    {
+     "nr": "I",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Laurin",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Martin",
+       "xttvId": null
+      }
+     ],
+     "saetze": "1:3",
+     "saetzeDetail": null,
+     "sieger": "gast",
+     "ersatz": null
+    },
+    {
+     "nr": "II",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Moritz",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Aeneas",
+       "xttvId": null
+      }
+     ],
+     "saetze": "1:3",
+     "saetzeDetail": null,
+     "sieger": "gast",
+     "ersatz": null
+    },
+    {
+     "nr": "III",
+     "art": "Doppel",
+     "heim": [
+      {
+       "name": "Laurin",
+       "xttvId": null
+      },
+      {
+       "name": "Moritz",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Martin",
+       "xttvId": null
+      },
+      {
+       "name": "Aeneas",
+       "xttvId": null
+      }
+     ],
+     "saetze": "2:3",
+     "saetzeDetail": null,
+     "sieger": "gast",
+     "ersatz": null
+    }
+   ]
+  },
+  {
+   "id": 469197,
+   "durchgang": 1,
+   "runde": 4,
+   "datum": "2026-10-03",
+   "zeit": "16:00",
+   "datumGenau": true,
+   "heim": "TT141",
+   "gast": "DOEB1",
+   "platztausch": false,
+   "status": "gespielt",
+   "verschobenVon": null,
+   "kampflos": null,
+   "bestaetigt": false,
+   "punkteHeim": 3,
+   "punkteGast": 0,
+   "aufstellungHeim": [
+    {
+     "name": "Elias",
+     "xttvId": null
+    },
+    {
+     "name": "Fabian",
+     "xttvId": null
+    },
+    {
+     "name": "Elias",
+     "xttvId": null
+    }
+   ],
+   "aufstellungGast": [
+    {
+     "name": "Antoni",
+     "xttvId": null
+    },
+    {
+     "name": "Tobias",
+     "xttvId": null
+    },
+    {
+     "name": "David",
+     "xttvId": null
+    }
+   ],
+   "partien": [
+    {
+     "nr": "I",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Elias",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Antoni",
+       "xttvId": null
+      }
+     ],
+     "saetze": "3:1",
+     "saetzeDetail": null,
+     "sieger": "heim",
+     "ersatz": null
+    },
+    {
+     "nr": "II",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Fabian",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Tobias",
+       "xttvId": null
+      }
+     ],
+     "saetze": "3:0",
+     "saetzeDetail": null,
+     "sieger": "heim",
+     "ersatz": null
+    },
+    {
+     "nr": "III",
+     "art": "Doppel",
+     "heim": [
+      {
+       "name": "Elias",
+       "xttvId": null
+      },
+      {
+       "name": "Fabian",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "David",
+       "xttvId": null
+      },
+      {
+       "name": "Antoni",
+       "xttvId": null
+      }
+     ],
+     "saetze": "3:1",
+     "saetzeDetail": null,
+     "sieger": "heim",
+     "ersatz": null
+    }
+   ]
+  },
+  {
+   "id": 469199,
+   "durchgang": 1,
+   "runde": 5,
+   "datum": "2026-10-03",
+   "zeit": "17:00",
+   "datumGenau": true,
+   "heim": "DOEB1",
+   "gast": "SKFL3",
+   "platztausch": false,
+   "status": "gespielt",
+   "verschobenVon": null,
+   "kampflos": null,
+   "bestaetigt": false,
+   "punkteHeim": 3,
+   "punkteGast": 2,
+   "aufstellungHeim": [
+    {
+     "name": "Laurin",
+     "xttvId": null
+    },
+    {
+     "name": "Moritz",
+     "xttvId": null
+    },
+    {
+     "name": "Lukas",
+     "xttvId": null
+    }
+   ],
+   "aufstellungGast": [
+    {
+     "name": "Tobias",
+     "xttvId": null
+    },
+    {
+     "name": "David",
+     "xttvId": null
+    },
+    {
+     "name": "Antoni",
+     "xttvId": null
+    }
+   ],
+   "partien": [
+    {
+     "nr": "I",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Tobias",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Laurin",
+       "xttvId": null
+      }
+     ],
+     "saetze": "2:3",
+     "saetzeDetail": null,
+     "sieger": "gast",
+     "ersatz": null
+    },
+    {
+     "nr": "II",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "David",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Moritz",
+       "xttvId": null
+      }
+     ],
+     "saetze": "1:3",
+     "saetzeDetail": null,
+     "sieger": "gast",
+     "ersatz": null
+    },
+    {
+     "nr": "III",
+     "art": "Doppel",
+     "heim": [
+      {
+       "name": "Antoni",
+       "xttvId": null
+      },
+      {
+       "name": "Tobias",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Lukas",
+       "xttvId": null
+      },
+      {
+       "name": "Moritz",
+       "xttvId": null
+      }
+     ],
+     "saetze": "3:0",
+     "saetzeDetail": null,
+     "sieger": "heim",
+     "ersatz": null
+    },
+    {
+     "nr": "IIIA",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "David",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Laurin",
+       "xttvId": null
+      }
+     ],
+     "saetze": "3:1",
+     "saetzeDetail": null,
+     "sieger": "heim",
+     "ersatz": null
+    },
+    {
+     "nr": "IV",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Tobias",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Moritz",
+       "xttvId": null
+      }
+     ],
+     "saetze": "3:1",
+     "saetzeDetail": null,
+     "sieger": "heim",
+     "ersatz": null
+    }
+   ]
+  },
+  {
+   "id": 469200,
+   "durchgang": 1,
+   "runde": 5,
+   "datum": "2026-10-03",
+   "zeit": "17:00",
+   "datumGenau": true,
+   "heim": "LENZ2",
+   "gast": "TT141",
+   "platztausch": false,
+   "status": "gespielt",
+   "verschobenVon": null,
+   "kampflos": null,
+   "bestaetigt": false,
+   "punkteHeim": 1,
+   "punkteGast": 3,
+   "aufstellungHeim": [
+    {
+     "name": "Elias",
+     "xttvId": null
+    },
+    {
+     "name": "Fabian",
+     "xttvId": null
+    },
+    {
+     "name": "Elias",
+     "xttvId": null
+    }
+   ],
+   "aufstellungGast": [
+    {
+     "name": "Tobias",
+     "xttvId": null
+    },
+    {
+     "name": "Sebastian",
+     "xttvId": null
+    },
+    {
+     "name": "Tobias",
+     "xttvId": null
+    }
+   ],
+   "partien": [
+    {
+     "nr": "I",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Tobias",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Elias",
+       "xttvId": null
+      }
+     ],
+     "saetze": "0:3",
+     "saetzeDetail": null,
+     "sieger": "gast",
+     "ersatz": null
+    },
+    {
+     "nr": "II",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Sebastian",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Fabian",
+       "xttvId": null
+      }
+     ],
+     "saetze": "3:2",
+     "saetzeDetail": null,
+     "sieger": "heim",
+     "ersatz": null
+    },
+    {
+     "nr": "III",
+     "art": "Doppel",
+     "heim": [
+      {
+       "name": "Tobias",
+       "xttvId": null
+      },
+      {
+       "name": "Sebastian",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Elias",
+       "xttvId": null
+      },
+      {
+       "name": "Fabian",
+       "xttvId": null
+      }
+     ],
+     "saetze": "0:3",
+     "saetzeDetail": null,
+     "sieger": "gast",
+     "ersatz": null
+    },
+    {
+     "nr": "IIIA",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Sebastian",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Elias",
+       "xttvId": null
+      }
+     ],
+     "saetze": "2:3",
+     "saetzeDetail": null,
+     "sieger": "gast",
+     "ersatz": null
+    }
+   ]
+  },
+  {
+   "id": 469201,
+   "durchgang": 2,
+   "runde": 1,
+   "datum": "2027-01-30",
+   "zeit": "13:00",
+   "datumGenau": true,
+   "heim": "LENZ2",
+   "gast": "SKFL3",
+   "platztausch": false,
+   "status": "geplant",
+   "verschobenVon": null,
+   "kampflos": null,
+   "bestaetigt": false,
+   "punkteHeim": null,
+   "punkteGast": null,
+   "aufstellungHeim": [],
+   "aufstellungGast": [],
+   "partien": []
+  },
+  {
+   "id": 469202,
+   "durchgang": 2,
+   "runde": 1,
+   "datum": "2027-01-30",
+   "zeit": "13:00",
+   "datumGenau": true,
+   "heim": "DOEB1",
+   "gast": "EDEN1",
+   "platztausch": false,
+   "status": "geplant",
+   "verschobenVon": null,
+   "kampflos": null,
+   "bestaetigt": false,
+   "punkteHeim": null,
+   "punkteGast": null,
+   "aufstellungHeim": [],
+   "aufstellungGast": [],
+   "partien": []
+  },
+  {
+   "id": 469203,
+   "durchgang": 2,
+   "runde": 2,
+   "datum": "2027-01-30",
+   "zeit": "14:00",
+   "datumGenau": true,
+   "heim": "EDEN1",
+   "gast": "LENZ2",
+   "platztausch": false,
+   "status": "geplant",
+   "verschobenVon": null,
+   "kampflos": null,
+   "bestaetigt": false,
+   "punkteHeim": null,
+   "punkteGast": null,
+   "aufstellungHeim": [],
+   "aufstellungGast": [],
+   "partien": []
+  },
+  {
+   "id": 469204,
+   "durchgang": 2,
+   "runde": 2,
+   "datum": "2027-01-30",
+   "zeit": "14:00",
+   "datumGenau": true,
+   "heim": "SKFL3",
+   "gast": "TT141",
+   "platztausch": false,
+   "status": "geplant",
+   "verschobenVon": null,
+   "kampflos": null,
+   "bestaetigt": false,
+   "punkteHeim": null,
+   "punkteGast": null,
+   "aufstellungHeim": [],
+   "aufstellungGast": [],
+   "partien": []
+  },
+  {
+   "id": 469205,
+   "durchgang": 2,
+   "runde": 3,
+   "datum": "2027-01-30",
+   "zeit": "15:00",
+   "datumGenau": true,
+   "heim": "TT141",
+   "gast": "EDEN1",
+   "platztausch": false,
+   "status": "geplant",
+   "verschobenVon": null,
+   "kampflos": null,
+   "bestaetigt": false,
+   "punkteHeim": null,
+   "punkteGast": null,
+   "aufstellungHeim": [],
+   "aufstellungGast": [],
+   "partien": []
+  },
+  {
+   "id": 469206,
+   "durchgang": 2,
+   "runde": 3,
+   "datum": "2027-01-30",
+   "zeit": "15:00",
+   "datumGenau": true,
+   "heim": "LENZ2",
+   "gast": "DOEB1",
+   "platztausch": false,
+   "status": "geplant",
+   "verschobenVon": null,
+   "kampflos": null,
+   "bestaetigt": false,
+   "punkteHeim": null,
+   "punkteGast": null,
+   "aufstellungHeim": [],
+   "aufstellungGast": [],
+   "partien": []
+  },
+  {
+   "id": 469207,
+   "durchgang": 2,
+   "runde": 4,
+   "datum": "2027-01-30",
+   "zeit": "16:00",
+   "datumGenau": true,
+   "heim": "DOEB1",
+   "gast": "TT141",
+   "platztausch": false,
+   "status": "geplant",
+   "verschobenVon": null,
+   "kampflos": null,
+   "bestaetigt": false,
+   "punkteHeim": null,
+   "punkteGast": null,
+   "aufstellungHeim": [],
+   "aufstellungGast": [],
+   "partien": []
+  },
+  {
+   "id": 469208,
+   "durchgang": 2,
+   "runde": 4,
+   "datum": "2027-01-30",
+   "zeit": "16:00",
+   "datumGenau": true,
+   "heim": "EDEN1",
+   "gast": "SKFL3",
+   "platztausch": false,
+   "status": "geplant",
+   "verschobenVon": null,
+   "kampflos": null,
+   "bestaetigt": false,
+   "punkteHeim": null,
+   "punkteGast": null,
+   "aufstellungHeim": [],
+   "aufstellungGast": [],
+   "partien": []
+  },
+  {
+   "id": 469209,
+   "durchgang": 2,
+   "runde": 5,
+   "datum": "2027-01-30",
+   "zeit": "17:00",
+   "datumGenau": true,
+   "heim": "SKFL3",
+   "gast": "DOEB1",
+   "platztausch": false,
+   "status": "geplant",
+   "verschobenVon": null,
+   "kampflos": null,
+   "bestaetigt": false,
+   "punkteHeim": null,
+   "punkteGast": null,
+   "aufstellungHeim": [],
+   "aufstellungGast": [],
+   "partien": []
+  },
+  {
+   "id": 469210,
+   "durchgang": 2,
+   "runde": 5,
+   "datum": "2027-01-30",
+   "zeit": "17:00",
+   "datumGenau": true,
+   "heim": "TT141",
+   "gast": "LENZ2",
+   "platztausch": false,
+   "status": "geplant",
+   "verschobenVon": null,
+   "kampflos": null,
+   "bestaetigt": false,
+   "punkteHeim": null,
+   "punkteGast": null,
+   "aufstellungHeim": [],
+   "aufstellungGast": [],
+   "partien": []
+  }
+ ],
+ "tabellen": []
+}
