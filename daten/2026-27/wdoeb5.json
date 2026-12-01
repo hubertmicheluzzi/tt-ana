@@ -1,0 +1,9248 @@
+{
+ "format": "tt-ana/1",
+ "stand": "2026-12-01T16:09:41Z",
+ "quelle": "xttv-api",
+ "saison": "2026/27",
+ "bewerb": "wdoeb5",
+ "fokus": "DOEB5",
+ "mannschaften": [
+  {
+   "code": "DOEB5",
+   "name": "Union Döbling 5",
+   "xttvId": 55339
+  },
+  {
+   "code": "LENZ8",
+   "name": "Langenzersdorf 8",
+   "xttvId": 55280
+  },
+  {
+   "code": "LSV10",
+   "name": "Lehrersportverein 10",
+   "xttvId": 55811
+  },
+  {
+   "code": "NFS12",
+   "name": "Naturfreunde Stadlau 12",
+   "xttvId": 55268
+  },
+  {
+   "code": "REN1",
+   "name": "Rennweg 1",
+   "xttvId": 55605
+  },
+  {
+   "code": "SGPF8",
+   "name": "SG Post-Floridsdorf 8",
+   "xttvId": 55645
+  },
+  {
+   "code": "SGWF14",
+   "name": "SPG Wohnpark Alt-Erlaa - Future 14",
+   "xttvId": 55894
+  },
+  {
+   "code": "SKFL17",
+   "name": "Sportklub / Flötzersteig 17",
+   "xttvId": 55766
+  },
+  {
+   "code": "TT146",
+   "name": "ASKÖ TT 14 6",
+   "xttvId": 55440
+  },
+  {
+   "code": "UMDI3",
+   "name": "UMDI Tischtenniskultur 3",
+   "xttvId": 55627
+  }
+ ],
+ "spiele": [
+  {
+   "id": 457507,
+   "durchgang": 1,
+   "runde": 1,
+   "datum": "2026-09-21",
+   "zeit": "19:00",
+   "datumGenau": true,
+   "heim": "UMDI3",
+   "gast": "TT146",
+   "platztausch": false,
+   "status": "gespielt",
+   "verschobenVon": null,
+   "kampflos": "heim",
+   "bestaetigt": true,
+   "punkteHeim": 0,
+   "punkteGast": 7,
+   "aufstellungHeim": [],
+   "aufstellungGast": [],
+   "partien": []
+  },
+  {
+   "id": 457503,
+   "durchgang": 1,
+   "runde": 1,
+   "datum": "2026-09-21",
+   "zeit": "19:00",
+   "datumGenau": true,
+   "heim": "SKFL17",
+   "gast": "LENZ8",
+   "platztausch": false,
+   "status": "gespielt",
+   "verschobenVon": null,
+   "kampflos": null,
+   "bestaetigt": true,
+   "punkteHeim": 6,
+   "punkteGast": 3,
+   "aufstellungHeim": [
+    {
+     "name": "Michael",
+     "xttvId": null
+    },
+    {
+     "name": "David",
+     "xttvId": null
+    },
+    {
+     "name": "Jonas",
+     "xttvId": null
+    }
+   ],
+   "aufstellungGast": [
+    {
+     "name": "Albert",
+     "xttvId": null
+    },
+    {
+     "name": "Elias",
+     "xttvId": null
+    },
+    {
+     "name": "Dorian",
+     "xttvId": null
+    }
+   ],
+   "partien": [
+    {
+     "nr": "I",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Albert",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Michael",
+       "xttvId": null
+      }
+     ],
+     "saetze": "3:0",
+     "saetzeDetail": null,
+     "sieger": "heim",
+     "ersatz": null
+    },
+    {
+     "nr": "II",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Elias",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "David",
+       "xttvId": null
+      }
+     ],
+     "saetze": "0:3",
+     "saetzeDetail": null,
+     "sieger": "gast",
+     "ersatz": null
+    },
+    {
+     "nr": "III",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Dorian",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Jonas",
+       "xttvId": null
+      }
+     ],
+     "saetze": "3:0",
+     "saetzeDetail": null,
+     "sieger": "heim",
+     "ersatz": null
+    },
+    {
+     "nr": "IIIA",
+     "art": "Doppel",
+     "heim": [
+      {
+       "name": "Albert",
+       "xttvId": null
+      },
+      {
+       "name": "Elias",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "David",
+       "xttvId": null
+      },
+      {
+       "name": "Jonas",
+       "xttvId": null
+      }
+     ],
+     "saetze": "2:3",
+     "saetzeDetail": null,
+     "sieger": "gast",
+     "ersatz": null
+    },
+    {
+     "nr": "IV",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Albert",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "David",
+       "xttvId": null
+      }
+     ],
+     "saetze": "3:1",
+     "saetzeDetail": null,
+     "sieger": "heim",
+     "ersatz": null
+    },
+    {
+     "nr": "V",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Dorian",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Michael",
+       "xttvId": null
+      }
+     ],
+     "saetze": "3:2",
+     "saetzeDetail": null,
+     "sieger": "heim",
+     "ersatz": null
+    },
+    {
+     "nr": "VI",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Elias",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Jonas",
+       "xttvId": null
+      }
+     ],
+     "saetze": "0:3",
+     "saetzeDetail": null,
+     "sieger": "gast",
+     "ersatz": null
+    },
+    {
+     "nr": "VII",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Dorian",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "David",
+       "xttvId": null
+      }
+     ],
+     "saetze": "3:0",
+     "saetzeDetail": null,
+     "sieger": "heim",
+     "ersatz": null
+    },
+    {
+     "nr": "VIII",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Albert",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Jonas",
+       "xttvId": null
+      }
+     ],
+     "saetze": "3:0",
+     "saetzeDetail": null,
+     "sieger": "heim",
+     "ersatz": null
+    }
+   ]
+  },
+  {
+   "id": 457505,
+   "durchgang": 1,
+   "runde": 1,
+   "datum": "2026-09-22",
+   "zeit": "19:00",
+   "datumGenau": true,
+   "heim": "SGWF14",
+   "gast": "NFS12",
+   "platztausch": false,
+   "status": "gespielt",
+   "verschobenVon": null,
+   "kampflos": null,
+   "bestaetigt": true,
+   "punkteHeim": 5,
+   "punkteGast": 5,
+   "aufstellungHeim": [
+    {
+     "name": "Rudolf",
+     "xttvId": null
+    },
+    {
+     "name": "Zhi",
+     "xttvId": null
+    },
+    {
+     "name": "Honglei",
+     "xttvId": null
+    }
+   ],
+   "aufstellungGast": [
+    {
+     "name": "Franz",
+     "xttvId": null
+    },
+    {
+     "name": "Peter",
+     "xttvId": null
+    },
+    {
+     "name": "Andreas",
+     "xttvId": null
+    }
+   ],
+   "partien": [
+    {
+     "nr": "I",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Franz",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Rudolf",
+       "xttvId": null
+      }
+     ],
+     "saetze": "3:1",
+     "saetzeDetail": null,
+     "sieger": "heim",
+     "ersatz": null
+    },
+    {
+     "nr": "II",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Peter",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Zhi",
+       "xttvId": null
+      }
+     ],
+     "saetze": "0:3",
+     "saetzeDetail": null,
+     "sieger": "gast",
+     "ersatz": null
+    },
+    {
+     "nr": "III",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Andreas",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Honglei",
+       "xttvId": null
+      }
+     ],
+     "saetze": "3:0",
+     "saetzeDetail": null,
+     "sieger": "heim",
+     "ersatz": null
+    },
+    {
+     "nr": "IIIA",
+     "art": "Doppel",
+     "heim": [
+      {
+       "name": "Andreas",
+       "xttvId": null
+      },
+      {
+       "name": "Franz",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Honglei",
+       "xttvId": null
+      },
+      {
+       "name": "Zhi",
+       "xttvId": null
+      }
+     ],
+     "saetze": "0:3",
+     "saetzeDetail": null,
+     "sieger": "gast",
+     "ersatz": null
+    },
+    {
+     "nr": "IV",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Franz",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Zhi",
+       "xttvId": null
+      }
+     ],
+     "saetze": "3:1",
+     "saetzeDetail": null,
+     "sieger": "heim",
+     "ersatz": null
+    },
+    {
+     "nr": "V",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Andreas",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Rudolf",
+       "xttvId": null
+      }
+     ],
+     "saetze": "3:0",
+     "saetzeDetail": null,
+     "sieger": "heim",
+     "ersatz": null
+    },
+    {
+     "nr": "VI",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Peter",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Honglei",
+       "xttvId": null
+      }
+     ],
+     "saetze": "0:3",
+     "saetzeDetail": null,
+     "sieger": "gast",
+     "ersatz": null
+    },
+    {
+     "nr": "VII",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Andreas",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Zhi",
+       "xttvId": null
+      }
+     ],
+     "saetze": "1:3",
+     "saetzeDetail": null,
+     "sieger": "gast",
+     "ersatz": null
+    },
+    {
+     "nr": "VIII",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Franz",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Honglei",
+       "xttvId": null
+      }
+     ],
+     "saetze": "0:3",
+     "saetzeDetail": null,
+     "sieger": "gast",
+     "ersatz": null
+    },
+    {
+     "nr": "IX",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Peter",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Rudolf",
+       "xttvId": null
+      }
+     ],
+     "saetze": "3:2",
+     "saetzeDetail": null,
+     "sieger": "heim",
+     "ersatz": null
+    }
+   ]
+  },
+  {
+   "id": 457504,
+   "durchgang": 1,
+   "runde": 1,
+   "datum": "2026-09-24",
+   "zeit": "19:00",
+   "datumGenau": true,
+   "heim": "DOEB5",
+   "gast": "SGPF8",
+   "platztausch": false,
+   "status": "gespielt",
+   "verschobenVon": null,
+   "kampflos": null,
+   "bestaetigt": true,
+   "punkteHeim": 4,
+   "punkteGast": 6,
+   "aufstellungHeim": [
+    {
+     "name": "Antoni",
+     "xttvId": null
+    },
+    {
+     "name": "Matthias",
+     "xttvId": null
+    },
+    {
+     "name": "David",
+     "xttvId": null
+    }
+   ],
+   "aufstellungGast": [
+    {
+     "name": "Harald",
+     "xttvId": null
+    },
+    {
+     "name": "Thomas",
+     "xttvId": null
+    },
+    {
+     "name": "Christian",
+     "xttvId": null
+    }
+   ],
+   "partien": [
+    {
+     "nr": "I",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Antoni",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Harald",
+       "xttvId": null
+      }
+     ],
+     "saetze": "0:3",
+     "saetzeDetail": null,
+     "sieger": "gast",
+     "ersatz": null
+    },
+    {
+     "nr": "II",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Matthias",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Thomas",
+       "xttvId": null
+      }
+     ],
+     "saetze": "3:1",
+     "saetzeDetail": null,
+     "sieger": "heim",
+     "ersatz": null
+    },
+    {
+     "nr": "III",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "David",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Christian",
+       "xttvId": null
+      }
+     ],
+     "saetze": "3:0",
+     "saetzeDetail": null,
+     "sieger": "heim",
+     "ersatz": null
+    },
+    {
+     "nr": "IIIA",
+     "art": "Doppel",
+     "heim": [
+      {
+       "name": "Matthias",
+       "xttvId": null
+      },
+      {
+       "name": "David",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Thomas",
+       "xttvId": null
+      },
+      {
+       "name": "Harald",
+       "xttvId": null
+      }
+     ],
+     "saetze": "0:3",
+     "saetzeDetail": null,
+     "sieger": "gast",
+     "ersatz": null
+    },
+    {
+     "nr": "IV",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Matthias",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Harald",
+       "xttvId": null
+      }
+     ],
+     "saetze": "1:3",
+     "saetzeDetail": null,
+     "sieger": "gast",
+     "ersatz": null
+    },
+    {
+     "nr": "V",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Antoni",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Christian",
+       "xttvId": null
+      }
+     ],
+     "saetze": "2:3",
+     "saetzeDetail": null,
+     "sieger": "gast",
+     "ersatz": null
+    },
+    {
+     "nr": "VI",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "David",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Thomas",
+       "xttvId": null
+      }
+     ],
+     "saetze": "2:3",
+     "saetzeDetail": null,
+     "sieger": "gast",
+     "ersatz": null
+    },
+    {
+     "nr": "VII",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Matthias",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Christian",
+       "xttvId": null
+      }
+     ],
+     "saetze": "3:1",
+     "saetzeDetail": null,
+     "sieger": "heim",
+     "ersatz": null
+    },
+    {
+     "nr": "VIII",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "David",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Harald",
+       "xttvId": null
+      }
+     ],
+     "saetze": "3:2",
+     "saetzeDetail": null,
+     "sieger": "heim",
+     "ersatz": null
+    },
+    {
+     "nr": "IX",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Antoni",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Thomas",
+       "xttvId": null
+      }
+     ],
+     "saetze": "0:3",
+     "saetzeDetail": null,
+     "sieger": "gast",
+     "ersatz": null
+    }
+   ]
+  },
+  {
+   "id": 457506,
+   "durchgang": 1,
+   "runde": 1,
+   "datum": "2026-09-25",
+   "zeit": "19:00",
+   "datumGenau": true,
+   "heim": "LSV10",
+   "gast": "REN1",
+   "platztausch": false,
+   "status": "gespielt",
+   "verschobenVon": null,
+   "kampflos": null,
+   "bestaetigt": true,
+   "punkteHeim": 1,
+   "punkteGast": 6,
+   "aufstellungHeim": [
+    {
+     "name": "Hannes",
+     "xttvId": null
+    },
+    {
+     "name": "Peter",
+     "xttvId": null
+    },
+    {
+     "name": "Norbert",
+     "xttvId": null
+    }
+   ],
+   "aufstellungGast": [
+    {
+     "name": "Walter",
+     "xttvId": null
+    },
+    {
+     "name": "Erwin",
+     "xttvId": null
+    },
+    {
+     "name": "Viacheslav",
+     "xttvId": null
+    }
+   ],
+   "partien": [
+    {
+     "nr": "I",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Walter",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Hannes",
+       "xttvId": null
+      }
+     ],
+     "saetze": "2:3",
+     "saetzeDetail": null,
+     "sieger": "gast",
+     "ersatz": null
+    },
+    {
+     "nr": "II",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Erwin",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Peter",
+       "xttvId": null
+      }
+     ],
+     "saetze": "1:3",
+     "saetzeDetail": null,
+     "sieger": "gast",
+     "ersatz": null
+    },
+    {
+     "nr": "III",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Viacheslav",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Norbert",
+       "xttvId": null
+      }
+     ],
+     "saetze": "1:3",
+     "saetzeDetail": null,
+     "sieger": "gast",
+     "ersatz": null
+    },
+    {
+     "nr": "IIIA",
+     "art": "Doppel",
+     "heim": [
+      {
+       "name": "Walter",
+       "xttvId": null
+      },
+      {
+       "name": "Erwin",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Hannes",
+       "xttvId": null
+      },
+      {
+       "name": "Peter",
+       "xttvId": null
+      }
+     ],
+     "saetze": "2:3",
+     "saetzeDetail": null,
+     "sieger": "gast",
+     "ersatz": null
+    },
+    {
+     "nr": "IV",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Walter",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Peter",
+       "xttvId": null
+      }
+     ],
+     "saetze": "0:3",
+     "saetzeDetail": null,
+     "sieger": "gast",
+     "ersatz": null
+    },
+    {
+     "nr": "V",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Viacheslav",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Hannes",
+       "xttvId": null
+      }
+     ],
+     "saetze": "0:3",
+     "saetzeDetail": null,
+     "sieger": "gast",
+     "ersatz": null
+    },
+    {
+     "nr": "VI",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Erwin",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Norbert",
+       "xttvId": null
+      }
+     ],
+     "saetze": "3:1",
+     "saetzeDetail": null,
+     "sieger": "heim",
+     "ersatz": null
+    }
+   ]
+  },
+  {
+   "id": 457509,
+   "durchgang": 1,
+   "runde": 2,
+   "datum": "2026-09-28",
+   "zeit": "19:00",
+   "datumGenau": true,
+   "heim": "REN1",
+   "gast": "UMDI3",
+   "platztausch": false,
+   "status": "gespielt",
+   "verschobenVon": null,
+   "kampflos": null,
+   "bestaetigt": true,
+   "punkteHeim": 6,
+   "punkteGast": 2,
+   "aufstellungHeim": [
+    {
+     "name": "Hannes",
+     "xttvId": null
+    },
+    {
+     "name": "Norbert",
+     "xttvId": null
+    },
+    {
+     "name": "Ali",
+     "xttvId": null
+    }
+   ],
+   "aufstellungGast": [
+    {
+     "name": "Alexander",
+     "xttvId": null
+    },
+    {
+     "name": "Petz",
+     "xttvId": null
+    },
+    {
+     "name": "Carolina",
+     "xttvId": null
+    }
+   ],
+   "partien": [
+    {
+     "nr": "I",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Hannes",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Alexander",
+       "xttvId": null
+      }
+     ],
+     "saetze": "3:1",
+     "saetzeDetail": null,
+     "sieger": "heim",
+     "ersatz": null
+    },
+    {
+     "nr": "II",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Norbert",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Petz",
+       "xttvId": null
+      }
+     ],
+     "saetze": "3:2",
+     "saetzeDetail": null,
+     "sieger": "heim",
+     "ersatz": null
+    },
+    {
+     "nr": "III",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Ali",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Carolina",
+       "xttvId": null
+      }
+     ],
+     "saetze": "2:3",
+     "saetzeDetail": null,
+     "sieger": "gast",
+     "ersatz": null
+    },
+    {
+     "nr": "IIIA",
+     "art": "Doppel",
+     "heim": [
+      {
+       "name": "Hannes",
+       "xttvId": null
+      },
+      {
+       "name": "Norbert",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Petz",
+       "xttvId": null
+      },
+      {
+       "name": "Carolina",
+       "xttvId": null
+      }
+     ],
+     "saetze": "3:0",
+     "saetzeDetail": null,
+     "sieger": "heim",
+     "ersatz": null
+    },
+    {
+     "nr": "IV",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Norbert",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Alexander",
+       "xttvId": null
+      }
+     ],
+     "saetze": "3:0",
+     "saetzeDetail": null,
+     "sieger": "heim",
+     "ersatz": null
+    },
+    {
+     "nr": "V",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Hannes",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Carolina",
+       "xttvId": null
+      }
+     ],
+     "saetze": "3:0",
+     "saetzeDetail": null,
+     "sieger": "heim",
+     "ersatz": null
+    },
+    {
+     "nr": "VI",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Ali",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Petz",
+       "xttvId": null
+      }
+     ],
+     "saetze": "0:3",
+     "saetzeDetail": null,
+     "sieger": "gast",
+     "ersatz": null
+    },
+    {
+     "nr": "VII",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Norbert",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Carolina",
+       "xttvId": null
+      }
+     ],
+     "saetze": "3:0",
+     "saetzeDetail": null,
+     "sieger": "heim",
+     "ersatz": null
+    }
+   ]
+  },
+  {
+   "id": 457512,
+   "durchgang": 1,
+   "runde": 2,
+   "datum": "2026-09-28",
+   "zeit": "19:00",
+   "datumGenau": true,
+   "heim": "SKFL17",
+   "gast": "DOEB5",
+   "platztausch": false,
+   "status": "gespielt",
+   "verschobenVon": null,
+   "kampflos": null,
+   "bestaetigt": true,
+   "punkteHeim": 5,
+   "punkteGast": 5,
+   "aufstellungHeim": [
+    {
+     "name": "Elias",
+     "xttvId": null
+    },
+    {
+     "name": "Dorian",
+     "xttvId": null
+    },
+    {
+     "name": "Albert",
+     "xttvId": null
+    }
+   ],
+   "aufstellungGast": [
+    {
+     "name": "David",
+     "xttvId": null
+    },
+    {
+     "name": "Tobias",
+     "xttvId": null
+    },
+    {
+     "name": "Matthias",
+     "xttvId": null
+    }
+   ],
+   "partien": [
+    {
+     "nr": "I",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Elias",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "David",
+       "xttvId": null
+      }
+     ],
+     "saetze": "2:3",
+     "saetzeDetail": null,
+     "sieger": "gast",
+     "ersatz": null
+    },
+    {
+     "nr": "II",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Dorian",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Tobias",
+       "xttvId": null
+      }
+     ],
+     "saetze": "3:1",
+     "saetzeDetail": null,
+     "sieger": "heim",
+     "ersatz": null
+    },
+    {
+     "nr": "III",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Albert",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Matthias",
+       "xttvId": null
+      }
+     ],
+     "saetze": "3:1",
+     "saetzeDetail": null,
+     "sieger": "heim",
+     "ersatz": null
+    },
+    {
+     "nr": "IIIA",
+     "art": "Doppel",
+     "heim": [
+      {
+       "name": "Albert",
+       "xttvId": null
+      },
+      {
+       "name": "Dorian",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "David",
+       "xttvId": null
+      },
+      {
+       "name": "Matthias",
+       "xttvId": null
+      }
+     ],
+     "saetze": "3:1",
+     "saetzeDetail": null,
+     "sieger": "heim",
+     "ersatz": null
+    },
+    {
+     "nr": "IV",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Dorian",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "David",
+       "xttvId": null
+      }
+     ],
+     "saetze": "2:3",
+     "saetzeDetail": null,
+     "sieger": "gast",
+     "ersatz": null
+    },
+    {
+     "nr": "V",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Elias",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Matthias",
+       "xttvId": null
+      }
+     ],
+     "saetze": "0:3",
+     "saetzeDetail": null,
+     "sieger": "gast",
+     "ersatz": null
+    },
+    {
+     "nr": "VI",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Albert",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Tobias",
+       "xttvId": null
+      }
+     ],
+     "saetze": "3:0",
+     "saetzeDetail": null,
+     "sieger": "heim",
+     "ersatz": null
+    },
+    {
+     "nr": "VII",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Dorian",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Matthias",
+       "xttvId": null
+      }
+     ],
+     "saetze": "0:3",
+     "saetzeDetail": null,
+     "sieger": "gast",
+     "ersatz": null
+    },
+    {
+     "nr": "VIII",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Albert",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "David",
+       "xttvId": null
+      }
+     ],
+     "saetze": "3:1",
+     "saetzeDetail": null,
+     "sieger": "heim",
+     "ersatz": null
+    },
+    {
+     "nr": "IX",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Elias",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Tobias",
+       "xttvId": null
+      }
+     ],
+     "saetze": "1:3",
+     "saetzeDetail": null,
+     "sieger": "gast",
+     "ersatz": null
+    }
+   ]
+  },
+  {
+   "id": 457510,
+   "durchgang": 1,
+   "runde": 2,
+   "datum": "2026-09-29",
+   "zeit": "19:00",
+   "datumGenau": true,
+   "heim": "NFS12",
+   "gast": "LSV10",
+   "platztausch": false,
+   "status": "gespielt",
+   "verschobenVon": null,
+   "kampflos": null,
+   "bestaetigt": true,
+   "punkteHeim": 6,
+   "punkteGast": 3,
+   "aufstellungHeim": [
+    {
+     "name": "Jan",
+     "xttvId": null
+    },
+    {
+     "name": "Zhi",
+     "xttvId": null
+    },
+    {
+     "name": "Peng",
+     "xttvId": null
+    }
+   ],
+   "aufstellungGast": [
+    {
+     "name": "Erwin",
+     "xttvId": null
+    },
+    {
+     "name": "Walter",
+     "xttvId": null
+    },
+    {
+     "name": "Ivo",
+     "xttvId": null
+    }
+   ],
+   "partien": [
+    {
+     "nr": "I",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Jan",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Erwin",
+       "xttvId": null
+      }
+     ],
+     "saetze": "0:3",
+     "saetzeDetail": null,
+     "sieger": "gast",
+     "ersatz": null
+    },
+    {
+     "nr": "II",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Zhi",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Walter",
+       "xttvId": null
+      }
+     ],
+     "saetze": "3:0",
+     "saetzeDetail": null,
+     "sieger": "heim",
+     "ersatz": null
+    },
+    {
+     "nr": "III",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Peng",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Ivo",
+       "xttvId": null
+      }
+     ],
+     "saetze": "0:3",
+     "saetzeDetail": null,
+     "sieger": "gast",
+     "ersatz": null
+    },
+    {
+     "nr": "IIIA",
+     "art": "Doppel",
+     "heim": [
+      {
+       "name": "Jan",
+       "xttvId": null
+      },
+      {
+       "name": "Zhi",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Erwin",
+       "xttvId": null
+      },
+      {
+       "name": "Ivo",
+       "xttvId": null
+      }
+     ],
+     "saetze": "3:0",
+     "saetzeDetail": null,
+     "sieger": "heim",
+     "ersatz": null
+    },
+    {
+     "nr": "IV",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Zhi",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Erwin",
+       "xttvId": null
+      }
+     ],
+     "saetze": "3:0",
+     "saetzeDetail": null,
+     "sieger": "heim",
+     "ersatz": null
+    },
+    {
+     "nr": "V",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Jan",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Ivo",
+       "xttvId": null
+      }
+     ],
+     "saetze": "2:3",
+     "saetzeDetail": null,
+     "sieger": "gast",
+     "ersatz": null
+    },
+    {
+     "nr": "VI",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Peng",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Walter",
+       "xttvId": null
+      }
+     ],
+     "saetze": "3:1",
+     "saetzeDetail": null,
+     "sieger": "heim",
+     "ersatz": null
+    },
+    {
+     "nr": "VII",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Zhi",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Ivo",
+       "xttvId": null
+      }
+     ],
+     "saetze": "3:0",
+     "saetzeDetail": null,
+     "sieger": "heim",
+     "ersatz": null
+    },
+    {
+     "nr": "VIII",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Peng",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Erwin",
+       "xttvId": null
+      }
+     ],
+     "saetze": "3:2",
+     "saetzeDetail": null,
+     "sieger": "heim",
+     "ersatz": null
+    }
+   ]
+  },
+  {
+   "id": 457508,
+   "durchgang": 1,
+   "runde": 2,
+   "datum": "2026-10-01",
+   "zeit": "19:00",
+   "datumGenau": true,
+   "heim": "LENZ8",
+   "gast": "TT146",
+   "platztausch": false,
+   "status": "gespielt",
+   "verschobenVon": null,
+   "kampflos": null,
+   "bestaetigt": true,
+   "punkteHeim": 2,
+   "punkteGast": 6,
+   "aufstellungHeim": [
+    {
+     "name": "Edwin",
+     "xttvId": null
+    },
+    {
+     "name": "Werner",
+     "xttvId": null
+    },
+    {
+     "name": "Paul",
+     "xttvId": null
+    }
+   ],
+   "aufstellungGast": [
+    {
+     "name": "David",
+     "xttvId": null
+    },
+    {
+     "name": "Michael",
+     "xttvId": null
+    },
+    {
+     "name": "Fabian",
+     "xttvId": null
+    }
+   ],
+   "partien": [
+    {
+     "nr": "I",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "David",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Edwin",
+       "xttvId": null
+      }
+     ],
+     "saetze": "3:0",
+     "saetzeDetail": null,
+     "sieger": "heim",
+     "ersatz": null
+    },
+    {
+     "nr": "II",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Michael",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Werner",
+       "xttvId": null
+      }
+     ],
+     "saetze": "0:3",
+     "saetzeDetail": null,
+     "sieger": "gast",
+     "ersatz": null
+    },
+    {
+     "nr": "III",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Fabian",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Paul",
+       "xttvId": null
+      }
+     ],
+     "saetze": "0:3",
+     "saetzeDetail": null,
+     "sieger": "gast",
+     "ersatz": null
+    },
+    {
+     "nr": "IIIA",
+     "art": "Doppel",
+     "heim": [
+      {
+       "name": "David",
+       "xttvId": null
+      },
+      {
+       "name": "Fabian",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Paul",
+       "xttvId": null
+      },
+      {
+       "name": "Werner",
+       "xttvId": null
+      }
+     ],
+     "saetze": "1:3",
+     "saetzeDetail": null,
+     "sieger": "gast",
+     "ersatz": null
+    },
+    {
+     "nr": "IV",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "David",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Werner",
+       "xttvId": null
+      }
+     ],
+     "saetze": "1:3",
+     "saetzeDetail": null,
+     "sieger": "gast",
+     "ersatz": null
+    },
+    {
+     "nr": "V",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Fabian",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Edwin",
+       "xttvId": null
+      }
+     ],
+     "saetze": "1:3",
+     "saetzeDetail": null,
+     "sieger": "gast",
+     "ersatz": null
+    },
+    {
+     "nr": "VI",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Michael",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Paul",
+       "xttvId": null
+      }
+     ],
+     "saetze": "3:1",
+     "saetzeDetail": null,
+     "sieger": "heim",
+     "ersatz": null
+    },
+    {
+     "nr": "VII",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Fabian",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Werner",
+       "xttvId": null
+      }
+     ],
+     "saetze": "1:3",
+     "saetzeDetail": null,
+     "sieger": "gast",
+     "ersatz": null
+    }
+   ]
+  },
+  {
+   "id": 457511,
+   "durchgang": 1,
+   "runde": 2,
+   "datum": "2026-10-01",
+   "zeit": "19:00",
+   "datumGenau": true,
+   "heim": "SGPF8",
+   "gast": "SGWF14",
+   "platztausch": false,
+   "status": "gespielt",
+   "verschobenVon": null,
+   "kampflos": null,
+   "bestaetigt": true,
+   "punkteHeim": 6,
+   "punkteGast": 3,
+   "aufstellungHeim": [
+    {
+     "name": "Erich",
+     "xttvId": null
+    },
+    {
+     "name": "Christian",
+     "xttvId": null
+    },
+    {
+     "name": "Thomas",
+     "xttvId": null
+    }
+   ],
+   "aufstellungGast": [
+    {
+     "name": "Franz",
+     "xttvId": null
+    },
+    {
+     "name": "Peter",
+     "xttvId": null
+    },
+    {
+     "name": "Andreas",
+     "xttvId": null
+    }
+   ],
+   "partien": [
+    {
+     "nr": "I",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Erich",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Franz",
+       "xttvId": null
+      }
+     ],
+     "saetze": "0:3",
+     "saetzeDetail": null,
+     "sieger": "gast",
+     "ersatz": null
+    },
+    {
+     "nr": "II",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Christian",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Peter",
+       "xttvId": null
+      }
+     ],
+     "saetze": "3:0",
+     "saetzeDetail": null,
+     "sieger": "heim",
+     "ersatz": null
+    },
+    {
+     "nr": "III",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Thomas",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Andreas",
+       "xttvId": null
+      }
+     ],
+     "saetze": "3:0",
+     "saetzeDetail": null,
+     "sieger": "heim",
+     "ersatz": null
+    },
+    {
+     "nr": "IIIA",
+     "art": "Doppel",
+     "heim": [
+      {
+       "name": "Christian",
+       "xttvId": null
+      },
+      {
+       "name": "Thomas",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Franz",
+       "xttvId": null
+      },
+      {
+       "name": "Andreas",
+       "xttvId": null
+      }
+     ],
+     "saetze": "3:0",
+     "saetzeDetail": null,
+     "sieger": "heim",
+     "ersatz": null
+    },
+    {
+     "nr": "IV",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Christian",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Franz",
+       "xttvId": null
+      }
+     ],
+     "saetze": "3:1",
+     "saetzeDetail": null,
+     "sieger": "heim",
+     "ersatz": null
+    },
+    {
+     "nr": "V",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Erich",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Andreas",
+       "xttvId": null
+      }
+     ],
+     "saetze": "2:3",
+     "saetzeDetail": null,
+     "sieger": "gast",
+     "ersatz": null
+    },
+    {
+     "nr": "VI",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Thomas",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Peter",
+       "xttvId": null
+      }
+     ],
+     "saetze": "3:0",
+     "saetzeDetail": null,
+     "sieger": "heim",
+     "ersatz": null
+    },
+    {
+     "nr": "VII",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Christian",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Andreas",
+       "xttvId": null
+      }
+     ],
+     "saetze": "1:3",
+     "saetzeDetail": null,
+     "sieger": "gast",
+     "ersatz": null
+    },
+    {
+     "nr": "VIII",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Thomas",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Franz",
+       "xttvId": null
+      }
+     ],
+     "saetze": "3:0",
+     "saetzeDetail": null,
+     "sieger": "heim",
+     "ersatz": null
+    }
+   ]
+  },
+  {
+   "id": 457516,
+   "durchgang": 1,
+   "runde": 3,
+   "datum": "2026-10-05",
+   "zeit": "19:00",
+   "datumGenau": true,
+   "heim": "UMDI3",
+   "gast": "NFS12",
+   "platztausch": false,
+   "status": "gespielt",
+   "verschobenVon": null,
+   "kampflos": null,
+   "bestaetigt": true,
+   "punkteHeim": 2,
+   "punkteGast": 6,
+   "aufstellungHeim": [
+    {
+     "name": "Honglei",
+     "xttvId": null
+    },
+    {
+     "name": "Peng",
+     "xttvId": null
+    },
+    {
+     "name": "Aamir",
+     "xttvId": null
+    }
+   ],
+   "aufstellungGast": [
+    {
+     "name": "Alric",
+     "xttvId": null
+    },
+    {
+     "name": "Petz",
+     "xttvId": null
+    },
+    {
+     "name": "Alexander",
+     "xttvId": null
+    }
+   ],
+   "partien": [
+    {
+     "nr": "I",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Alric",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Honglei",
+       "xttvId": null
+      }
+     ],
+     "saetze": "3:1",
+     "saetzeDetail": null,
+     "sieger": "heim",
+     "ersatz": null
+    },
+    {
+     "nr": "II",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Petz",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Peng",
+       "xttvId": null
+      }
+     ],
+     "saetze": "2:3",
+     "saetzeDetail": null,
+     "sieger": "gast",
+     "ersatz": null
+    },
+    {
+     "nr": "III",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Alexander",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Aamir",
+       "xttvId": null
+      }
+     ],
+     "saetze": "1:3",
+     "saetzeDetail": null,
+     "sieger": "gast",
+     "ersatz": null
+    },
+    {
+     "nr": "IIIA",
+     "art": "Doppel",
+     "heim": [
+      {
+       "name": "Alric",
+       "xttvId": null
+      },
+      {
+       "name": "Alexander",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Peng",
+       "xttvId": null
+      },
+      {
+       "name": "Aamir",
+       "xttvId": null
+      }
+     ],
+     "saetze": "1:3",
+     "saetzeDetail": null,
+     "sieger": "gast",
+     "ersatz": null
+    },
+    {
+     "nr": "IV",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Alric",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Peng",
+       "xttvId": null
+      }
+     ],
+     "saetze": "3:2",
+     "saetzeDetail": null,
+     "sieger": "heim",
+     "ersatz": null
+    },
+    {
+     "nr": "V",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Alexander",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Honglei",
+       "xttvId": null
+      }
+     ],
+     "saetze": "2:3",
+     "saetzeDetail": null,
+     "sieger": "gast",
+     "ersatz": null
+    },
+    {
+     "nr": "VI",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Petz",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Aamir",
+       "xttvId": null
+      }
+     ],
+     "saetze": "0:3",
+     "saetzeDetail": null,
+     "sieger": "gast",
+     "ersatz": null
+    },
+    {
+     "nr": "VII",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Alexander",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Peng",
+       "xttvId": null
+      }
+     ],
+     "saetze": "1:3",
+     "saetzeDetail": null,
+     "sieger": "gast",
+     "ersatz": null
+    }
+   ]
+  },
+  {
+   "id": 457517,
+   "durchgang": 1,
+   "runde": 3,
+   "datum": "2026-10-07",
+   "zeit": "19:00",
+   "datumGenau": true,
+   "heim": "TT146",
+   "gast": "REN1",
+   "platztausch": false,
+   "status": "gespielt",
+   "verschobenVon": null,
+   "kampflos": null,
+   "bestaetigt": true,
+   "punkteHeim": 6,
+   "punkteGast": 1,
+   "aufstellungHeim": [
+    {
+     "name": "Ali",
+     "xttvId": null
+    },
+    {
+     "name": "Norbert",
+     "xttvId": null
+    },
+    {
+     "name": "Hannes",
+     "xttvId": null
+    }
+   ],
+   "aufstellungGast": [
+    {
+     "name": "Werner",
+     "xttvId": null
+    },
+    {
+     "name": "Paul",
+     "xttvId": null
+    },
+    {
+     "name": "Armin",
+     "xttvId": null
+    }
+   ],
+   "partien": [
+    {
+     "nr": "I",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Werner",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Ali",
+       "xttvId": null
+      }
+     ],
+     "saetze": "3:0",
+     "saetzeDetail": null,
+     "sieger": "heim",
+     "ersatz": null
+    },
+    {
+     "nr": "II",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Paul",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Norbert",
+       "xttvId": null
+      }
+     ],
+     "saetze": "3:2",
+     "saetzeDetail": null,
+     "sieger": "heim",
+     "ersatz": null
+    },
+    {
+     "nr": "III",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Armin",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Hannes",
+       "xttvId": null
+      }
+     ],
+     "saetze": "3:0",
+     "saetzeDetail": null,
+     "sieger": "heim",
+     "ersatz": null
+    },
+    {
+     "nr": "IIIA",
+     "art": "Doppel",
+     "heim": [
+      {
+       "name": "Werner",
+       "xttvId": null
+      },
+      {
+       "name": "Armin",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Norbert",
+       "xttvId": null
+      },
+      {
+       "name": "Hannes",
+       "xttvId": null
+      }
+     ],
+     "saetze": "3:0",
+     "saetzeDetail": null,
+     "sieger": "heim",
+     "ersatz": null
+    },
+    {
+     "nr": "IV",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Werner",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Norbert",
+       "xttvId": null
+      }
+     ],
+     "saetze": "3:0",
+     "saetzeDetail": null,
+     "sieger": "heim",
+     "ersatz": null
+    },
+    {
+     "nr": "V",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Armin",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Ali",
+       "xttvId": null
+      }
+     ],
+     "saetze": "1:3",
+     "saetzeDetail": null,
+     "sieger": "gast",
+     "ersatz": null
+    },
+    {
+     "nr": "VI",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Paul",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Hannes",
+       "xttvId": null
+      }
+     ],
+     "saetze": "3:2",
+     "saetzeDetail": null,
+     "sieger": "heim",
+     "ersatz": null
+    }
+   ]
+  },
+  {
+   "id": 457513,
+   "durchgang": 1,
+   "runde": 3,
+   "datum": "2026-10-08",
+   "zeit": "19:00",
+   "datumGenau": true,
+   "heim": "DOEB5",
+   "gast": "LENZ8",
+   "platztausch": false,
+   "status": "gespielt",
+   "verschobenVon": null,
+   "kampflos": null,
+   "bestaetigt": true,
+   "punkteHeim": 6,
+   "punkteGast": 2,
+   "aufstellungHeim": [
+    {
+     "name": "Fabian",
+     "xttvId": null
+    },
+    {
+     "name": "Michael",
+     "xttvId": null
+    },
+    {
+     "name": "David",
+     "xttvId": null
+    }
+   ],
+   "aufstellungGast": [
+    {
+     "name": "David",
+     "xttvId": null
+    },
+    {
+     "name": "Ziyuan",
+     "xttvId": null
+    },
+    {
+     "name": "Matthias",
+     "xttvId": null
+    }
+   ],
+   "partien": [
+    {
+     "nr": "I",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "David",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Fabian",
+       "xttvId": null
+      }
+     ],
+     "saetze": "3:1",
+     "saetzeDetail": null,
+     "sieger": "heim",
+     "ersatz": null
+    },
+    {
+     "nr": "II",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Ziyuan",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Michael",
+       "xttvId": null
+      }
+     ],
+     "saetze": "2:3",
+     "saetzeDetail": null,
+     "sieger": "gast",
+     "ersatz": null
+    },
+    {
+     "nr": "III",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Matthias",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "David",
+       "xttvId": null
+      }
+     ],
+     "saetze": "3:0",
+     "saetzeDetail": null,
+     "sieger": "heim",
+     "ersatz": null
+    },
+    {
+     "nr": "IIIA",
+     "art": "Doppel",
+     "heim": [
+      {
+       "name": "Matthias",
+       "xttvId": null
+      },
+      {
+       "name": "Ziyuan",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Fabian",
+       "xttvId": null
+      },
+      {
+       "name": "Michael",
+       "xttvId": null
+      }
+     ],
+     "saetze": "3:0",
+     "saetzeDetail": null,
+     "sieger": "heim",
+     "ersatz": null
+    },
+    {
+     "nr": "IV",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "David",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Michael",
+       "xttvId": null
+      }
+     ],
+     "saetze": "3:1",
+     "saetzeDetail": null,
+     "sieger": "heim",
+     "ersatz": null
+    },
+    {
+     "nr": "V",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Matthias",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Fabian",
+       "xttvId": null
+      }
+     ],
+     "saetze": "3:2",
+     "saetzeDetail": null,
+     "sieger": "heim",
+     "ersatz": null
+    },
+    {
+     "nr": "VI",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Ziyuan",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "David",
+       "xttvId": null
+      }
+     ],
+     "saetze": "2:3",
+     "saetzeDetail": null,
+     "sieger": "gast",
+     "ersatz": null
+    },
+    {
+     "nr": "VII",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Matthias",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Michael",
+       "xttvId": null
+      }
+     ],
+     "saetze": "3:1",
+     "saetzeDetail": null,
+     "sieger": "heim",
+     "ersatz": null
+    }
+   ]
+  },
+  {
+   "id": 457515,
+   "durchgang": 1,
+   "runde": 3,
+   "datum": "2026-10-09",
+   "zeit": "19:00",
+   "datumGenau": true,
+   "heim": "LSV10",
+   "gast": "SGPF8",
+   "platztausch": false,
+   "status": "gespielt",
+   "verschobenVon": null,
+   "kampflos": null,
+   "bestaetigt": true,
+   "punkteHeim": 2,
+   "punkteGast": 6,
+   "aufstellungHeim": [
+    {
+     "name": "Ivo",
+     "xttvId": null
+    },
+    {
+     "name": "Werner",
+     "xttvId": null
+    },
+    {
+     "name": "Erwin",
+     "xttvId": null
+    }
+   ],
+   "aufstellungGast": [
+    {
+     "name": "Christian",
+     "xttvId": null
+    },
+    {
+     "name": "Philipp",
+     "xttvId": null
+    },
+    {
+     "name": "Harald",
+     "xttvId": null
+    }
+   ],
+   "partien": [
+    {
+     "nr": "I",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Ivo",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Christian",
+       "xttvId": null
+      }
+     ],
+     "saetze": "2:3",
+     "saetzeDetail": null,
+     "sieger": "gast",
+     "ersatz": null
+    },
+    {
+     "nr": "II",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Werner",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Philipp",
+       "xttvId": null
+      }
+     ],
+     "saetze": "2:3",
+     "saetzeDetail": null,
+     "sieger": "gast",
+     "ersatz": null
+    },
+    {
+     "nr": "III",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Erwin",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Harald",
+       "xttvId": null
+      }
+     ],
+     "saetze": "3:2",
+     "saetzeDetail": null,
+     "sieger": "heim",
+     "ersatz": null
+    },
+    {
+     "nr": "IIIA",
+     "art": "Doppel",
+     "heim": [
+      {
+       "name": "Erwin",
+       "xttvId": null
+      },
+      {
+       "name": "Werner",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Christian",
+       "xttvId": null
+      },
+      {
+       "name": "Harald",
+       "xttvId": null
+      }
+     ],
+     "saetze": "1:3",
+     "saetzeDetail": null,
+     "sieger": "gast",
+     "ersatz": null
+    },
+    {
+     "nr": "IV",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Werner",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Christian",
+       "xttvId": null
+      }
+     ],
+     "saetze": "2:3",
+     "saetzeDetail": null,
+     "sieger": "gast",
+     "ersatz": null
+    },
+    {
+     "nr": "V",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Ivo",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Harald",
+       "xttvId": null
+      }
+     ],
+     "saetze": "2:3",
+     "saetzeDetail": null,
+     "sieger": "gast",
+     "ersatz": null
+    },
+    {
+     "nr": "VI",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Erwin",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Philipp",
+       "xttvId": null
+      }
+     ],
+     "saetze": "3:1",
+     "saetzeDetail": null,
+     "sieger": "heim",
+     "ersatz": null
+    },
+    {
+     "nr": "VII",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Werner",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Harald",
+       "xttvId": null
+      }
+     ],
+     "saetze": "1:3",
+     "saetzeDetail": null,
+     "sieger": "gast",
+     "ersatz": null
+    }
+   ]
+  },
+  {
+   "id": 457514,
+   "durchgang": 1,
+   "runde": 3,
+   "datum": "2026-10-13",
+   "zeit": "19:00",
+   "datumGenau": true,
+   "heim": "SGWF14",
+   "gast": "SKFL17",
+   "platztausch": false,
+   "status": "gespielt",
+   "verschobenVon": null,
+   "kampflos": null,
+   "bestaetigt": true,
+   "punkteHeim": 4,
+   "punkteGast": 6,
+   "aufstellungHeim": [
+    {
+     "name": "Peter",
+     "xttvId": null
+    },
+    {
+     "name": "Andreas",
+     "xttvId": null
+    },
+    {
+     "name": "Franz",
+     "xttvId": null
+    }
+   ],
+   "aufstellungGast": [
+    {
+     "name": "Dorian",
+     "xttvId": null
+    },
+    {
+     "name": "Elias",
+     "xttvId": null
+    },
+    {
+     "name": "Albert",
+     "xttvId": null
+    }
+   ],
+   "partien": [
+    {
+     "nr": "I",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Peter",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Dorian",
+       "xttvId": null
+      }
+     ],
+     "saetze": "1:3",
+     "saetzeDetail": null,
+     "sieger": "gast",
+     "ersatz": null
+    },
+    {
+     "nr": "II",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Andreas",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Elias",
+       "xttvId": null
+      }
+     ],
+     "saetze": "3:2",
+     "saetzeDetail": null,
+     "sieger": "heim",
+     "ersatz": null
+    },
+    {
+     "nr": "III",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Franz",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Albert",
+       "xttvId": null
+      }
+     ],
+     "saetze": "1:3",
+     "saetzeDetail": null,
+     "sieger": "gast",
+     "ersatz": null
+    },
+    {
+     "nr": "IIIA",
+     "art": "Doppel",
+     "heim": [
+      {
+       "name": "Franz",
+       "xttvId": null
+      },
+      {
+       "name": "Andreas",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Elias",
+       "xttvId": null
+      },
+      {
+       "name": "Dorian",
+       "xttvId": null
+      }
+     ],
+     "saetze": "3:2",
+     "saetzeDetail": null,
+     "sieger": "heim",
+     "ersatz": null
+    },
+    {
+     "nr": "IV",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Andreas",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Dorian",
+       "xttvId": null
+      }
+     ],
+     "saetze": "1:3",
+     "saetzeDetail": null,
+     "sieger": "gast",
+     "ersatz": null
+    },
+    {
+     "nr": "V",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Peter",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Albert",
+       "xttvId": null
+      }
+     ],
+     "saetze": "0:3",
+     "saetzeDetail": null,
+     "sieger": "gast",
+     "ersatz": null
+    },
+    {
+     "nr": "VI",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Franz",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Elias",
+       "xttvId": null
+      }
+     ],
+     "saetze": "3:0",
+     "saetzeDetail": null,
+     "sieger": "heim",
+     "ersatz": null
+    },
+    {
+     "nr": "VII",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Andreas",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Albert",
+       "xttvId": null
+      }
+     ],
+     "saetze": "0:3",
+     "saetzeDetail": null,
+     "sieger": "gast",
+     "ersatz": null
+    },
+    {
+     "nr": "VIII",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Franz",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Dorian",
+       "xttvId": null
+      }
+     ],
+     "saetze": "3:0",
+     "saetzeDetail": null,
+     "sieger": "heim",
+     "ersatz": null
+    },
+    {
+     "nr": "IX",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Peter",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Elias",
+       "xttvId": null
+      }
+     ],
+     "saetze": "0:3",
+     "saetzeDetail": null,
+     "sieger": "gast",
+     "ersatz": null
+    }
+   ]
+  },
+  {
+   "id": 457521,
+   "durchgang": 1,
+   "runde": 4,
+   "datum": "2026-10-19",
+   "zeit": "19:00",
+   "datumGenau": true,
+   "heim": "SKFL17",
+   "gast": "LSV10",
+   "platztausch": false,
+   "status": "gespielt",
+   "verschobenVon": null,
+   "kampflos": null,
+   "bestaetigt": true,
+   "punkteHeim": 6,
+   "punkteGast": 2,
+   "aufstellungHeim": [
+    {
+     "name": "Elias",
+     "xttvId": null
+    },
+    {
+     "name": "Albert",
+     "xttvId": null
+    },
+    {
+     "name": "Dorian",
+     "xttvId": null
+    }
+   ],
+   "aufstellungGast": [
+    {
+     "name": "Ivo",
+     "xttvId": null
+    },
+    {
+     "name": "Walter",
+     "xttvId": null
+    },
+    {
+     "name": "Werner",
+     "xttvId": null
+    }
+   ],
+   "partien": [
+    {
+     "nr": "I",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Elias",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Ivo",
+       "xttvId": null
+      }
+     ],
+     "saetze": "0:3",
+     "saetzeDetail": null,
+     "sieger": "gast",
+     "ersatz": null
+    },
+    {
+     "nr": "II",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Albert",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Walter",
+       "xttvId": null
+      }
+     ],
+     "saetze": "3:2",
+     "saetzeDetail": null,
+     "sieger": "heim",
+     "ersatz": null
+    },
+    {
+     "nr": "III",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Dorian",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Werner",
+       "xttvId": null
+      }
+     ],
+     "saetze": "3:1",
+     "saetzeDetail": null,
+     "sieger": "heim",
+     "ersatz": null
+    },
+    {
+     "nr": "IIIA",
+     "art": "Doppel",
+     "heim": [
+      {
+       "name": "Elias",
+       "xttvId": null
+      },
+      {
+       "name": "Albert",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Ivo",
+       "xttvId": null
+      },
+      {
+       "name": "Werner",
+       "xttvId": null
+      }
+     ],
+     "saetze": "3:0",
+     "saetzeDetail": null,
+     "sieger": "heim",
+     "ersatz": null
+    },
+    {
+     "nr": "IV",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Albert",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Ivo",
+       "xttvId": null
+      }
+     ],
+     "saetze": "3:0",
+     "saetzeDetail": null,
+     "sieger": "heim",
+     "ersatz": null
+    },
+    {
+     "nr": "V",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Elias",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Werner",
+       "xttvId": null
+      }
+     ],
+     "saetze": "1:3",
+     "saetzeDetail": null,
+     "sieger": "gast",
+     "ersatz": null
+    },
+    {
+     "nr": "VI",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Dorian",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Walter",
+       "xttvId": null
+      }
+     ],
+     "saetze": "3:1",
+     "saetzeDetail": null,
+     "sieger": "heim",
+     "ersatz": null
+    },
+    {
+     "nr": "VII",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Albert",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Werner",
+       "xttvId": null
+      }
+     ],
+     "saetze": "3:1",
+     "saetzeDetail": null,
+     "sieger": "heim",
+     "ersatz": null
+    }
+   ]
+  },
+  {
+   "id": 457519,
+   "durchgang": 1,
+   "runde": 4,
+   "datum": "2026-10-20",
+   "zeit": "19:00",
+   "datumGenau": true,
+   "heim": "NFS12",
+   "gast": "TT146",
+   "platztausch": false,
+   "status": "gespielt",
+   "verschobenVon": null,
+   "kampflos": null,
+   "bestaetigt": true,
+   "punkteHeim": 6,
+   "punkteGast": 1,
+   "aufstellungHeim": [
+    {
+     "name": "Erwin",
+     "xttvId": null
+    },
+    {
+     "name": "Werner",
+     "xttvId": null
+    },
+    {
+     "name": "Paul",
+     "xttvId": null
+    }
+   ],
+   "aufstellungGast": [
+    {
+     "name": "Jan",
+     "xttvId": null
+    },
+    {
+     "name": "Peng",
+     "xttvId": null
+    },
+    {
+     "name": "Zhi",
+     "xttvId": null
+    }
+   ],
+   "partien": [
+    {
+     "nr": "I",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Jan",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Erwin",
+       "xttvId": null
+      }
+     ],
+     "saetze": "3:1",
+     "saetzeDetail": null,
+     "sieger": "heim",
+     "ersatz": null
+    },
+    {
+     "nr": "II",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Peng",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Werner",
+       "xttvId": null
+      }
+     ],
+     "saetze": "3:0",
+     "saetzeDetail": null,
+     "sieger": "heim",
+     "ersatz": null
+    },
+    {
+     "nr": "III",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Zhi",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Paul",
+       "xttvId": null
+      }
+     ],
+     "saetze": "3:1",
+     "saetzeDetail": null,
+     "sieger": "heim",
+     "ersatz": null
+    },
+    {
+     "nr": "IIIA",
+     "art": "Doppel",
+     "heim": [
+      {
+       "name": "Jan",
+       "xttvId": null
+      },
+      {
+       "name": "Zhi",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Erwin",
+       "xttvId": null
+      },
+      {
+       "name": "Werner",
+       "xttvId": null
+      }
+     ],
+     "saetze": "3:1",
+     "saetzeDetail": null,
+     "sieger": "heim",
+     "ersatz": null
+    },
+    {
+     "nr": "IV",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Jan",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Werner",
+       "xttvId": null
+      }
+     ],
+     "saetze": "1:3",
+     "saetzeDetail": null,
+     "sieger": "gast",
+     "ersatz": null
+    },
+    {
+     "nr": "V",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Zhi",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Erwin",
+       "xttvId": null
+      }
+     ],
+     "saetze": "3:0",
+     "saetzeDetail": null,
+     "sieger": "heim",
+     "ersatz": null
+    },
+    {
+     "nr": "VI",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Peng",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Paul",
+       "xttvId": null
+      }
+     ],
+     "saetze": "3:2",
+     "saetzeDetail": null,
+     "sieger": "heim",
+     "ersatz": null
+    }
+   ]
+  },
+  {
+   "id": 457522,
+   "durchgang": 1,
+   "runde": 4,
+   "datum": "2026-10-22",
+   "zeit": "19:00",
+   "datumGenau": true,
+   "heim": "DOEB5",
+   "gast": "SGWF14",
+   "platztausch": false,
+   "status": "gespielt",
+   "verschobenVon": null,
+   "kampflos": null,
+   "bestaetigt": true,
+   "punkteHeim": 6,
+   "punkteGast": 2,
+   "aufstellungHeim": [
+    {
+     "name": "Ziyuan",
+     "xttvId": null
+    },
+    {
+     "name": "Matthias",
+     "xttvId": null
+    },
+    {
+     "name": "David",
+     "xttvId": null
+    }
+   ],
+   "aufstellungGast": [
+    {
+     "name": "Erich",
+     "xttvId": null
+    },
+    {
+     "name": "Peter",
+     "xttvId": null
+    },
+    {
+     "name": "Andreas",
+     "xttvId": null
+    }
+   ],
+   "partien": [
+    {
+     "nr": "I",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Ziyuan",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Erich",
+       "xttvId": null
+      }
+     ],
+     "saetze": "3:1",
+     "saetzeDetail": null,
+     "sieger": "heim",
+     "ersatz": null
+    },
+    {
+     "nr": "II",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Matthias",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Peter",
+       "xttvId": null
+      }
+     ],
+     "saetze": "3:0",
+     "saetzeDetail": null,
+     "sieger": "heim",
+     "ersatz": null
+    },
+    {
+     "nr": "III",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "David",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Andreas",
+       "xttvId": null
+      }
+     ],
+     "saetze": "3:1",
+     "saetzeDetail": null,
+     "sieger": "heim",
+     "ersatz": null
+    },
+    {
+     "nr": "IIIA",
+     "art": "Doppel",
+     "heim": [
+      {
+       "name": "Matthias",
+       "xttvId": null
+      },
+      {
+       "name": "Ziyuan",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Peter",
+       "xttvId": null
+      },
+      {
+       "name": "Andreas",
+       "xttvId": null
+      }
+     ],
+     "saetze": "3:2",
+     "saetzeDetail": null,
+     "sieger": "heim",
+     "ersatz": null
+    },
+    {
+     "nr": "IV",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Matthias",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Erich",
+       "xttvId": null
+      }
+     ],
+     "saetze": "3:0",
+     "saetzeDetail": null,
+     "sieger": "heim",
+     "ersatz": null
+    },
+    {
+     "nr": "V",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Ziyuan",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Andreas",
+       "xttvId": null
+      }
+     ],
+     "saetze": "1:3",
+     "saetzeDetail": null,
+     "sieger": "gast",
+     "ersatz": null
+    },
+    {
+     "nr": "VI",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "David",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Peter",
+       "xttvId": null
+      }
+     ],
+     "saetze": "2:3",
+     "saetzeDetail": null,
+     "sieger": "gast",
+     "ersatz": null
+    },
+    {
+     "nr": "VII",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Matthias",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Andreas",
+       "xttvId": null
+      }
+     ],
+     "saetze": "3:0",
+     "saetzeDetail": null,
+     "sieger": "heim",
+     "ersatz": null
+    }
+   ]
+  },
+  {
+   "id": 457518,
+   "durchgang": 1,
+   "runde": 4,
+   "datum": "2026-10-22",
+   "zeit": "19:00",
+   "datumGenau": true,
+   "heim": "LENZ8",
+   "gast": "REN1",
+   "platztausch": false,
+   "status": "gespielt",
+   "verschobenVon": null,
+   "kampflos": null,
+   "bestaetigt": true,
+   "punkteHeim": 6,
+   "punkteGast": 2,
+   "aufstellungHeim": [
+    {
+     "name": "Felix",
+     "xttvId": null
+    },
+    {
+     "name": "Jonas",
+     "xttvId": null
+    },
+    {
+     "name": "Markus",
+     "xttvId": null
+    }
+   ],
+   "aufstellungGast": [
+    {
+     "name": "Hannes",
+     "xttvId": null
+    },
+    {
+     "name": "Ali",
+     "xttvId": null
+    },
+    {
+     "name": "Norbert",
+     "xttvId": null
+    }
+   ],
+   "partien": [
+    {
+     "nr": "I",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Felix",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Hannes",
+       "xttvId": null
+      }
+     ],
+     "saetze": "0:3",
+     "saetzeDetail": null,
+     "sieger": "gast",
+     "ersatz": null
+    },
+    {
+     "nr": "II",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Jonas",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Ali",
+       "xttvId": null
+      }
+     ],
+     "saetze": "2:3",
+     "saetzeDetail": null,
+     "sieger": "gast",
+     "ersatz": null
+    },
+    {
+     "nr": "III",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Markus",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Norbert",
+       "xttvId": null
+      }
+     ],
+     "saetze": "3:0",
+     "saetzeDetail": null,
+     "sieger": "heim",
+     "ersatz": null
+    },
+    {
+     "nr": "IIIA",
+     "art": "Doppel",
+     "heim": [
+      {
+       "name": "Jonas",
+       "xttvId": null
+      },
+      {
+       "name": "Markus",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Hannes",
+       "xttvId": null
+      },
+      {
+       "name": "Norbert",
+       "xttvId": null
+      }
+     ],
+     "saetze": "3:0",
+     "saetzeDetail": null,
+     "sieger": "heim",
+     "ersatz": null
+    },
+    {
+     "nr": "IV",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Jonas",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Hannes",
+       "xttvId": null
+      }
+     ],
+     "saetze": "3:2",
+     "saetzeDetail": null,
+     "sieger": "heim",
+     "ersatz": null
+    },
+    {
+     "nr": "V",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Felix",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Norbert",
+       "xttvId": null
+      }
+     ],
+     "saetze": "3:2",
+     "saetzeDetail": null,
+     "sieger": "heim",
+     "ersatz": null
+    },
+    {
+     "nr": "VI",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Markus",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Ali",
+       "xttvId": null
+      }
+     ],
+     "saetze": "3:0",
+     "saetzeDetail": null,
+     "sieger": "heim",
+     "ersatz": null
+    },
+    {
+     "nr": "VII",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Jonas",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Norbert",
+       "xttvId": null
+      }
+     ],
+     "saetze": "3:2",
+     "saetzeDetail": null,
+     "sieger": "heim",
+     "ersatz": null
+    }
+   ]
+  },
+  {
+   "id": 457520,
+   "durchgang": 1,
+   "runde": 4,
+   "datum": "2026-10-22",
+   "zeit": "19:00",
+   "datumGenau": true,
+   "heim": "SGPF8",
+   "gast": "UMDI3",
+   "platztausch": false,
+   "status": "gespielt",
+   "verschobenVon": null,
+   "kampflos": null,
+   "bestaetigt": true,
+   "punkteHeim": 6,
+   "punkteGast": 4,
+   "aufstellungHeim": [
+    {
+     "name": "Karl",
+     "xttvId": null
+    },
+    {
+     "name": "Paula",
+     "xttvId": null
+    },
+    {
+     "name": "Mathis",
+     "xttvId": null
+    }
+   ],
+   "aufstellungGast": [
+    {
+     "name": "Thomas",
+     "xttvId": null
+    },
+    {
+     "name": "Erich",
+     "xttvId": null
+    },
+    {
+     "name": "Christian",
+     "xttvId": null
+    }
+   ],
+   "partien": [
+    {
+     "nr": "I",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Thomas",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Karl",
+       "xttvId": null
+      }
+     ],
+     "saetze": "3:0",
+     "saetzeDetail": null,
+     "sieger": "heim",
+     "ersatz": null
+    },
+    {
+     "nr": "II",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Erich",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Paula",
+       "xttvId": null
+      }
+     ],
+     "saetze": "0:3",
+     "saetzeDetail": null,
+     "sieger": "gast",
+     "ersatz": null
+    },
+    {
+     "nr": "III",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Christian",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Mathis",
+       "xttvId": null
+      }
+     ],
+     "saetze": "3:1",
+     "saetzeDetail": null,
+     "sieger": "heim",
+     "ersatz": null
+    },
+    {
+     "nr": "IIIA",
+     "art": "Doppel",
+     "heim": [
+      {
+       "name": "Thomas",
+       "xttvId": null
+      },
+      {
+       "name": "Christian",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Karl",
+       "xttvId": null
+      },
+      {
+       "name": "Paula",
+       "xttvId": null
+      }
+     ],
+     "saetze": "3:2",
+     "saetzeDetail": null,
+     "sieger": "heim",
+     "ersatz": null
+    },
+    {
+     "nr": "IV",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Thomas",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Paula",
+       "xttvId": null
+      }
+     ],
+     "saetze": "1:3",
+     "saetzeDetail": null,
+     "sieger": "gast",
+     "ersatz": null
+    },
+    {
+     "nr": "V",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Christian",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Karl",
+       "xttvId": null
+      }
+     ],
+     "saetze": "0:3",
+     "saetzeDetail": null,
+     "sieger": "gast",
+     "ersatz": null
+    },
+    {
+     "nr": "VI",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Erich",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Mathis",
+       "xttvId": null
+      }
+     ],
+     "saetze": "3:2",
+     "saetzeDetail": null,
+     "sieger": "heim",
+     "ersatz": null
+    },
+    {
+     "nr": "VII",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Christian",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Paula",
+       "xttvId": null
+      }
+     ],
+     "saetze": "0:3",
+     "saetzeDetail": null,
+     "sieger": "gast",
+     "ersatz": null
+    },
+    {
+     "nr": "VIII",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Thomas",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Mathis",
+       "xttvId": null
+      }
+     ],
+     "saetze": "3:0",
+     "saetzeDetail": null,
+     "sieger": "heim",
+     "ersatz": null
+    },
+    {
+     "nr": "IX",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Erich",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Karl",
+       "xttvId": null
+      }
+     ],
+     "saetze": "3:0",
+     "saetzeDetail": null,
+     "sieger": "heim",
+     "ersatz": null
+    }
+   ]
+  },
+  {
+   "id": 457527,
+   "durchgang": 1,
+   "runde": 5,
+   "datum": "2026-11-02",
+   "zeit": "19:00",
+   "datumGenau": true,
+   "heim": "REN1",
+   "gast": "NFS12",
+   "platztausch": false,
+   "status": "gespielt",
+   "verschobenVon": null,
+   "kampflos": null,
+   "bestaetigt": true,
+   "punkteHeim": 2,
+   "punkteGast": 6,
+   "aufstellungHeim": [
+    {
+     "name": "Aamir",
+     "xttvId": null
+    },
+    {
+     "name": "Zhi",
+     "xttvId": null
+    },
+    {
+     "name": "Jan",
+     "xttvId": null
+    }
+   ],
+   "aufstellungGast": [
+    {
+     "name": "Hannes",
+     "xttvId": null
+    },
+    {
+     "name": "Norbert",
+     "xttvId": null
+    },
+    {
+     "name": "Peter",
+     "xttvId": null
+    }
+   ],
+   "partien": [
+    {
+     "nr": "I",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Hannes",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Aamir",
+       "xttvId": null
+      }
+     ],
+     "saetze": "0:3",
+     "saetzeDetail": null,
+     "sieger": "gast",
+     "ersatz": null
+    },
+    {
+     "nr": "II",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Norbert",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Zhi",
+       "xttvId": null
+      }
+     ],
+     "saetze": "0:3",
+     "saetzeDetail": null,
+     "sieger": "gast",
+     "ersatz": null
+    },
+    {
+     "nr": "III",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Peter",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Jan",
+       "xttvId": null
+      }
+     ],
+     "saetze": "3:2",
+     "saetzeDetail": null,
+     "sieger": "heim",
+     "ersatz": null
+    },
+    {
+     "nr": "IIIA",
+     "art": "Doppel",
+     "heim": [
+      {
+       "name": "Hannes",
+       "xttvId": null
+      },
+      {
+       "name": "Peter",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Zhi",
+       "xttvId": null
+      },
+      {
+       "name": "Jan",
+       "xttvId": null
+      }
+     ],
+     "saetze": "3:1",
+     "saetzeDetail": null,
+     "sieger": "heim",
+     "ersatz": null
+    },
+    {
+     "nr": "IV",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Hannes",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Zhi",
+       "xttvId": null
+      }
+     ],
+     "saetze": "0:3",
+     "saetzeDetail": null,
+     "sieger": "gast",
+     "ersatz": null
+    },
+    {
+     "nr": "V",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Peter",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Aamir",
+       "xttvId": null
+      }
+     ],
+     "saetze": "1:3",
+     "saetzeDetail": null,
+     "sieger": "gast",
+     "ersatz": null
+    },
+    {
+     "nr": "VI",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Norbert",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Jan",
+       "xttvId": null
+      }
+     ],
+     "saetze": "2:3",
+     "saetzeDetail": null,
+     "sieger": "gast",
+     "ersatz": null
+    },
+    {
+     "nr": "VII",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Peter",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Zhi",
+       "xttvId": null
+      }
+     ],
+     "saetze": "0:3",
+     "saetzeDetail": null,
+     "sieger": "gast",
+     "ersatz": null
+    }
+   ]
+  },
+  {
+   "id": 457523,
+   "durchgang": 1,
+   "runde": 5,
+   "datum": "2026-11-03",
+   "zeit": "19:00",
+   "datumGenau": true,
+   "heim": "SGWF14",
+   "gast": "LENZ8",
+   "platztausch": false,
+   "status": "gespielt",
+   "verschobenVon": null,
+   "kampflos": null,
+   "bestaetigt": true,
+   "punkteHeim": 2,
+   "punkteGast": 6,
+   "aufstellungHeim": [
+    {
+     "name": "Franz",
+     "xttvId": null
+    },
+    {
+     "name": "Andreas",
+     "xttvId": null
+    },
+    {
+     "name": "Peter",
+     "xttvId": null
+    }
+   ],
+   "aufstellungGast": [
+    {
+     "name": "David",
+     "xttvId": null
+    },
+    {
+     "name": "Michael",
+     "xttvId": null
+    },
+    {
+     "name": "Markus",
+     "xttvId": null
+    }
+   ],
+   "partien": [
+    {
+     "nr": "I",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Franz",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "David",
+       "xttvId": null
+      }
+     ],
+     "saetze": "3:2",
+     "saetzeDetail": null,
+     "sieger": "heim",
+     "ersatz": null
+    },
+    {
+     "nr": "II",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Andreas",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Michael",
+       "xttvId": null
+      }
+     ],
+     "saetze": "3:2",
+     "saetzeDetail": null,
+     "sieger": "heim",
+     "ersatz": null
+    },
+    {
+     "nr": "III",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Peter",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Markus",
+       "xttvId": null
+      }
+     ],
+     "saetze": "1:3",
+     "saetzeDetail": null,
+     "sieger": "gast",
+     "ersatz": null
+    },
+    {
+     "nr": "IIIA",
+     "art": "Doppel",
+     "heim": [
+      {
+       "name": "Andreas",
+       "xttvId": null
+      },
+      {
+       "name": "Peter",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "David",
+       "xttvId": null
+      },
+      {
+       "name": "Markus",
+       "xttvId": null
+      }
+     ],
+     "saetze": "0:3",
+     "saetzeDetail": null,
+     "sieger": "gast",
+     "ersatz": null
+    },
+    {
+     "nr": "IV",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Andreas",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "David",
+       "xttvId": null
+      }
+     ],
+     "saetze": "0:3",
+     "saetzeDetail": null,
+     "sieger": "gast",
+     "ersatz": null
+    },
+    {
+     "nr": "V",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Franz",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Markus",
+       "xttvId": null
+      }
+     ],
+     "saetze": "0:3",
+     "saetzeDetail": null,
+     "sieger": "gast",
+     "ersatz": null
+    },
+    {
+     "nr": "VI",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Peter",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Michael",
+       "xttvId": null
+      }
+     ],
+     "saetze": "2:3",
+     "saetzeDetail": null,
+     "sieger": "gast",
+     "ersatz": null
+    },
+    {
+     "nr": "VII",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Andreas",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Markus",
+       "xttvId": null
+      }
+     ],
+     "saetze": "0:3",
+     "saetzeDetail": null,
+     "sieger": "gast",
+     "ersatz": null
+    }
+   ]
+  },
+  {
+   "id": 457526,
+   "durchgang": 1,
+   "runde": 5,
+   "datum": "2026-11-04",
+   "zeit": "19:00",
+   "datumGenau": true,
+   "heim": "TT146",
+   "gast": "SGPF8",
+   "platztausch": false,
+   "status": "gespielt",
+   "verschobenVon": null,
+   "kampflos": null,
+   "bestaetigt": true,
+   "punkteHeim": 3,
+   "punkteGast": 6,
+   "aufstellungHeim": [
+    {
+     "name": "Erwin",
+     "xttvId": null
+    },
+    {
+     "name": "Armin",
+     "xttvId": null
+    },
+    {
+     "name": "Paul",
+     "xttvId": null
+    }
+   ],
+   "aufstellungGast": [
+    {
+     "name": "Thomas",
+     "xttvId": null
+    },
+    {
+     "name": "Erich",
+     "xttvId": null
+    },
+    {
+     "name": "Christian",
+     "xttvId": null
+    }
+   ],
+   "partien": [
+    {
+     "nr": "I",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Erwin",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Thomas",
+       "xttvId": null
+      }
+     ],
+     "saetze": "0:3",
+     "saetzeDetail": null,
+     "sieger": "gast",
+     "ersatz": null
+    },
+    {
+     "nr": "II",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Armin",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Erich",
+       "xttvId": null
+      }
+     ],
+     "saetze": "3:0",
+     "saetzeDetail": null,
+     "sieger": "heim",
+     "ersatz": null
+    },
+    {
+     "nr": "III",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Paul",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Christian",
+       "xttvId": null
+      }
+     ],
+     "saetze": "3:1",
+     "saetzeDetail": null,
+     "sieger": "heim",
+     "ersatz": null
+    },
+    {
+     "nr": "IIIA",
+     "art": "Doppel",
+     "heim": [
+      {
+       "name": "Armin",
+       "xttvId": null
+      },
+      {
+       "name": "Paul",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Thomas",
+       "xttvId": null
+      },
+      {
+       "name": "Christian",
+       "xttvId": null
+      }
+     ],
+     "saetze": "0:3",
+     "saetzeDetail": null,
+     "sieger": "gast",
+     "ersatz": null
+    },
+    {
+     "nr": "IV",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Armin",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Thomas",
+       "xttvId": null
+      }
+     ],
+     "saetze": "2:3",
+     "saetzeDetail": null,
+     "sieger": "gast",
+     "ersatz": null
+    },
+    {
+     "nr": "V",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Erwin",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Christian",
+       "xttvId": null
+      }
+     ],
+     "saetze": "1:3",
+     "saetzeDetail": null,
+     "sieger": "gast",
+     "ersatz": null
+    },
+    {
+     "nr": "VI",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Paul",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Erich",
+       "xttvId": null
+      }
+     ],
+     "saetze": "1:3",
+     "saetzeDetail": null,
+     "sieger": "gast",
+     "ersatz": null
+    },
+    {
+     "nr": "VII",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Armin",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Christian",
+       "xttvId": null
+      }
+     ],
+     "saetze": "3:1",
+     "saetzeDetail": null,
+     "sieger": "heim",
+     "ersatz": null
+    },
+    {
+     "nr": "VIII",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Paul",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Thomas",
+       "xttvId": null
+      }
+     ],
+     "saetze": "1:3",
+     "saetzeDetail": null,
+     "sieger": "gast",
+     "ersatz": null
+    }
+   ]
+  },
+  {
+   "id": 457524,
+   "durchgang": 1,
+   "runde": 5,
+   "datum": "2026-11-06",
+   "zeit": "19:00",
+   "datumGenau": true,
+   "heim": "LSV10",
+   "gast": "DOEB5",
+   "platztausch": false,
+   "status": "gespielt",
+   "verschobenVon": null,
+   "kampflos": null,
+   "bestaetigt": true,
+   "punkteHeim": 4,
+   "punkteGast": 6,
+   "aufstellungHeim": [
+    {
+     "name": "Erwin",
+     "xttvId": null
+    },
+    {
+     "name": "Viacheslav",
+     "xttvId": null
+    },
+    {
+     "name": "Werner",
+     "xttvId": null
+    }
+   ],
+   "aufstellungGast": [
+    {
+     "name": "David",
+     "xttvId": null
+    },
+    {
+     "name": "Ziyuan",
+     "xttvId": null
+    },
+    {
+     "name": "Matthias",
+     "xttvId": null
+    }
+   ],
+   "partien": [
+    {
+     "nr": "I",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Erwin",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "David",
+       "xttvId": null
+      }
+     ],
+     "saetze": "1:3",
+     "saetzeDetail": null,
+     "sieger": "gast",
+     "ersatz": null
+    },
+    {
+     "nr": "II",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Viacheslav",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Ziyuan",
+       "xttvId": null
+      }
+     ],
+     "saetze": "0:3",
+     "saetzeDetail": null,
+     "sieger": "gast",
+     "ersatz": null
+    },
+    {
+     "nr": "III",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Werner",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Matthias",
+       "xttvId": null
+      }
+     ],
+     "saetze": "3:0",
+     "saetzeDetail": null,
+     "sieger": "heim",
+     "ersatz": null
+    },
+    {
+     "nr": "IIIA",
+     "art": "Doppel",
+     "heim": [
+      {
+       "name": "Erwin",
+       "xttvId": null
+      },
+      {
+       "name": "Werner",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "David",
+       "xttvId": null
+      },
+      {
+       "name": "Ziyuan",
+       "xttvId": null
+      }
+     ],
+     "saetze": "3:1",
+     "saetzeDetail": null,
+     "sieger": "heim",
+     "ersatz": null
+    },
+    {
+     "nr": "IV",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Viacheslav",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "David",
+       "xttvId": null
+      }
+     ],
+     "saetze": "0:3",
+     "saetzeDetail": null,
+     "sieger": "gast",
+     "ersatz": null
+    },
+    {
+     "nr": "V",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Erwin",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Matthias",
+       "xttvId": null
+      }
+     ],
+     "saetze": "0:3",
+     "saetzeDetail": null,
+     "sieger": "gast",
+     "ersatz": null
+    },
+    {
+     "nr": "VI",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Werner",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Ziyuan",
+       "xttvId": null
+      }
+     ],
+     "saetze": "3:2",
+     "saetzeDetail": null,
+     "sieger": "heim",
+     "ersatz": null
+    },
+    {
+     "nr": "VII",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Viacheslav",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Matthias",
+       "xttvId": null
+      }
+     ],
+     "saetze": "1:3",
+     "saetzeDetail": null,
+     "sieger": "gast",
+     "ersatz": null
+    },
+    {
+     "nr": "VIII",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Werner",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "David",
+       "xttvId": null
+      }
+     ],
+     "saetze": "3:1",
+     "saetzeDetail": null,
+     "sieger": "heim",
+     "ersatz": null
+    },
+    {
+     "nr": "IX",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Erwin",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Ziyuan",
+       "xttvId": null
+      }
+     ],
+     "saetze": "1:3",
+     "saetzeDetail": null,
+     "sieger": "gast",
+     "ersatz": null
+    }
+   ]
+  },
+  {
+   "id": 457525,
+   "durchgang": 1,
+   "runde": 5,
+   "datum": "2026-11-11",
+   "zeit": "19:00",
+   "datumGenau": true,
+   "heim": "UMDI3",
+   "gast": "SKFL17",
+   "platztausch": false,
+   "status": "gespielt",
+   "verschobenVon": null,
+   "kampflos": null,
+   "bestaetigt": true,
+   "punkteHeim": 3,
+   "punkteGast": 6,
+   "aufstellungHeim": [
+    {
+     "name": "Petz",
+     "xttvId": null
+    },
+    {
+     "name": "Karl",
+     "xttvId": null
+    },
+    {
+     "name": "Alexander",
+     "xttvId": null
+    }
+   ],
+   "aufstellungGast": [
+    {
+     "name": "Dorian",
+     "xttvId": null
+    },
+    {
+     "name": "Elias",
+     "xttvId": null
+    },
+    {
+     "name": "Albert",
+     "xttvId": null
+    }
+   ],
+   "partien": [
+    {
+     "nr": "I",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Petz",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Dorian",
+       "xttvId": null
+      }
+     ],
+     "saetze": "0:3",
+     "saetzeDetail": null,
+     "sieger": "gast",
+     "ersatz": null
+    },
+    {
+     "nr": "II",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Karl",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Elias",
+       "xttvId": null
+      }
+     ],
+     "saetze": "3:0",
+     "saetzeDetail": null,
+     "sieger": "heim",
+     "ersatz": null
+    },
+    {
+     "nr": "III",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Alexander",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Albert",
+       "xttvId": null
+      }
+     ],
+     "saetze": "1:3",
+     "saetzeDetail": null,
+     "sieger": "gast",
+     "ersatz": null
+    },
+    {
+     "nr": "IIIA",
+     "art": "Doppel",
+     "heim": [
+      {
+       "name": "Alexander",
+       "xttvId": null
+      },
+      {
+       "name": "Karl",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Dorian",
+       "xttvId": null
+      },
+      {
+       "name": "Elias",
+       "xttvId": null
+      }
+     ],
+     "saetze": "3:1",
+     "saetzeDetail": null,
+     "sieger": "heim",
+     "ersatz": null
+    },
+    {
+     "nr": "IV",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Karl",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Dorian",
+       "xttvId": null
+      }
+     ],
+     "saetze": "2:3",
+     "saetzeDetail": null,
+     "sieger": "gast",
+     "ersatz": null
+    },
+    {
+     "nr": "V",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Petz",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Albert",
+       "xttvId": null
+      }
+     ],
+     "saetze": "2:3",
+     "saetzeDetail": null,
+     "sieger": "gast",
+     "ersatz": null
+    },
+    {
+     "nr": "VI",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Alexander",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Elias",
+       "xttvId": null
+      }
+     ],
+     "saetze": "3:2",
+     "saetzeDetail": null,
+     "sieger": "heim",
+     "ersatz": null
+    },
+    {
+     "nr": "VII",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Karl",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Albert",
+       "xttvId": null
+      }
+     ],
+     "saetze": "1:3",
+     "saetzeDetail": null,
+     "sieger": "gast",
+     "ersatz": null
+    },
+    {
+     "nr": "VIII",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Alexander",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Dorian",
+       "xttvId": null
+      }
+     ],
+     "saetze": "1:3",
+     "saetzeDetail": null,
+     "sieger": "gast",
+     "ersatz": null
+    }
+   ]
+  },
+  {
+   "id": 457532,
+   "durchgang": 1,
+   "runde": 6,
+   "datum": "2026-11-10",
+   "zeit": "19:00",
+   "datumGenau": true,
+   "heim": "SGWF14",
+   "gast": "LSV10",
+   "platztausch": false,
+   "status": "gespielt",
+   "verschobenVon": null,
+   "kampflos": null,
+   "bestaetigt": true,
+   "punkteHeim": 6,
+   "punkteGast": 2,
+   "aufstellungHeim": [
+    {
+     "name": "Franz",
+     "xttvId": null
+    },
+    {
+     "name": "Andreas",
+     "xttvId": null
+    },
+    {
+     "name": "Peter",
+     "xttvId": null
+    }
+   ],
+   "aufstellungGast": [
+    {
+     "name": "Ivo",
+     "xttvId": null
+    },
+    {
+     "name": "Walter",
+     "xttvId": null
+    },
+    {
+     "name": "Erwin",
+     "xttvId": null
+    }
+   ],
+   "partien": [
+    {
+     "nr": "I",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Franz",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Ivo",
+       "xttvId": null
+      }
+     ],
+     "saetze": "3:2",
+     "saetzeDetail": null,
+     "sieger": "heim",
+     "ersatz": null
+    },
+    {
+     "nr": "II",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Andreas",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Walter",
+       "xttvId": null
+      }
+     ],
+     "saetze": "3:1",
+     "saetzeDetail": null,
+     "sieger": "heim",
+     "ersatz": null
+    },
+    {
+     "nr": "III",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Peter",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Erwin",
+       "xttvId": null
+      }
+     ],
+     "saetze": "3:2",
+     "saetzeDetail": null,
+     "sieger": "heim",
+     "ersatz": null
+    },
+    {
+     "nr": "IIIA",
+     "art": "Doppel",
+     "heim": [
+      {
+       "name": "Andreas",
+       "xttvId": null
+      },
+      {
+       "name": "Peter",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Ivo",
+       "xttvId": null
+      },
+      {
+       "name": "Walter",
+       "xttvId": null
+      }
+     ],
+     "saetze": "1:3",
+     "saetzeDetail": null,
+     "sieger": "gast",
+     "ersatz": null
+    },
+    {
+     "nr": "IV",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Andreas",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Ivo",
+       "xttvId": null
+      }
+     ],
+     "saetze": "3:0",
+     "saetzeDetail": null,
+     "sieger": "heim",
+     "ersatz": null
+    },
+    {
+     "nr": "V",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Franz",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Erwin",
+       "xttvId": null
+      }
+     ],
+     "saetze": "3:2",
+     "saetzeDetail": null,
+     "sieger": "heim",
+     "ersatz": null
+    },
+    {
+     "nr": "VI",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Peter",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Walter",
+       "xttvId": null
+      }
+     ],
+     "saetze": "1:3",
+     "saetzeDetail": null,
+     "sieger": "gast",
+     "ersatz": null
+    },
+    {
+     "nr": "VII",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Andreas",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Erwin",
+       "xttvId": null
+      }
+     ],
+     "saetze": "3:0",
+     "saetzeDetail": null,
+     "sieger": "heim",
+     "ersatz": null
+    }
+   ]
+  },
+  {
+   "id": 457531,
+   "durchgang": 1,
+   "runde": 6,
+   "datum": "2026-11-12",
+   "zeit": "19:00",
+   "datumGenau": true,
+   "heim": "DOEB5",
+   "gast": "UMDI3",
+   "platztausch": false,
+   "status": "gespielt",
+   "verschobenVon": null,
+   "kampflos": null,
+   "bestaetigt": true,
+   "punkteHeim": 3,
+   "punkteGast": 6,
+   "aufstellungHeim": [
+    {
+     "name": "David",
+     "xttvId": null
+    },
+    {
+     "name": "Ziyuan",
+     "xttvId": null
+    },
+    {
+     "name": "?",
+     "xttvId": null
+    }
+   ],
+   "aufstellungGast": [
+    {
+     "name": "Karl",
+     "xttvId": null
+    },
+    {
+     "name": "Paula",
+     "xttvId": null
+    },
+    {
+     "name": "Petz",
+     "xttvId": null
+    }
+   ],
+   "partien": [
+    {
+     "nr": "I",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "David",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Karl",
+       "xttvId": null
+      }
+     ],
+     "saetze": "3:2",
+     "saetzeDetail": null,
+     "sieger": "heim",
+     "ersatz": null
+    },
+    {
+     "nr": "II",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Ziyuan",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Paula",
+       "xttvId": null
+      }
+     ],
+     "saetze": "3:1",
+     "saetzeDetail": null,
+     "sieger": "heim",
+     "ersatz": null
+    },
+    {
+     "nr": "III",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "?",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Petz",
+       "xttvId": null
+      }
+     ],
+     "saetze": "0:3",
+     "saetzeDetail": null,
+     "sieger": "gast",
+     "ersatz": null
+    },
+    {
+     "nr": "IIIA",
+     "art": "Doppel",
+     "heim": [
+      {
+       "name": "David",
+       "xttvId": null
+      },
+      {
+       "name": "Ziyuan",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Karl",
+       "xttvId": null
+      },
+      {
+       "name": "Petz",
+       "xttvId": null
+      }
+     ],
+     "saetze": "0:3",
+     "saetzeDetail": null,
+     "sieger": "gast",
+     "ersatz": null
+    },
+    {
+     "nr": "IV",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Ziyuan",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Karl",
+       "xttvId": null
+      }
+     ],
+     "saetze": "2:3",
+     "saetzeDetail": null,
+     "sieger": "gast",
+     "ersatz": null
+    },
+    {
+     "nr": "V",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "David",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Petz",
+       "xttvId": null
+      }
+     ],
+     "saetze": "1:3",
+     "saetzeDetail": null,
+     "sieger": "gast",
+     "ersatz": null
+    },
+    {
+     "nr": "VI",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "?",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Paula",
+       "xttvId": null
+      }
+     ],
+     "saetze": "0:3",
+     "saetzeDetail": null,
+     "sieger": "gast",
+     "ersatz": null
+    },
+    {
+     "nr": "VII",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Ziyuan",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Petz",
+       "xttvId": null
+      }
+     ],
+     "saetze": "3:2",
+     "saetzeDetail": null,
+     "sieger": "heim",
+     "ersatz": null
+    },
+    {
+     "nr": "VIII",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "?",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Karl",
+       "xttvId": null
+      }
+     ],
+     "saetze": "0:3",
+     "saetzeDetail": null,
+     "sieger": "gast",
+     "ersatz": null
+    }
+   ]
+  },
+  {
+   "id": 457528,
+   "durchgang": 1,
+   "runde": 6,
+   "datum": "2026-11-12",
+   "zeit": "19:00",
+   "datumGenau": true,
+   "heim": "LENZ8",
+   "gast": "NFS12",
+   "platztausch": false,
+   "status": "gespielt",
+   "verschobenVon": null,
+   "kampflos": null,
+   "bestaetigt": true,
+   "punkteHeim": 5,
+   "punkteGast": 5,
+   "aufstellungHeim": [
+    {
+     "name": "Honglei",
+     "xttvId": null
+    },
+    {
+     "name": "Zhi",
+     "xttvId": null
+    },
+    {
+     "name": "Rudolf",
+     "xttvId": null
+    }
+   ],
+   "aufstellungGast": [
+    {
+     "name": "David",
+     "xttvId": null
+    },
+    {
+     "name": "Fabian",
+     "xttvId": null
+    },
+    {
+     "name": "Markus",
+     "xttvId": null
+    }
+   ],
+   "partien": [
+    {
+     "nr": "I",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "David",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Honglei",
+       "xttvId": null
+      }
+     ],
+     "saetze": "3:0",
+     "saetzeDetail": null,
+     "sieger": "heim",
+     "ersatz": null
+    },
+    {
+     "nr": "II",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Fabian",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Zhi",
+       "xttvId": null
+      }
+     ],
+     "saetze": "0:3",
+     "saetzeDetail": null,
+     "sieger": "gast",
+     "ersatz": null
+    },
+    {
+     "nr": "III",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Markus",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Rudolf",
+       "xttvId": null
+      }
+     ],
+     "saetze": "3:0",
+     "saetzeDetail": null,
+     "sieger": "heim",
+     "ersatz": null
+    },
+    {
+     "nr": "IIIA",
+     "art": "Doppel",
+     "heim": [
+      {
+       "name": "David",
+       "xttvId": null
+      },
+      {
+       "name": "Markus",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Honglei",
+       "xttvId": null
+      },
+      {
+       "name": "Zhi",
+       "xttvId": null
+      }
+     ],
+     "saetze": "0:3",
+     "saetzeDetail": null,
+     "sieger": "gast",
+     "ersatz": null
+    },
+    {
+     "nr": "IV",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "David",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Zhi",
+       "xttvId": null
+      }
+     ],
+     "saetze": "3:1",
+     "saetzeDetail": null,
+     "sieger": "heim",
+     "ersatz": null
+    },
+    {
+     "nr": "V",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Markus",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Honglei",
+       "xttvId": null
+      }
+     ],
+     "saetze": "3:0",
+     "saetzeDetail": null,
+     "sieger": "heim",
+     "ersatz": null
+    },
+    {
+     "nr": "VI",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Fabian",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Rudolf",
+       "xttvId": null
+      }
+     ],
+     "saetze": "2:3",
+     "saetzeDetail": null,
+     "sieger": "gast",
+     "ersatz": null
+    },
+    {
+     "nr": "VII",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Markus",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Zhi",
+       "xttvId": null
+      }
+     ],
+     "saetze": "1:3",
+     "saetzeDetail": null,
+     "sieger": "gast",
+     "ersatz": null
+    },
+    {
+     "nr": "VIII",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "David",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Rudolf",
+       "xttvId": null
+      }
+     ],
+     "saetze": "3:1",
+     "saetzeDetail": null,
+     "sieger": "heim",
+     "ersatz": null
+    },
+    {
+     "nr": "IX",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Fabian",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Honglei",
+       "xttvId": null
+      }
+     ],
+     "saetze": "0:3",
+     "saetzeDetail": null,
+     "sieger": "gast",
+     "ersatz": null
+    }
+   ]
+  },
+  {
+   "id": 457529,
+   "durchgang": 1,
+   "runde": 6,
+   "datum": "2026-11-12",
+   "zeit": "19:00",
+   "datumGenau": true,
+   "heim": "SGPF8",
+   "gast": "REN1",
+   "platztausch": false,
+   "status": "gespielt",
+   "verschobenVon": null,
+   "kampflos": null,
+   "bestaetigt": true,
+   "punkteHeim": 6,
+   "punkteGast": 3,
+   "aufstellungHeim": [
+    {
+     "name": "Erich",
+     "xttvId": null
+    },
+    {
+     "name": "Christian",
+     "xttvId": null
+    },
+    {
+     "name": "Thomas",
+     "xttvId": null
+    }
+   ],
+   "aufstellungGast": [
+    {
+     "name": "Norbert",
+     "xttvId": null
+    },
+    {
+     "name": "Ali",
+     "xttvId": null
+    },
+    {
+     "name": "Hannes",
+     "xttvId": null
+    }
+   ],
+   "partien": [
+    {
+     "nr": "I",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Erich",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Norbert",
+       "xttvId": null
+      }
+     ],
+     "saetze": "0:3",
+     "saetzeDetail": null,
+     "sieger": "gast",
+     "ersatz": null
+    },
+    {
+     "nr": "II",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Christian",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Ali",
+       "xttvId": null
+      }
+     ],
+     "saetze": "3:0",
+     "saetzeDetail": null,
+     "sieger": "heim",
+     "ersatz": null
+    },
+    {
+     "nr": "III",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Thomas",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Hannes",
+       "xttvId": null
+      }
+     ],
+     "saetze": "3:2",
+     "saetzeDetail": null,
+     "sieger": "heim",
+     "ersatz": null
+    },
+    {
+     "nr": "IIIA",
+     "art": "Doppel",
+     "heim": [
+      {
+       "name": "Christian",
+       "xttvId": null
+      },
+      {
+       "name": "Thomas",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Norbert",
+       "xttvId": null
+      },
+      {
+       "name": "Hannes",
+       "xttvId": null
+      }
+     ],
+     "saetze": "3:0",
+     "saetzeDetail": null,
+     "sieger": "heim",
+     "ersatz": null
+    },
+    {
+     "nr": "IV",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Christian",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Norbert",
+       "xttvId": null
+      }
+     ],
+     "saetze": "3:2",
+     "saetzeDetail": null,
+     "sieger": "heim",
+     "ersatz": null
+    },
+    {
+     "nr": "V",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Erich",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Hannes",
+       "xttvId": null
+      }
+     ],
+     "saetze": "0:3",
+     "saetzeDetail": null,
+     "sieger": "gast",
+     "ersatz": null
+    },
+    {
+     "nr": "VI",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Thomas",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Ali",
+       "xttvId": null
+      }
+     ],
+     "saetze": "3:0",
+     "saetzeDetail": null,
+     "sieger": "heim",
+     "ersatz": null
+    },
+    {
+     "nr": "VII",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Christian",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Hannes",
+       "xttvId": null
+      }
+     ],
+     "saetze": "0:3",
+     "saetzeDetail": null,
+     "sieger": "gast",
+     "ersatz": null
+    },
+    {
+     "nr": "VIII",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Thomas",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Norbert",
+       "xttvId": null
+      }
+     ],
+     "saetze": "3:0",
+     "saetzeDetail": null,
+     "sieger": "heim",
+     "ersatz": null
+    }
+   ]
+  },
+  {
+   "id": 457530,
+   "durchgang": 1,
+   "runde": 6,
+   "datum": "2026-11-19",
+   "zeit": "19:00",
+   "datumGenau": true,
+   "heim": "SKFL17",
+   "gast": "TT146",
+   "platztausch": false,
+   "status": "gespielt",
+   "verschobenVon": null,
+   "kampflos": null,
+   "bestaetigt": true,
+   "punkteHeim": 6,
+   "punkteGast": 3,
+   "aufstellungHeim": [
+    {
+     "name": "Elias",
+     "xttvId": null
+    },
+    {
+     "name": "Albert",
+     "xttvId": null
+    },
+    {
+     "name": "Dorian",
+     "xttvId": null
+    }
+   ],
+   "aufstellungGast": [
+    {
+     "name": "Paul",
+     "xttvId": null
+    },
+    {
+     "name": "Erwin",
+     "xttvId": null
+    },
+    {
+     "name": "Werner",
+     "xttvId": null
+    }
+   ],
+   "partien": [
+    {
+     "nr": "I",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Elias",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Paul",
+       "xttvId": null
+      }
+     ],
+     "saetze": "0:3",
+     "saetzeDetail": null,
+     "sieger": "gast",
+     "ersatz": null
+    },
+    {
+     "nr": "II",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Albert",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Erwin",
+       "xttvId": null
+      }
+     ],
+     "saetze": "3:0",
+     "saetzeDetail": null,
+     "sieger": "heim",
+     "ersatz": null
+    },
+    {
+     "nr": "III",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Dorian",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Werner",
+       "xttvId": null
+      }
+     ],
+     "saetze": "3:2",
+     "saetzeDetail": null,
+     "sieger": "heim",
+     "ersatz": null
+    },
+    {
+     "nr": "IIIA",
+     "art": "Doppel",
+     "heim": [
+      {
+       "name": "Albert",
+       "xttvId": null
+      },
+      {
+       "name": "Dorian",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Werner",
+       "xttvId": null
+      },
+      {
+       "name": "Erwin",
+       "xttvId": null
+      }
+     ],
+     "saetze": "3:2",
+     "saetzeDetail": null,
+     "sieger": "heim",
+     "ersatz": null
+    },
+    {
+     "nr": "IV",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Albert",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Paul",
+       "xttvId": null
+      }
+     ],
+     "saetze": "3:0",
+     "saetzeDetail": null,
+     "sieger": "heim",
+     "ersatz": null
+    },
+    {
+     "nr": "V",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Elias",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Werner",
+       "xttvId": null
+      }
+     ],
+     "saetze": "0:3",
+     "saetzeDetail": null,
+     "sieger": "gast",
+     "ersatz": null
+    },
+    {
+     "nr": "VI",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Dorian",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Erwin",
+       "xttvId": null
+      }
+     ],
+     "saetze": "3:1",
+     "saetzeDetail": null,
+     "sieger": "heim",
+     "ersatz": null
+    },
+    {
+     "nr": "VII",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Albert",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Werner",
+       "xttvId": null
+      }
+     ],
+     "saetze": "2:3",
+     "saetzeDetail": null,
+     "sieger": "gast",
+     "ersatz": null
+    },
+    {
+     "nr": "VIII",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Dorian",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Paul",
+       "xttvId": null
+      }
+     ],
+     "saetze": "3:2",
+     "saetzeDetail": null,
+     "sieger": "heim",
+     "ersatz": null
+    }
+   ]
+  },
+  {
+   "id": 457536,
+   "durchgang": 1,
+   "runde": 7,
+   "datum": "2026-11-23",
+   "zeit": "19:00",
+   "datumGenau": true,
+   "heim": "REN1",
+   "gast": "SKFL17",
+   "platztausch": false,
+   "status": "gespielt",
+   "verschobenVon": null,
+   "kampflos": null,
+   "bestaetigt": true,
+   "punkteHeim": 6,
+   "punkteGast": 4,
+   "aufstellungHeim": [
+    {
+     "name": "Ali",
+     "xttvId": null
+    },
+    {
+     "name": "Peter",
+     "xttvId": null
+    },
+    {
+     "name": "Hannes",
+     "xttvId": null
+    }
+   ],
+   "aufstellungGast": [
+    {
+     "name": "Albert",
+     "xttvId": null
+    },
+    {
+     "name": "Elias",
+     "xttvId": null
+    },
+    {
+     "name": "Dorian",
+     "xttvId": null
+    }
+   ],
+   "partien": [
+    {
+     "nr": "I",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Ali",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Albert",
+       "xttvId": null
+      }
+     ],
+     "saetze": "3:1",
+     "saetzeDetail": null,
+     "sieger": "heim",
+     "ersatz": null
+    },
+    {
+     "nr": "II",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Peter",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Elias",
+       "xttvId": null
+      }
+     ],
+     "saetze": "3:1",
+     "saetzeDetail": null,
+     "sieger": "heim",
+     "ersatz": null
+    },
+    {
+     "nr": "III",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Hannes",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Dorian",
+       "xttvId": null
+      }
+     ],
+     "saetze": "2:3",
+     "saetzeDetail": null,
+     "sieger": "gast",
+     "ersatz": null
+    },
+    {
+     "nr": "IIIA",
+     "art": "Doppel",
+     "heim": [
+      {
+       "name": "Peter",
+       "xttvId": null
+      },
+      {
+       "name": "Hannes",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Albert",
+       "xttvId": null
+      },
+      {
+       "name": "Dorian",
+       "xttvId": null
+      }
+     ],
+     "saetze": "3:2",
+     "saetzeDetail": null,
+     "sieger": "heim",
+     "ersatz": null
+    },
+    {
+     "nr": "IV",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Peter",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Albert",
+       "xttvId": null
+      }
+     ],
+     "saetze": "1:3",
+     "saetzeDetail": null,
+     "sieger": "gast",
+     "ersatz": null
+    },
+    {
+     "nr": "V",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Ali",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Dorian",
+       "xttvId": null
+      }
+     ],
+     "saetze": "0:3",
+     "saetzeDetail": null,
+     "sieger": "gast",
+     "ersatz": null
+    },
+    {
+     "nr": "VI",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Hannes",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Elias",
+       "xttvId": null
+      }
+     ],
+     "saetze": "3:1",
+     "saetzeDetail": null,
+     "sieger": "heim",
+     "ersatz": null
+    },
+    {
+     "nr": "VII",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Peter",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Dorian",
+       "xttvId": null
+      }
+     ],
+     "saetze": "3:2",
+     "saetzeDetail": null,
+     "sieger": "heim",
+     "ersatz": null
+    },
+    {
+     "nr": "VIII",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Hannes",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Albert",
+       "xttvId": null
+      }
+     ],
+     "saetze": "2:3",
+     "saetzeDetail": null,
+     "sieger": "gast",
+     "ersatz": null
+    },
+    {
+     "nr": "IX",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Ali",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Elias",
+       "xttvId": null
+      }
+     ],
+     "saetze": "3:0",
+     "saetzeDetail": null,
+     "sieger": "heim",
+     "ersatz": null
+    }
+   ]
+  },
+  {
+   "id": 457534,
+   "durchgang": 1,
+   "runde": 7,
+   "datum": "2026-11-23",
+   "zeit": "19:00",
+   "datumGenau": true,
+   "heim": "UMDI3",
+   "gast": "SGWF14",
+   "platztausch": false,
+   "status": "gespielt",
+   "verschobenVon": null,
+   "kampflos": null,
+   "bestaetigt": true,
+   "punkteHeim": 1,
+   "punkteGast": 6,
+   "aufstellungHeim": [
+    {
+     "name": "Alexander",
+     "xttvId": null
+    },
+    {
+     "name": "Alric",
+     "xttvId": null
+    },
+    {
+     "name": "Karl",
+     "xttvId": null
+    }
+   ],
+   "aufstellungGast": [
+    {
+     "name": "Franz",
+     "xttvId": null
+    },
+    {
+     "name": "Peter",
+     "xttvId": null
+    },
+    {
+     "name": "Andreas",
+     "xttvId": null
+    }
+   ],
+   "partien": [
+    {
+     "nr": "I",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Alexander",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Franz",
+       "xttvId": null
+      }
+     ],
+     "saetze": "0:3",
+     "saetzeDetail": null,
+     "sieger": "gast",
+     "ersatz": null
+    },
+    {
+     "nr": "II",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Alric",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Peter",
+       "xttvId": null
+      }
+     ],
+     "saetze": "2:3",
+     "saetzeDetail": null,
+     "sieger": "gast",
+     "ersatz": null
+    },
+    {
+     "nr": "III",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Karl",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Andreas",
+       "xttvId": null
+      }
+     ],
+     "saetze": "1:3",
+     "saetzeDetail": null,
+     "sieger": "gast",
+     "ersatz": null
+    },
+    {
+     "nr": "IIIA",
+     "art": "Doppel",
+     "heim": [
+      {
+       "name": "Alric",
+       "xttvId": null
+      },
+      {
+       "name": "Karl",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Franz",
+       "xttvId": null
+      },
+      {
+       "name": "Andreas",
+       "xttvId": null
+      }
+     ],
+     "saetze": "2:3",
+     "saetzeDetail": null,
+     "sieger": "gast",
+     "ersatz": null
+    },
+    {
+     "nr": "IV",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Alric",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Franz",
+       "xttvId": null
+      }
+     ],
+     "saetze": "2:3",
+     "saetzeDetail": null,
+     "sieger": "gast",
+     "ersatz": null
+    },
+    {
+     "nr": "V",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Alexander",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Andreas",
+       "xttvId": null
+      }
+     ],
+     "saetze": "1:3",
+     "saetzeDetail": null,
+     "sieger": "gast",
+     "ersatz": null
+    },
+    {
+     "nr": "VI",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Karl",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Peter",
+       "xttvId": null
+      }
+     ],
+     "saetze": "3:0",
+     "saetzeDetail": null,
+     "sieger": "heim",
+     "ersatz": null
+    }
+   ]
+  },
+  {
+   "id": 457537,
+   "durchgang": 1,
+   "runde": 7,
+   "datum": "2026-11-24",
+   "zeit": "19:00",
+   "datumGenau": true,
+   "heim": "NFS12",
+   "gast": "SGPF8",
+   "platztausch": false,
+   "status": "gespielt",
+   "verschobenVon": null,
+   "kampflos": null,
+   "bestaetigt": true,
+   "punkteHeim": 6,
+   "punkteGast": 4,
+   "aufstellungHeim": [
+    {
+     "name": "Peng",
+     "xttvId": null
+    },
+    {
+     "name": "Zhi",
+     "xttvId": null
+    },
+    {
+     "name": "Honglei",
+     "xttvId": null
+    }
+   ],
+   "aufstellungGast": [
+    {
+     "name": "Thomas",
+     "xttvId": null
+    },
+    {
+     "name": "Erich",
+     "xttvId": null
+    },
+    {
+     "name": "Christian",
+     "xttvId": null
+    }
+   ],
+   "partien": [
+    {
+     "nr": "I",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Peng",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Thomas",
+       "xttvId": null
+      }
+     ],
+     "saetze": "0:3",
+     "saetzeDetail": null,
+     "sieger": "gast",
+     "ersatz": null
+    },
+    {
+     "nr": "II",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Zhi",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Erich",
+       "xttvId": null
+      }
+     ],
+     "saetze": "3:0",
+     "saetzeDetail": null,
+     "sieger": "heim",
+     "ersatz": null
+    },
+    {
+     "nr": "III",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Honglei",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Christian",
+       "xttvId": null
+      }
+     ],
+     "saetze": "3:1",
+     "saetzeDetail": null,
+     "sieger": "heim",
+     "ersatz": null
+    },
+    {
+     "nr": "IIIA",
+     "art": "Doppel",
+     "heim": [
+      {
+       "name": "Zhi",
+       "xttvId": null
+      },
+      {
+       "name": "Honglei",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Thomas",
+       "xttvId": null
+      },
+      {
+       "name": "Christian",
+       "xttvId": null
+      }
+     ],
+     "saetze": "2:3",
+     "saetzeDetail": null,
+     "sieger": "gast",
+     "ersatz": null
+    },
+    {
+     "nr": "IV",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Zhi",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Thomas",
+       "xttvId": null
+      }
+     ],
+     "saetze": "3:0",
+     "saetzeDetail": null,
+     "sieger": "heim",
+     "ersatz": null
+    },
+    {
+     "nr": "V",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Peng",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Christian",
+       "xttvId": null
+      }
+     ],
+     "saetze": "3:2",
+     "saetzeDetail": null,
+     "sieger": "heim",
+     "ersatz": null
+    },
+    {
+     "nr": "VI",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Honglei",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Erich",
+       "xttvId": null
+      }
+     ],
+     "saetze": "0:3",
+     "saetzeDetail": null,
+     "sieger": "gast",
+     "ersatz": null
+    },
+    {
+     "nr": "VII",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Zhi",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Christian",
+       "xttvId": null
+      }
+     ],
+     "saetze": "3:1",
+     "saetzeDetail": null,
+     "sieger": "heim",
+     "ersatz": null
+    },
+    {
+     "nr": "VIII",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Honglei",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Thomas",
+       "xttvId": null
+      }
+     ],
+     "saetze": "2:3",
+     "saetzeDetail": null,
+     "sieger": "gast",
+     "ersatz": null
+    },
+    {
+     "nr": "IX",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Peng",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Erich",
+       "xttvId": null
+      }
+     ],
+     "saetze": "3:0",
+     "saetzeDetail": null,
+     "sieger": "heim",
+     "ersatz": null
+    }
+   ]
+  },
+  {
+   "id": 457535,
+   "durchgang": 1,
+   "runde": 7,
+   "datum": "2026-11-25",
+   "zeit": "19:00",
+   "datumGenau": true,
+   "heim": "TT146",
+   "gast": "DOEB5",
+   "platztausch": false,
+   "status": "gespielt",
+   "verschobenVon": null,
+   "kampflos": null,
+   "bestaetigt": true,
+   "punkteHeim": 5,
+   "punkteGast": 5,
+   "aufstellungHeim": [
+    {
+     "name": "Paul",
+     "xttvId": null
+    },
+    {
+     "name": "Armin",
+     "xttvId": null
+    },
+    {
+     "name": "Werner",
+     "xttvId": null
+    }
+   ],
+   "aufstellungGast": [
+    {
+     "name": "David",
+     "xttvId": null
+    },
+    {
+     "name": "Ziyuan",
+     "xttvId": null
+    },
+    {
+     "name": "Matthias",
+     "xttvId": null
+    }
+   ],
+   "partien": [
+    {
+     "nr": "I",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Paul",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "David",
+       "xttvId": null
+      }
+     ],
+     "saetze": "0:3",
+     "saetzeDetail": null,
+     "sieger": "gast",
+     "ersatz": null
+    },
+    {
+     "nr": "II",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Armin",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Ziyuan",
+       "xttvId": null
+      }
+     ],
+     "saetze": "3:1",
+     "saetzeDetail": null,
+     "sieger": "heim",
+     "ersatz": null
+    },
+    {
+     "nr": "III",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Werner",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Matthias",
+       "xttvId": null
+      }
+     ],
+     "saetze": "1:3",
+     "saetzeDetail": null,
+     "sieger": "gast",
+     "ersatz": null
+    },
+    {
+     "nr": "IIIA",
+     "art": "Doppel",
+     "heim": [
+      {
+       "name": "Armin",
+       "xttvId": null
+      },
+      {
+       "name": "Werner",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Ziyuan",
+       "xttvId": null
+      },
+      {
+       "name": "Matthias",
+       "xttvId": null
+      }
+     ],
+     "saetze": "3:2",
+     "saetzeDetail": null,
+     "sieger": "heim",
+     "ersatz": null
+    },
+    {
+     "nr": "IV",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Armin",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "David",
+       "xttvId": null
+      }
+     ],
+     "saetze": "3:2",
+     "saetzeDetail": null,
+     "sieger": "heim",
+     "ersatz": null
+    },
+    {
+     "nr": "V",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Paul",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Matthias",
+       "xttvId": null
+      }
+     ],
+     "saetze": "0:3",
+     "saetzeDetail": null,
+     "sieger": "gast",
+     "ersatz": null
+    },
+    {
+     "nr": "VI",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Werner",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Ziyuan",
+       "xttvId": null
+      }
+     ],
+     "saetze": "3:0",
+     "saetzeDetail": null,
+     "sieger": "heim",
+     "ersatz": null
+    },
+    {
+     "nr": "VII",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Armin",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Matthias",
+       "xttvId": null
+      }
+     ],
+     "saetze": "1:3",
+     "saetzeDetail": null,
+     "sieger": "gast",
+     "ersatz": null
+    },
+    {
+     "nr": "VIII",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Werner",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "David",
+       "xttvId": null
+      }
+     ],
+     "saetze": "2:3",
+     "saetzeDetail": null,
+     "sieger": "gast",
+     "ersatz": null
+    },
+    {
+     "nr": "IX",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Paul",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Ziyuan",
+       "xttvId": null
+      }
+     ],
+     "saetze": "3:1",
+     "saetzeDetail": null,
+     "sieger": "heim",
+     "ersatz": null
+    }
+   ]
+  },
+  {
+   "id": 457533,
+   "durchgang": 1,
+   "runde": 7,
+   "datum": "2026-11-27",
+   "zeit": "19:00",
+   "datumGenau": true,
+   "heim": "LSV10",
+   "gast": "LENZ8",
+   "platztausch": false,
+   "status": "gespielt",
+   "verschobenVon": null,
+   "kampflos": null,
+   "bestaetigt": true,
+   "punkteHeim": 4,
+   "punkteGast": 6,
+   "aufstellungHeim": [
+    {
+     "name": "Felix",
+     "xttvId": null
+    },
+    {
+     "name": "Markus",
+     "xttvId": null
+    },
+    {
+     "name": "David",
+     "xttvId": null
+    }
+   ],
+   "aufstellungGast": [
+    {
+     "name": "Viacheslav",
+     "xttvId": null
+    },
+    {
+     "name": "Werner",
+     "xttvId": null
+    },
+    {
+     "name": "Mattia",
+     "xttvId": null
+    }
+   ],
+   "partien": [
+    {
+     "nr": "I",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Viacheslav",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Felix",
+       "xttvId": null
+      }
+     ],
+     "saetze": "0:3",
+     "saetzeDetail": null,
+     "sieger": "gast",
+     "ersatz": null
+    },
+    {
+     "nr": "II",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Werner",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Markus",
+       "xttvId": null
+      }
+     ],
+     "saetze": "1:3",
+     "saetzeDetail": null,
+     "sieger": "gast",
+     "ersatz": null
+    },
+    {
+     "nr": "III",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Mattia",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "David",
+       "xttvId": null
+      }
+     ],
+     "saetze": "3:0",
+     "saetzeDetail": null,
+     "sieger": "heim",
+     "ersatz": null
+    },
+    {
+     "nr": "IIIA",
+     "art": "Doppel",
+     "heim": [
+      {
+       "name": "Werner",
+       "xttvId": null
+      },
+      {
+       "name": "Mattia",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Markus",
+       "xttvId": null
+      },
+      {
+       "name": "David",
+       "xttvId": null
+      }
+     ],
+     "saetze": "0:3",
+     "saetzeDetail": null,
+     "sieger": "gast",
+     "ersatz": null
+    },
+    {
+     "nr": "IV",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Viacheslav",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Markus",
+       "xttvId": null
+      }
+     ],
+     "saetze": "1:3",
+     "saetzeDetail": null,
+     "sieger": "gast",
+     "ersatz": null
+    },
+    {
+     "nr": "V",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Mattia",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Felix",
+       "xttvId": null
+      }
+     ],
+     "saetze": "3:0",
+     "saetzeDetail": null,
+     "sieger": "heim",
+     "ersatz": null
+    },
+    {
+     "nr": "VI",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Werner",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "David",
+       "xttvId": null
+      }
+     ],
+     "saetze": "1:3",
+     "saetzeDetail": null,
+     "sieger": "gast",
+     "ersatz": null
+    },
+    {
+     "nr": "VII",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Mattia",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Markus",
+       "xttvId": null
+      }
+     ],
+     "saetze": "3:1",
+     "saetzeDetail": null,
+     "sieger": "heim",
+     "ersatz": null
+    },
+    {
+     "nr": "VIII",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Viacheslav",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "David",
+       "xttvId": null
+      }
+     ],
+     "saetze": "3:1",
+     "saetzeDetail": null,
+     "sieger": "heim",
+     "ersatz": null
+    },
+    {
+     "nr": "IX",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Werner",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Felix",
+       "xttvId": null
+      }
+     ],
+     "saetze": "1:3",
+     "saetzeDetail": null,
+     "sieger": "gast",
+     "ersatz": null
+    }
+   ]
+  },
+  {
+   "id": 457539,
+   "durchgang": 1,
+   "runde": 8,
+   "datum": "2026-11-30",
+   "zeit": "19:00",
+   "datumGenau": true,
+   "heim": "SKFL17",
+   "gast": "NFS12",
+   "platztausch": false,
+   "status": "gespielt",
+   "verschobenVon": null,
+   "kampflos": null,
+   "bestaetigt": true,
+   "punkteHeim": 5,
+   "punkteGast": 5,
+   "aufstellungHeim": [
+    {
+     "name": "Peng",
+     "xttvId": null
+    },
+    {
+     "name": "Zhi",
+     "xttvId": null
+    },
+    {
+     "name": "Jan",
+     "xttvId": null
+    }
+   ],
+   "aufstellungGast": [
+    {
+     "name": "Dorian",
+     "xttvId": null
+    },
+    {
+     "name": "?",
+     "xttvId": null
+    },
+    {
+     "name": "Albert",
+     "xttvId": null
+    }
+   ],
+   "partien": [
+    {
+     "nr": "I",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Dorian",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Peng",
+       "xttvId": null
+      }
+     ],
+     "saetze": "3:1",
+     "saetzeDetail": null,
+     "sieger": "heim",
+     "ersatz": null
+    },
+    {
+     "nr": "II",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "?",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Zhi",
+       "xttvId": null
+      }
+     ],
+     "saetze": "0:3",
+     "saetzeDetail": null,
+     "sieger": "gast",
+     "ersatz": null
+    },
+    {
+     "nr": "III",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Albert",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Jan",
+       "xttvId": null
+      }
+     ],
+     "saetze": "2:3",
+     "saetzeDetail": null,
+     "sieger": "gast",
+     "ersatz": null
+    },
+    {
+     "nr": "IIIA",
+     "art": "Doppel",
+     "heim": [
+      {
+       "name": "Albert",
+       "xttvId": null
+      },
+      {
+       "name": "Dorian",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Zhi",
+       "xttvId": null
+      },
+      {
+       "name": "Jan",
+       "xttvId": null
+      }
+     ],
+     "saetze": "3:0",
+     "saetzeDetail": null,
+     "sieger": "heim",
+     "ersatz": null
+    },
+    {
+     "nr": "IV",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Dorian",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Zhi",
+       "xttvId": null
+      }
+     ],
+     "saetze": "2:3",
+     "saetzeDetail": null,
+     "sieger": "gast",
+     "ersatz": null
+    },
+    {
+     "nr": "V",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Albert",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Peng",
+       "xttvId": null
+      }
+     ],
+     "saetze": "3:2",
+     "saetzeDetail": null,
+     "sieger": "heim",
+     "ersatz": null
+    },
+    {
+     "nr": "VI",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "?",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Jan",
+       "xttvId": null
+      }
+     ],
+     "saetze": "0:3",
+     "saetzeDetail": null,
+     "sieger": "gast",
+     "ersatz": null
+    },
+    {
+     "nr": "VII",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Albert",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Zhi",
+       "xttvId": null
+      }
+     ],
+     "saetze": "3:1",
+     "saetzeDetail": null,
+     "sieger": "heim",
+     "ersatz": null
+    },
+    {
+     "nr": "VIII",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Dorian",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Jan",
+       "xttvId": null
+      }
+     ],
+     "saetze": "3:1",
+     "saetzeDetail": null,
+     "sieger": "heim",
+     "ersatz": null
+    },
+    {
+     "nr": "IX",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "?",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Peng",
+       "xttvId": null
+      }
+     ],
+     "saetze": "0:3",
+     "saetzeDetail": null,
+     "sieger": "gast",
+     "ersatz": null
+    }
+   ]
+  },
+  {
+   "id": 457541,
+   "durchgang": 1,
+   "runde": 8,
+   "datum": "2026-12-01",
+   "zeit": "19:00",
+   "datumGenau": true,
+   "heim": "SGWF14",
+   "gast": "TT146",
+   "platztausch": false,
+   "status": "geplant",
+   "verschobenVon": null,
+   "kampflos": null,
+   "bestaetigt": false,
+   "punkteHeim": null,
+   "punkteGast": null,
+   "aufstellungHeim": [],
+   "aufstellungGast": [],
+   "partien": []
+  },
+  {
+   "id": 457538,
+   "durchgang": 1,
+   "runde": 8,
+   "datum": "2026-12-03",
+   "zeit": "19:00",
+   "datumGenau": true,
+   "heim": "LENZ8",
+   "gast": "SGPF8",
+   "platztausch": false,
+   "status": "geplant",
+   "verschobenVon": null,
+   "kampflos": null,
+   "bestaetigt": false,
+   "punkteHeim": null,
+   "punkteGast": null,
+   "aufstellungHeim": [],
+   "aufstellungGast": [],
+   "partien": []
+  },
+  {
+   "id": 457540,
+   "durchgang": 1,
+   "runde": 8,
+   "datum": "2026-12-03",
+   "zeit": "19:00",
+   "datumGenau": true,
+   "heim": "DOEB5",
+   "gast": "REN1",
+   "platztausch": false,
+   "status": "geplant",
+   "verschobenVon": null,
+   "kampflos": null,
+   "bestaetigt": false,
+   "punkteHeim": null,
+   "punkteGast": null,
+   "aufstellungHeim": [],
+   "aufstellungGast": [],
+   "partien": []
+  },
+  {
+   "id": 457542,
+   "durchgang": 1,
+   "runde": 8,
+   "datum": "2026-12-04",
+   "zeit": "19:00",
+   "datumGenau": true,
+   "heim": "LSV10",
+   "gast": "UMDI3",
+   "platztausch": false,
+   "status": "geplant",
+   "verschobenVon": null,
+   "kampflos": null,
+   "bestaetigt": false,
+   "punkteHeim": null,
+   "punkteGast": null,
+   "aufstellungHeim": [],
+   "aufstellungGast": [],
+   "partien": []
+  },
+  {
+   "id": 457543,
+   "durchgang": 1,
+   "runde": 9,
+   "datum": "2026-12-07",
+   "zeit": "19:00",
+   "datumGenau": true,
+   "heim": "UMDI3",
+   "gast": "LENZ8",
+   "platztausch": false,
+   "status": "geplant",
+   "verschobenVon": null,
+   "kampflos": null,
+   "bestaetigt": false,
+   "punkteHeim": null,
+   "punkteGast": null,
+   "aufstellungHeim": [],
+   "aufstellungGast": [],
+   "partien": []
+  },
+  {
+   "id": 457546,
+   "durchgang": 1,
+   "runde": 9,
+   "datum": "2026-12-08",
+   "zeit": "19:00",
+   "datumGenau": true,
+   "heim": "NFS12",
+   "gast": "DOEB5",
+   "platztausch": false,
+   "status": "geplant",
+   "verschobenVon": null,
+   "kampflos": null,
+   "bestaetigt": false,
+   "punkteHeim": null,
+   "punkteGast": null,
+   "aufstellungHeim": [],
+   "aufstellungGast": [],
+   "partien": []
+  },
+  {
+   "id": 457544,
+   "durchgang": 1,
+   "runde": 9,
+   "datum": "2026-12-09",
+   "zeit": "19:00",
+   "datumGenau": true,
+   "heim": "TT146",
+   "gast": "LSV10",
+   "platztausch": false,
+   "status": "geplant",
+   "verschobenVon": null,
+   "kampflos": null,
+   "bestaetigt": false,
+   "punkteHeim": null,
+   "punkteGast": null,
+   "aufstellungHeim": [],
+   "aufstellungGast": [],
+   "partien": []
+  },
+  {
+   "id": 457547,
+   "durchgang": 1,
+   "runde": 9,
+   "datum": "2026-12-10",
+   "zeit": "19:00",
+   "datumGenau": true,
+   "heim": "SGPF8",
+   "gast": "SKFL17",
+   "platztausch": false,
+   "status": "geplant",
+   "verschobenVon": null,
+   "kampflos": null,
+   "bestaetigt": false,
+   "punkteHeim": null,
+   "punkteGast": null,
+   "aufstellungHeim": [],
+   "aufstellungGast": [],
+   "partien": []
+  },
+  {
+   "id": 457545,
+   "durchgang": 1,
+   "runde": 9,
+   "datum": "2026-12-14",
+   "zeit": "19:00",
+   "datumGenau": true,
+   "heim": "REN1",
+   "gast": "SGWF14",
+   "platztausch": false,
+   "status": "geplant",
+   "verschobenVon": null,
+   "kampflos": null,
+   "bestaetigt": false,
+   "punkteHeim": null,
+   "punkteGast": null,
+   "aufstellungHeim": [],
+   "aufstellungGast": [],
+   "partien": []
+  },
+  {
+   "id": 457551,
+   "durchgang": 2,
+   "runde": 1,
+   "datum": "2027-01-11",
+   "zeit": "19:00",
+   "datumGenau": true,
+   "heim": "REN1",
+   "gast": "LSV10",
+   "platztausch": false,
+   "status": "geplant",
+   "verschobenVon": null,
+   "kampflos": null,
+   "bestaetigt": false,
+   "punkteHeim": null,
+   "punkteGast": null,
+   "aufstellungHeim": [],
+   "aufstellungGast": [],
+   "partien": []
+  },
+  {
+   "id": 457550,
+   "durchgang": 2,
+   "runde": 1,
+   "datum": "2027-01-12",
+   "zeit": "19:00",
+   "datumGenau": true,
+   "heim": "NFS12",
+   "gast": "SGWF14",
+   "platztausch": false,
+   "status": "geplant",
+   "verschobenVon": null,
+   "kampflos": null,
+   "bestaetigt": false,
+   "punkteHeim": null,
+   "punkteGast": null,
+   "aufstellungHeim": [],
+   "aufstellungGast": [],
+   "partien": []
+  },
+  {
+   "id": 457552,
+   "durchgang": 2,
+   "runde": 1,
+   "datum": "2027-01-13",
+   "zeit": "19:00",
+   "datumGenau": true,
+   "heim": "TT146",
+   "gast": "UMDI3",
+   "platztausch": false,
+   "status": "geplant",
+   "verschobenVon": null,
+   "kampflos": null,
+   "bestaetigt": false,
+   "punkteHeim": null,
+   "punkteGast": null,
+   "aufstellungHeim": [],
+   "aufstellungGast": [],
+   "partien": []
+  },
+  {
+   "id": 457548,
+   "durchgang": 2,
+   "runde": 1,
+   "datum": "2027-01-14",
+   "zeit": "19:00",
+   "datumGenau": true,
+   "heim": "LENZ8",
+   "gast": "SKFL17",
+   "platztausch": false,
+   "status": "geplant",
+   "verschobenVon": null,
+   "kampflos": null,
+   "bestaetigt": false,
+   "punkteHeim": null,
+   "punkteGast": null,
+   "aufstellungHeim": [],
+   "aufstellungGast": [],
+   "partien": []
+  },
+  {
+   "id": 457549,
+   "durchgang": 2,
+   "runde": 1,
+   "datum": "2027-01-14",
+   "zeit": "19:00",
+   "datumGenau": true,
+   "heim": "SGPF8",
+   "gast": "DOEB5",
+   "platztausch": false,
+   "status": "geplant",
+   "verschobenVon": null,
+   "kampflos": null,
+   "bestaetigt": false,
+   "punkteHeim": null,
+   "punkteGast": null,
+   "aufstellungHeim": [],
+   "aufstellungGast": [],
+   "partien": []
+  },
+  {
+   "id": 457554,
+   "durchgang": 2,
+   "runde": 2,
+   "datum": "2027-01-18",
+   "zeit": "19:00",
+   "datumGenau": true,
+   "heim": "UMDI3",
+   "gast": "REN1",
+   "platztausch": false,
+   "status": "geplant",
+   "verschobenVon": null,
+   "kampflos": null,
+   "bestaetigt": false,
+   "punkteHeim": null,
+   "punkteGast": null,
+   "aufstellungHeim": [],
+   "aufstellungGast": [],
+   "partien": []
+  },
+  {
+   "id": 457556,
+   "durchgang": 2,
+   "runde": 2,
+   "datum": "2027-01-19",
+   "zeit": "19:00",
+   "datumGenau": true,
+   "heim": "SGWF14",
+   "gast": "SGPF8",
+   "platztausch": false,
+   "status": "geplant",
+   "verschobenVon": null,
+   "kampflos": null,
+   "bestaetigt": false,
+   "punkteHeim": null,
+   "punkteGast": null,
+   "aufstellungHeim": [],
+   "aufstellungGast": [],
+   "partien": []
+  },
+  {
+   "id": 457553,
+   "durchgang": 2,
+   "runde": 2,
+   "datum": "2027-01-20",
+   "zeit": "19:00",
+   "datumGenau": true,
+   "heim": "TT146",
+   "gast": "LENZ8",
+   "platztausch": false,
+   "status": "geplant",
+   "verschobenVon": null,
+   "kampflos": null,
+   "bestaetigt": false,
+   "punkteHeim": null,
+   "punkteGast": null,
+   "aufstellungHeim": [],
+   "aufstellungGast": [],
+   "partien": []
+  },
+  {
+   "id": 457557,
+   "durchgang": 2,
+   "runde": 2,
+   "datum": "2027-01-21",
+   "zeit": "19:00",
+   "datumGenau": true,
+   "heim": "DOEB5",
+   "gast": "SKFL17",
+   "platztausch": false,
+   "status": "geplant",
+   "verschobenVon": null,
+   "kampflos": null,
+   "bestaetigt": false,
+   "punkteHeim": null,
+   "punkteGast": null,
+   "aufstellungHeim": [],
+   "aufstellungGast": [],
+   "partien": []
+  },
+  {
+   "id": 457555,
+   "durchgang": 2,
+   "runde": 2,
+   "datum": "2027-01-22",
+   "zeit": "19:00",
+   "datumGenau": true,
+   "heim": "LSV10",
+   "gast": "NFS12",
+   "platztausch": false,
+   "status": "geplant",
+   "verschobenVon": null,
+   "kampflos": null,
+   "bestaetigt": false,
+   "punkteHeim": null,
+   "punkteGast": null,
+   "aufstellungHeim": [],
+   "aufstellungGast": [],
+   "partien": []
+  },
+  {
+   "id": 457559,
+   "durchgang": 2,
+   "runde": 3,
+   "datum": "2027-01-25",
+   "zeit": "19:00",
+   "datumGenau": true,
+   "heim": "SKFL17",
+   "gast": "SGWF14",
+   "platztausch": false,
+   "status": "geplant",
+   "verschobenVon": null,
+   "kampflos": null,
+   "bestaetigt": false,
+   "punkteHeim": null,
+   "punkteGast": null,
+   "aufstellungHeim": [],
+   "aufstellungGast": [],
+   "partien": []
+  },
+  {
+   "id": 457562,
+   "durchgang": 2,
+   "runde": 3,
+   "datum": "2027-01-25",
+   "zeit": "19:00",
+   "datumGenau": true,
+   "heim": "REN1",
+   "gast": "TT146",
+   "platztausch": false,
+   "status": "geplant",
+   "verschobenVon": null,
+   "kampflos": null,
+   "bestaetigt": false,
+   "punkteHeim": null,
+   "punkteGast": null,
+   "aufstellungHeim": [],
+   "aufstellungGast": [],
+   "partien": []
+  },
+  {
+   "id": 457561,
+   "durchgang": 2,
+   "runde": 3,
+   "datum": "2027-01-26",
+   "zeit": "19:00",
+   "datumGenau": true,
+   "heim": "NFS12",
+   "gast": "UMDI3",
+   "platztausch": false,
+   "status": "geplant",
+   "verschobenVon": null,
+   "kampflos": null,
+   "bestaetigt": false,
+   "punkteHeim": null,
+   "punkteGast": null,
+   "aufstellungHeim": [],
+   "aufstellungGast": [],
+   "partien": []
+  },
+  {
+   "id": 457558,
+   "durchgang": 2,
+   "runde": 3,
+   "datum": "2027-01-28",
+   "zeit": "19:00",
+   "datumGenau": true,
+   "heim": "LENZ8",
+   "gast": "DOEB5",
+   "platztausch": false,
+   "status": "geplant",
+   "verschobenVon": null,
+   "kampflos": null,
+   "bestaetigt": false,
+   "punkteHeim": null,
+   "punkteGast": null,
+   "aufstellungHeim": [],
+   "aufstellungGast": [],
+   "partien": []
+  },
+  {
+   "id": 457560,
+   "durchgang": 2,
+   "runde": 3,
+   "datum": "2027-01-28",
+   "zeit": "19:00",
+   "datumGenau": true,
+   "heim": "SGPF8",
+   "gast": "LSV10",
+   "platztausch": false,
+   "status": "geplant",
+   "verschobenVon": null,
+   "kampflos": null,
+   "bestaetigt": false,
+   "punkteHeim": null,
+   "punkteGast": null,
+   "aufstellungHeim": [],
+   "aufstellungGast": [],
+   "partien": []
+  },
+  {
+   "id": 457563,
+   "durchgang": 2,
+   "runde": 4,
+   "datum": "2027-02-15",
+   "zeit": "19:00",
+   "datumGenau": true,
+   "heim": "REN1",
+   "gast": "LENZ8",
+   "platztausch": false,
+   "status": "geplant",
+   "verschobenVon": null,
+   "kampflos": null,
+   "bestaetigt": false,
+   "punkteHeim": null,
+   "punkteGast": null,
+   "aufstellungHeim": [],
+   "aufstellungGast": [],
+   "partien": []
+  },
+  {
+   "id": 457565,
+   "durchgang": 2,
+   "runde": 4,
+   "datum": "2027-02-15",
+   "zeit": "19:00",
+   "datumGenau": true,
+   "heim": "UMDI3",
+   "gast": "SGPF8",
+   "platztausch": false,
+   "status": "geplant",
+   "verschobenVon": null,
+   "kampflos": null,
+   "bestaetigt": false,
+   "punkteHeim": null,
+   "punkteGast": null,
+   "aufstellungHeim": [],
+   "aufstellungGast": [],
+   "partien": []
+  },
+  {
+   "id": 457567,
+   "durchgang": 2,
+   "runde": 4,
+   "datum": "2027-02-16",
+   "zeit": "19:00",
+   "datumGenau": true,
+   "heim": "SGWF14",
+   "gast": "DOEB5",
+   "platztausch": false,
+   "status": "geplant",
+   "verschobenVon": null,
+   "kampflos": null,
+   "bestaetigt": false,
+   "punkteHeim": null,
+   "punkteGast": null,
+   "aufstellungHeim": [],
+   "aufstellungGast": [],
+   "partien": []
+  },
+  {
+   "id": 457564,
+   "durchgang": 2,
+   "runde": 4,
+   "datum": "2027-02-17",
+   "zeit": "19:00",
+   "datumGenau": true,
+   "heim": "TT146",
+   "gast": "NFS12",
+   "platztausch": false,
+   "status": "geplant",
+   "verschobenVon": null,
+   "kampflos": null,
+   "bestaetigt": false,
+   "punkteHeim": null,
+   "punkteGast": null,
+   "aufstellungHeim": [],
+   "aufstellungGast": [],
+   "partien": []
+  },
+  {
+   "id": 457566,
+   "durchgang": 2,
+   "runde": 4,
+   "datum": "2027-02-19",
+   "zeit": "19:00",
+   "datumGenau": true,
+   "heim": "LSV10",
+   "gast": "SKFL17",
+   "platztausch": false,
+   "status": "geplant",
+   "verschobenVon": null,
+   "kampflos": null,
+   "bestaetigt": false,
+   "punkteHeim": null,
+   "punkteGast": null,
+   "aufstellungHeim": [],
+   "aufstellungGast": [],
+   "partien": []
+  },
+  {
+   "id": 457570,
+   "durchgang": 2,
+   "runde": 5,
+   "datum": "2027-02-22",
+   "zeit": "19:00",
+   "datumGenau": true,
+   "heim": "SKFL17",
+   "gast": "UMDI3",
+   "platztausch": false,
+   "status": "geplant",
+   "verschobenVon": null,
+   "kampflos": null,
+   "bestaetigt": false,
+   "punkteHeim": null,
+   "punkteGast": null,
+   "aufstellungHeim": [],
+   "aufstellungGast": [],
+   "partien": []
+  },
+  {
+   "id": 457572,
+   "durchgang": 2,
+   "runde": 5,
+   "datum": "2027-02-23",
+   "zeit": "19:00",
+   "datumGenau": true,
+   "heim": "NFS12",
+   "gast": "REN1",
+   "platztausch": false,
+   "status": "geplant",
+   "verschobenVon": null,
+   "kampflos": null,
+   "bestaetigt": false,
+   "punkteHeim": null,
+   "punkteGast": null,
+   "aufstellungHeim": [],
+   "aufstellungGast": [],
+   "partien": []
+  },
+  {
+   "id": 457568,
+   "durchgang": 2,
+   "runde": 5,
+   "datum": "2027-02-25",
+   "zeit": "19:00",
+   "datumGenau": true,
+   "heim": "LENZ8",
+   "gast": "SGWF14",
+   "platztausch": false,
+   "status": "geplant",
+   "verschobenVon": null,
+   "kampflos": null,
+   "bestaetigt": false,
+   "punkteHeim": null,
+   "punkteGast": null,
+   "aufstellungHeim": [],
+   "aufstellungGast": [],
+   "partien": []
+  },
+  {
+   "id": 457569,
+   "durchgang": 2,
+   "runde": 5,
+   "datum": "2027-02-25",
+   "zeit": "19:00",
+   "datumGenau": true,
+   "heim": "DOEB5",
+   "gast": "LSV10",
+   "platztausch": false,
+   "status": "geplant",
+   "verschobenVon": null,
+   "kampflos": null,
+   "bestaetigt": false,
+   "punkteHeim": null,
+   "punkteGast": null,
+   "aufstellungHeim": [],
+   "aufstellungGast": [],
+   "partien": []
+  },
+  {
+   "id": 457571,
+   "durchgang": 2,
+   "runde": 5,
+   "datum": "2027-02-25",
+   "zeit": "19:00",
+   "datumGenau": true,
+   "heim": "SGPF8",
+   "gast": "TT146",
+   "platztausch": false,
+   "status": "geplant",
+   "verschobenVon": null,
+   "kampflos": null,
+   "bestaetigt": false,
+   "punkteHeim": null,
+   "punkteGast": null,
+   "aufstellungHeim": [],
+   "aufstellungGast": [],
+   "partien": []
+  },
+  {
+   "id": 457574,
+   "durchgang": 2,
+   "runde": 6,
+   "datum": "2027-03-01",
+   "zeit": "19:00",
+   "datumGenau": true,
+   "heim": "REN1",
+   "gast": "SGPF8",
+   "platztausch": false,
+   "status": "geplant",
+   "verschobenVon": null,
+   "kampflos": null,
+   "bestaetigt": false,
+   "punkteHeim": null,
+   "punkteGast": null,
+   "aufstellungHeim": [],
+   "aufstellungGast": [],
+   "partien": []
+  },
+  {
+   "id": 457576,
+   "durchgang": 2,
+   "runde": 6,
+   "datum": "2027-03-01",
+   "zeit": "19:00",
+   "datumGenau": true,
+   "heim": "UMDI3",
+   "gast": "DOEB5",
+   "platztausch": false,
+   "status": "geplant",
+   "verschobenVon": null,
+   "kampflos": null,
+   "bestaetigt": false,
+   "punkteHeim": null,
+   "punkteGast": null,
+   "aufstellungHeim": [],
+   "aufstellungGast": [],
+   "partien": []
+  },
+  {
+   "id": 457573,
+   "durchgang": 2,
+   "runde": 6,
+   "datum": "2027-03-02",
+   "zeit": "19:00",
+   "datumGenau": true,
+   "heim": "NFS12",
+   "gast": "LENZ8",
+   "platztausch": false,
+   "status": "geplant",
+   "verschobenVon": null,
+   "kampflos": null,
+   "bestaetigt": false,
+   "punkteHeim": null,
+   "punkteGast": null,
+   "aufstellungHeim": [],
+   "aufstellungGast": [],
+   "partien": []
+  },
+  {
+   "id": 457575,
+   "durchgang": 2,
+   "runde": 6,
+   "datum": "2027-03-03",
+   "zeit": "19:00",
+   "datumGenau": true,
+   "heim": "TT146",
+   "gast": "SKFL17",
+   "platztausch": false,
+   "status": "geplant",
+   "verschobenVon": null,
+   "kampflos": null,
+   "bestaetigt": false,
+   "punkteHeim": null,
+   "punkteGast": null,
+   "aufstellungHeim": [],
+   "aufstellungGast": [],
+   "partien": []
+  },
+  {
+   "id": 457577,
+   "durchgang": 2,
+   "runde": 6,
+   "datum": "2027-03-05",
+   "zeit": "19:00",
+   "datumGenau": true,
+   "heim": "LSV10",
+   "gast": "SGWF14",
+   "platztausch": false,
+   "status": "geplant",
+   "verschobenVon": null,
+   "kampflos": null,
+   "bestaetigt": false,
+   "punkteHeim": null,
+   "punkteGast": null,
+   "aufstellungHeim": [],
+   "aufstellungGast": [],
+   "partien": []
+  },
+  {
+   "id": 457581,
+   "durchgang": 2,
+   "runde": 7,
+   "datum": "2027-03-15",
+   "zeit": "19:00",
+   "datumGenau": true,
+   "heim": "SKFL17",
+   "gast": "REN1",
+   "platztausch": false,
+   "status": "geplant",
+   "verschobenVon": null,
+   "kampflos": null,
+   "bestaetigt": false,
+   "punkteHeim": null,
+   "punkteGast": null,
+   "aufstellungHeim": [],
+   "aufstellungGast": [],
+   "partien": []
+  },
+  {
+   "id": 457579,
+   "durchgang": 2,
+   "runde": 7,
+   "datum": "2027-03-16",
+   "zeit": "19:00",
+   "datumGenau": true,
+   "heim": "SGWF14",
+   "gast": "UMDI3",
+   "platztausch": false,
+   "status": "geplant",
+   "verschobenVon": null,
+   "kampflos": null,
+   "bestaetigt": false,
+   "punkteHeim": null,
+   "punkteGast": null,
+   "aufstellungHeim": [],
+   "aufstellungGast": [],
+   "partien": []
+  },
+  {
+   "id": 457578,
+   "durchgang": 2,
+   "runde": 7,
+   "datum": "2027-03-18",
+   "zeit": "19:00",
+   "datumGenau": true,
+   "heim": "LENZ8",
+   "gast": "LSV10",
+   "platztausch": false,
+   "status": "geplant",
+   "verschobenVon": null,
+   "kampflos": null,
+   "bestaetigt": false,
+   "punkteHeim": null,
+   "punkteGast": null,
+   "aufstellungHeim": [],
+   "aufstellungGast": [],
+   "partien": []
+  },
+  {
+   "id": 457580,
+   "durchgang": 2,
+   "runde": 7,
+   "datum": "2027-03-18",
+   "zeit": "19:00",
+   "datumGenau": true,
+   "heim": "DOEB5",
+   "gast": "TT146",
+   "platztausch": false,
+   "status": "geplant",
+   "verschobenVon": null,
+   "kampflos": null,
+   "bestaetigt": false,
+   "punkteHeim": null,
+   "punkteGast": null,
+   "aufstellungHeim": [],
+   "aufstellungGast": [],
+   "partien": []
+  },
+  {
+   "id": 457582,
+   "durchgang": 2,
+   "runde": 7,
+   "datum": "2027-03-18",
+   "zeit": "19:00",
+   "datumGenau": true,
+   "heim": "SGPF8",
+   "gast": "NFS12",
+   "platztausch": false,
+   "status": "geplant",
+   "verschobenVon": null,
+   "kampflos": null,
+   "bestaetigt": false,
+   "punkteHeim": null,
+   "punkteGast": null,
+   "aufstellungHeim": [],
+   "aufstellungGast": [],
+   "partien": []
+  },
+  {
+   "id": 457585,
+   "durchgang": 2,
+   "runde": 8,
+   "datum": "2027-03-29",
+   "zeit": "19:00",
+   "datumGenau": true,
+   "heim": "REN1",
+   "gast": "DOEB5",
+   "platztausch": false,
+   "status": "geplant",
+   "verschobenVon": null,
+   "kampflos": null,
+   "bestaetigt": false,
+   "punkteHeim": null,
+   "punkteGast": null,
+   "aufstellungHeim": [],
+   "aufstellungGast": [],
+   "partien": []
+  },
+  {
+   "id": 457587,
+   "durchgang": 2,
+   "runde": 8,
+   "datum": "2027-03-29",
+   "zeit": "19:00",
+   "datumGenau": true,
+   "heim": "UMDI3",
+   "gast": "LSV10",
+   "platztausch": false,
+   "status": "geplant",
+   "verschobenVon": null,
+   "kampflos": null,
+   "bestaetigt": false,
+   "punkteHeim": null,
+   "punkteGast": null,
+   "aufstellungHeim": [],
+   "aufstellungGast": [],
+   "partien": []
+  },
+  {
+   "id": 457584,
+   "durchgang": 2,
+   "runde": 8,
+   "datum": "2027-03-30",
+   "zeit": "19:00",
+   "datumGenau": true,
+   "heim": "NFS12",
+   "gast": "SKFL17",
+   "platztausch": false,
+   "status": "geplant",
+   "verschobenVon": null,
+   "kampflos": null,
+   "bestaetigt": false,
+   "punkteHeim": null,
+   "punkteGast": null,
+   "aufstellungHeim": [],
+   "aufstellungGast": [],
+   "partien": []
+  },
+  {
+   "id": 457586,
+   "durchgang": 2,
+   "runde": 8,
+   "datum": "2027-03-31",
+   "zeit": "19:00",
+   "datumGenau": true,
+   "heim": "TT146",
+   "gast": "SGWF14",
+   "platztausch": false,
+   "status": "geplant",
+   "verschobenVon": null,
+   "kampflos": null,
+   "bestaetigt": false,
+   "punkteHeim": null,
+   "punkteGast": null,
+   "aufstellungHeim": [],
+   "aufstellungGast": [],
+   "partien": []
+  },
+  {
+   "id": 457583,
+   "durchgang": 2,
+   "runde": 8,
+   "datum": "2027-04-01",
+   "zeit": "19:00",
+   "datumGenau": true,
+   "heim": "SGPF8",
+   "gast": "LENZ8",
+   "platztausch": false,
+   "status": "geplant",
+   "verschobenVon": null,
+   "kampflos": null,
+   "bestaetigt": false,
+   "punkteHeim": null,
+   "punkteGast": null,
+   "aufstellungHeim": [],
+   "aufstellungGast": [],
+   "partien": []
+  },
+  {
+   "id": 457592,
+   "durchgang": 2,
+   "runde": 9,
+   "datum": "2027-04-12",
+   "zeit": "19:00",
+   "datumGenau": true,
+   "heim": "SKFL17",
+   "gast": "SGPF8",
+   "platztausch": false,
+   "status": "geplant",
+   "verschobenVon": null,
+   "kampflos": null,
+   "bestaetigt": false,
+   "punkteHeim": null,
+   "punkteGast": null,
+   "aufstellungHeim": [],
+   "aufstellungGast": [],
+   "partien": []
+  },
+  {
+   "id": 457590,
+   "durchgang": 2,
+   "runde": 9,
+   "datum": "2027-04-13",
+   "zeit": "19:00",
+   "datumGenau": true,
+   "heim": "SGWF14",
+   "gast": "REN1",
+   "platztausch": false,
+   "status": "geplant",
+   "verschobenVon": null,
+   "kampflos": null,
+   "bestaetigt": false,
+   "punkteHeim": null,
+   "punkteGast": null,
+   "aufstellungHeim": [],
+   "aufstellungGast": [],
+   "partien": []
+  },
+  {
+   "id": 457588,
+   "durchgang": 2,
+   "runde": 9,
+   "datum": "2027-04-15",
+   "zeit": "19:00",
+   "datumGenau": true,
+   "heim": "LENZ8",
+   "gast": "UMDI3",
+   "platztausch": false,
+   "status": "geplant",
+   "verschobenVon": null,
+   "kampflos": null,
+   "bestaetigt": false,
+   "punkteHeim": null,
+   "punkteGast": null,
+   "aufstellungHeim": [],
+   "aufstellungGast": [],
+   "partien": []
+  },
+  {
+   "id": 457591,
+   "durchgang": 2,
+   "runde": 9,
+   "datum": "2027-04-15",
+   "zeit": "19:00",
+   "datumGenau": true,
+   "heim": "DOEB5",
+   "gast": "NFS12",
+   "platztausch": false,
+   "status": "geplant",
+   "verschobenVon": null,
+   "kampflos": null,
+   "bestaetigt": false,
+   "punkteHeim": null,
+   "punkteGast": null,
+   "aufstellungHeim": [],
+   "aufstellungGast": [],
+   "partien": []
+  },
+  {
+   "id": 457589,
+   "durchgang": 2,
+   "runde": 9,
+   "datum": "2027-04-16",
+   "zeit": "19:00",
+   "datumGenau": true,
+   "heim": "LSV10",
+   "gast": "TT146",
+   "platztausch": false,
+   "status": "geplant",
+   "verschobenVon": null,
+   "kampflos": null,
+   "bestaetigt": false,
+   "punkteHeim": null,
+   "punkteGast": null,
+   "aufstellungHeim": [],
+   "aufstellungGast": [],
+   "partien": []
+  }
+ ],
+ "tabellen": []
+}
