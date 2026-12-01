@@ -153,6 +153,8 @@ def aktuelle_tabelle(daten, punkte, konf=None):
     if daten['tabellen']:
         tb = max(daten['tabellen'], key=lambda t: (t['durchgang'], t['nachRunde'], t['datum']))
         return tb['zeilen'], f"Verband, Stand {dmy(tb['datum'])}" if tb['quelle'] == 'xttv' else f"berechnet (TT-Verwaltung), Stand {dmy(tb['datum'])}"
+    if all(daten['fokus'] in (s['heim'], s['gast']) for s in daten['spiele']):
+        return [], 'Für diesen Stand gibt es keine Tabelle.'
     return tabelle_berechnen(daten, punkte), 'aus allen Ligaspielen berechnet'
 
 
@@ -376,6 +378,8 @@ def bauen(bid, konf, k_saison, daten, vorlage, alle_bewerbe, archiv=None, archiv
     # S05 Tabelle
     if cup:
         teile.append(sektion('s05', 'TAB · Cup', f'  <p class="leer">Im Cup gibt es keine Tabelle. Den ganzen Bewerb zeigt der <a href="{bid}_baum.html" style="color:var(--team-hell)">Turnierbaum</a>.</p>' if konf.get('auslosung') else '  <p class="leer">Im Cup gibt es keine Tabelle.</p>'))
+    elif not tab:
+        teile.append(sektion('s05', f'TAB · {e(liga)}', f'  <p class="leer">{e(tab_quelle)} Der Verband liefert nur den aktuellen Stand; ab jetzt wird er je Runde mitgespeichert.</p>'))
     else:
         tr = ''
         for z in tab:
@@ -516,7 +520,7 @@ def schnitt(daten, dg, r, bis):
         if (s['durchgang'], s['runde']) > (dg, r):
             s.update(status='geplant', punkteHeim=None, punkteGast=None, partien=[], kampflos=None, bestaetigt=False,
                      aufstellungHeim=[], aufstellungGast=[])
-    d['tabellen'] = [t for t in d['tabellen'] if (t['durchgang'], t['nachRunde']) <= (dg, r)]
+    d['tabellen'] = [t for t in d['tabellen'] if (t['durchgang'], t['nachRunde']) == (dg, r)]   # nur ein Stand genau dieser Runde
     d['stand'] = bis
     return d
 

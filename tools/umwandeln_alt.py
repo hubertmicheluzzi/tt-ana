@@ -25,7 +25,7 @@ def tabelle_neu(t, quelle, nach_runde):
                                           "niederlagen", "einzel", "punkte")} for z in t["tabelle"]]}
 
 
-def aus_doeb(bid, konf, termine, tabellen, stand):
+def aus_doeb(bid, konf, termine, tabellen, stand, liga=None, alt_tabellen=None):
     F = konf["fokus"]
     codes, spiele = {F}, []
     for s in termine["spiele"]:
@@ -54,12 +54,22 @@ def aus_doeb(bid, konf, termine, tabellen, stand):
             "punkteHeim": pe if fh else pg, "punkteGast": pg if fh else pe,
             "aufstellungHeim": aufst if fh else [], "aufstellungGast": [] if fh else aufst,
             "partien": partien})
-    tabs = []
+    # Spiele der übrigen Liga (nur Ergebnisse, aus XTTV über die Action), damit Tabellen je Runde stimmen
+    for s in liga or []:
+        if F in (s["heim"], s["gast"]):
+            continue
+        codes.update((s["heim"], s["gast"]))
+        spiele.append(dict(s, id=None, zeit=None, datumGenau=True, platztausch=False, verschobenVon=None, kampflos=None,
+                           bestaetigt=s["status"] == "gespielt", aufstellungHeim=[], aufstellungGast=[], partien=[]))
+    # Tabellen-Stände sammeln: frühere Stände (andere Runde) bleiben erhalten
+    tabs = [t for t in (alt_tabellen or [])]
     if tabellen:
         for z in tabellen["tabelle"]:
             codes.add(z["mannschaft"])
-        nach = max([s["runde"] for s in spiele if s["status"] == "gespielt"] or [0])
+        nach = max([s["runde"] for s in spiele if s["status"] == "gespielt" and F in (s["heim"], s["gast"])] or [0])
+        tabs = [t for t in tabs if (t["durchgang"], t["nachRunde"]) != (1, nach)]
         tabs.append(tabelle_neu(tabellen, "berechnet" if konf["verband"] == "wttv" else "xttv", nach))
+        tabs.sort(key=lambda t: (t["durchgang"], t["nachRunde"]))
     return {"format": FORMAT, "stand": stand, "quelle": "macmini-nextcloud", "saison": "2026/27",
             "bewerb": bid, "fokus": F,
             "mannschaften": [{"code": c, "name": None, "xttvId": None} for c in sorted(codes)],
@@ -101,8 +111,13 @@ def main():
     termine = json.load(open(os.path.join(a.doeb, "termine.json"), encoding="utf-8"))
     tabellen = json.load(open(os.path.join(a.doeb, "tabellen.json"), encoding="utf-8"))
     ergebnis = {}
+    daten_ordner = os.path.join(hier, "..", "daten", "2026-27")
+    def lies(*teile):
+        p = os.path.join(daten_ordner, *teile)
+        return json.load(open(p, encoding="utf-8")) if os.path.exists(p) else {}
     for bid in ("w1", "w2", "v1", "v2"):
-        ergebnis[bid] = aus_doeb(bid, bewerbe[bid], termine["bewerbe"][bid], tabellen["bewerbe"].get(bid), termine["stand"])
+        ergebnis[bid] = aus_doeb(bid, bewerbe[bid], termine["bewerbe"][bid], tabellen["bewerbe"].get(bid), termine["stand"],
+                                 liga=lies("liga", f"{bid}.json").get("spiele"), alt_tabellen=lies(f"{bid}.json").get("tabellen"))
     if a.cup:
         ergebnis["cupc"] = aus_cup("cupc", bewerbe["cupc"], json.load(open(os.path.join(a.cup, "c.json"), encoding="utf-8")))
     ziel = os.path.join(hier, "..", "daten", "2026-27")

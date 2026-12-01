@@ -204,6 +204,39 @@ def abrufen(bid, konf, quelle, alt):
             "spiele": spiele, "tabellen": (alt or {}).get("tabellen", []), "leser": LESER}, neu_gelesen
 
 
+def liga_spiele(bid, konf, quelle):
+    """Nur die Ergebnisse der ganzen Liga, ohne Spielberichte (1 Abfrage). Für Mannschaften, deren eigene
+    Spiele über den Mac mini kommen: damit lassen sich Tabellen nach jeder Runde berechnen."""
+    aus = []
+    for g, dg_fest in spiele_xml(bid, konf, quelle):
+        gespielt = x(g, "played") == "1"
+        aus.append({"durchgang": dg_fest or zahl(g, "period_nr") or 1, "runde": zahl(g, "round_nr"), "datum": iso(x(g, "date")),
+                    "heim": x(g, "team_home_code") or x(g, "team_home_short_name"),
+                    "gast": x(g, "team_away_code") or x(g, "team_away_short_name"),
+                    "status": "gespielt" if gespielt else "geplant",
+                    "punkteHeim": zahl(g, "matches_won_home") if gespielt else None,
+                    "punkteGast": zahl(g, "matches_won_away") if gespielt else None})
+    return aus
+
+
+def liga_ergaenzen(bewerbe, quelle, ziel, schreiben):
+    """WTTV-Mannschaften mit datenweg macmini: Liga-Ergebnisse nach daten/<saison>/liga/<bid>.json."""
+    for bid, konf in bewerbe.items():
+        if konf.get("datenweg") != "macmini" or konf.get("verband") != "wttv" or not konf.get("leagueId"):
+            continue
+        try:
+            spiele = liga_spiele(bid, konf, quelle)
+        except Exception as e:
+            print(f"  {bid}: Liga-Ergebnisse nicht lesbar ({e})")
+            continue
+        print(f"  {bid}: Liga-Ergebnisse {sum(s['status'] == 'gespielt' for s in spiele)} gespielt von {len(spiele)}")
+        if schreiben:
+            os.makedirs(os.path.join(ziel, "liga"), exist_ok=True)
+            with open(os.path.join(ziel, "liga", f"{bid}.json"), "w", encoding="utf-8") as f:
+                json.dump({"bewerb": bid, "leagueId": konf["leagueId"], "spiele": spiele}, f, ensure_ascii=False, indent=1)
+                f.write("\n")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--bewerb", action="append", help="nur diesen Bewerb (mehrfach möglich)")
@@ -241,6 +274,8 @@ def main():
                 json.dump(neu, f, ensure_ascii=False, indent=1)
                 f.write("\n")
         ok += 1
+    if not a.bewerb:
+        liga_ergaenzen(bewerbe, quelle, ziel, a.ausfuehren)
     if not a.ausfuehren:
         print("TESTMODUS: nichts geschrieben. Mit --ausfuehren schreiben.")
     print(f"{ok} von {len(auswahl)} Bewerben in Ordnung; {quelle.abfragen} API-Abfragen")
