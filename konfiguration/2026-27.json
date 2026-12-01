@@ -344,6 +344,276 @@
     "leagueIds": [],
     "hinweis": "Bundesligabestimmungen § 2.2/§ 4. Falls XTTV das Play-off als eigene Liga führt: deren leagueId hier eintragen, die Spiele zählen dann als 2. Durchgang. Reihung im Play-off: Punkte inkl. Bonus, dann Spielverhältnis aus dem Play-off (Annahme)."
    }
+  },
+  {
+   "id": "wdoeb1",
+   "label": "W DOEB1",
+   "verband": "wttv",
+   "typ": "meisterschaft",
+   "liga": "2. Landesliga",
+   "fokus": "DOEB1",
+   "verein": "Union Döbling",
+   "datenweg": "action",
+   "leagueId": 8952,
+   "teamId": 55336,
+   "partien": [
+    "I",
+    "II",
+    "III",
+    "IIIA",
+    "IV",
+    "V",
+    "VI",
+    "VII",
+    "VIII",
+    "IX"
+   ]
+  },
+  {
+   "id": "wdoeb2",
+   "label": "W DOEB2",
+   "verband": "wttv",
+   "typ": "meisterschaft",
+   "liga": "1. Klasse",
+   "fokus": "DOEB2",
+   "verein": "Union Döbling",
+   "datenweg": "action",
+   "leagueId": 8953,
+   "teamId": 55337,
+   "partien": [
+    "I",
+    "II",
+    "III",
+    "IIIA",
+    "IV",
+    "V",
+    "VI",
+    "VII",
+    "VIII",
+    "IX"
+   ],
+   "grenzen": {
+    "wert": "RC",
+    "einzel": 1850,
+    "summe3": null,
+    "regel": "1. Klasse: 1850 RC je Spieler",
+    "stichtag": "2026-07-01",
+    "hinweis": "Wert zu Saisonbeginn zählt das ganze Spieljahr; Doppel zählt nicht"
+   }
+  },
+  {
+   "id": "wdoeb4",
+   "label": "W DOEB4",
+   "verband": "wttv",
+   "typ": "meisterschaft",
+   "liga": "4. Klasse",
+   "fokus": "DOEB4",
+   "verein": "Union Döbling",
+   "datenweg": "action",
+   "leagueId": 8959,
+   "teamId": 55338,
+   "partien": [
+    "I",
+    "II",
+    "III",
+    "IIIA",
+    "IV",
+    "V",
+    "VI",
+    "VII",
+    "VIII",
+    "IX"
+   ],
+   "grenzen": {
+    "wert": "RC",
+    "einzel": 1550,
+    "summe3": null,
+    "regel": "4. Klasse: 1550 RC je Spieler",
+    "stichtag": "2026-07-01",
+    "hinweis": "Wert zu Saisonbeginn zählt das ganze Spieljahr; Doppel zählt nicht"
+   }
+  },
+  {
+   "id": "wdoeb5",
+   "label": "W DOEB5",
+   "verband": "wttv",
+   "typ": "meisterschaft",
+   "liga": "Gruppe III",
+   "fokus": "DOEB5",
+   "verein": "Union Döbling",
+   "datenweg": "action",
+   "leagueId": 8964,
+   "teamId": 55339,
+   "partien": [
+    "I",
+    "II",
+    "III",
+    "IIIA",
+    "IV",
+    "V",
+    "VI",
+    "VII",
+    "VIII",
+    "IX"
+   ],
+   "grenzen": {
+    "wert": "RC",
+    "einzel": 1650,
+    "summe3": null,
+    "regel": "Gruppe III: 1650 RC je Spieler",
+    "stichtag": "2026-07-01",
+    "hinweis": "Wert zu Saisonbeginn zählt das ganze Spieljahr; Doppel zählt nicht"
+   }
+  },
+  {
+   "id": "wcupe",
+   "label": "W CupE",
+   "verband": "wttv",
+   "typ": "cup",
+   "liga": "WTTV-Cup, Bewerb E",
+   "fokus": "DOEB1",
+   "verein": "Union Döbling",
+   "datenweg": "action",
+   "leagueId": 8982,
+   "teamId": 55342,
+   "partien": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7"
+   ],
+   "spielformate": {
+    "2 Spieler": {
+     "partien": 5,
+     "ende": "alle Partien werden gespielt",
+     "nummern": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E"
+     ],
+     "reihenfolge": [
+      "1:A",
+      "2:B",
+      "Doppel",
+      "1:B",
+      "2:A"
+     ]
+    },
+    "3 Spieler": {
+     "partien": 7,
+     "ende": "wer zuerst 4 Siege hat, gewinnt; danach keine weiteren Partien",
+     "reihenfolge": [
+      "A1:B1",
+      "A2:B2",
+      "A3:B3",
+      "Doppel 1",
+      "A1:B2",
+      "A2:B1",
+      "Doppel 2"
+     ],
+     "nummern": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7"
+     ]
+    },
+    "wo": "tritt ein Team im 3er-Format nur mit 2 Spielern an, werden die betroffenen Partien w.o. gewertet",
+    "hinweis": "laut Hubert 30.11.2026; die XTTV-API liefert w.o.-Partien und teils die letzte Partie nicht mit"
+   },
+   "auslosung": [],
+   "auslosungHinweis": "Auslosung nach Veröffentlichung eintragen (16 Startplätze in Reihenfolge)",
+   "grenzen": {
+    "wert": "RC",
+    "einzel": 900,
+    "summe3": null,
+    "regel": "WTTV-Cup, Bewerb E: 900 RC je Spieler",
+    "stichtag": "2026-07-01",
+    "hinweis": "Wert zu Saisonbeginn zählt das ganze Spieljahr; Doppel zählt nicht"
+   }
+  },
+  {
+   "id": "wcupsenb",
+   "label": "W CupSen B",
+   "verband": "wttv",
+   "typ": "cup",
+   "liga": "WTTV-Cup, Senioren-B",
+   "fokus": "DOEB1",
+   "verein": "Union Döbling",
+   "datenweg": "action",
+   "leagueId": 8983,
+   "teamId": 55244,
+   "partien": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7"
+   ],
+   "spielformate": {
+    "2 Spieler": {
+     "partien": 5,
+     "ende": "alle Partien werden gespielt",
+     "nummern": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E"
+     ],
+     "reihenfolge": [
+      "1:A",
+      "2:B",
+      "Doppel",
+      "1:B",
+      "2:A"
+     ]
+    },
+    "3 Spieler": {
+     "partien": 7,
+     "ende": "wer zuerst 4 Siege hat, gewinnt; danach keine weiteren Partien",
+     "reihenfolge": [
+      "A1:B1",
+      "A2:B2",
+      "A3:B3",
+      "Doppel 1",
+      "A1:B2",
+      "A2:B1",
+      "Doppel 2"
+     ],
+     "nummern": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7"
+     ]
+    },
+    "wo": "tritt ein Team im 3er-Format nur mit 2 Spielern an, werden die betroffenen Partien w.o. gewertet",
+    "hinweis": "laut Hubert 30.11.2026; die XTTV-API liefert w.o.-Partien und teils die letzte Partie nicht mit"
+   },
+   "auslosung": [],
+   "auslosungHinweis": "Auslosung nach Veröffentlichung eintragen (16 Startplätze in Reihenfolge)",
+   "grenzen": {
+    "wert": "RC",
+    "einzel": 1200,
+    "summe3": null,
+    "regel": "WTTV-Cup, Senioren-B: 1200 RC je Spieler",
+    "stichtag": "2026-07-01",
+    "hinweis": "Wert zu Saisonbeginn zählt das ganze Spieljahr; Doppel zählt nicht"
+   }
   }
  ],
  "hinweis": "Teil A der Steuerseite. Wird einmal pro MS-Jahr (Ende Juli) neu angelegt."
