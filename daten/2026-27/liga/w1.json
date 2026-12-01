@@ -1,0 +1,906 @@
+{
+ "bewerb": "w1",
+ "leagueId": 8957,
+ "spiele": [
+  {
+   "durchgang": 1,
+   "runde": 1,
+   "datum": "2026-09-21",
+   "heim": "KONT7",
+   "gast": "OLYM4",
+   "status": "gespielt",
+   "punkteHeim": 6,
+   "punkteGast": 4
+  },
+  {
+   "durchgang": 1,
+   "runde": 1,
+   "datum": "2026-09-23",
+   "heim": "SSH2",
+   "gast": "HAK2",
+   "status": "gespielt",
+   "punkteHeim": 2,
+   "punkteGast": 6
+  },
+  {
+   "durchgang": 1,
+   "runde": 1,
+   "datum": "2026-09-25",
+   "heim": "DOEB3",
+   "gast": "NFS7",
+   "status": "gespielt",
+   "punkteHeim": 1,
+   "punkteGast": 6
+  },
+  {
+   "durchgang": 1,
+   "runde": 1,
+   "datum": "2026-09-25",
+   "heim": "SGWF10",
+   "gast": "LENZ4",
+   "status": "gespielt",
+   "punkteHeim": 4,
+   "punkteGast": 6
+  },
+  {
+   "durchgang": 1,
+   "runde": 1,
+   "datum": "2026-09-28",
+   "heim": "LSV6",
+   "gast": "SGWF8",
+   "status": "gespielt",
+   "punkteHeim": 4,
+   "punkteGast": 6
+  },
+  {
+   "durchgang": 1,
+   "runde": 2,
+   "datum": "2026-09-30",
+   "heim": "SSH2",
+   "gast": "SGWF10",
+   "status": "gespielt",
+   "punkteHeim": 6,
+   "punkteGast": 3
+  },
+  {
+   "durchgang": 1,
+   "runde": 2,
+   "datum": "2026-09-30",
+   "heim": "HAK2",
+   "gast": "NFS7",
+   "status": "gespielt",
+   "punkteHeim": 6,
+   "punkteGast": 3
+  },
+  {
+   "durchgang": 1,
+   "runde": 2,
+   "datum": "2026-10-02",
+   "heim": "OLYM4",
+   "gast": "LSV6",
+   "status": "gespielt",
+   "punkteHeim": 4,
+   "punkteGast": 6
+  },
+  {
+   "durchgang": 1,
+   "runde": 2,
+   "datum": "2026-10-02",
+   "heim": "SGWF8",
+   "gast": "DOEB3",
+   "status": "gespielt",
+   "punkteHeim": 6,
+   "punkteGast": 1
+  },
+  {
+   "durchgang": 1,
+   "runde": 2,
+   "datum": "2026-10-02",
+   "heim": "LENZ4",
+   "gast": "KONT7",
+   "status": "gespielt",
+   "punkteHeim": 6,
+   "punkteGast": 3
+  },
+  {
+   "durchgang": 1,
+   "runde": 3,
+   "datum": "2026-10-05",
+   "heim": "KONT7",
+   "gast": "SSH2",
+   "status": "gespielt",
+   "punkteHeim": 2,
+   "punkteGast": 6
+  },
+  {
+   "durchgang": 1,
+   "runde": 3,
+   "datum": "2026-10-08",
+   "heim": "LSV6",
+   "gast": "LENZ4",
+   "status": "gespielt",
+   "punkteHeim": 6,
+   "punkteGast": 3
+  },
+  {
+   "durchgang": 1,
+   "runde": 3,
+   "datum": "2026-10-09",
+   "heim": "DOEB3",
+   "gast": "OLYM4",
+   "status": "gespielt",
+   "punkteHeim": 6,
+   "punkteGast": 2
+  },
+  {
+   "durchgang": 1,
+   "runde": 3,
+   "datum": "2026-10-09",
+   "heim": "SGWF10",
+   "gast": "HAK2",
+   "status": "gespielt",
+   "punkteHeim": 5,
+   "punkteGast": 5
+  },
+  {
+   "durchgang": 1,
+   "runde": 3,
+   "datum": "2026-10-09",
+   "heim": "NFS7",
+   "gast": "SGWF8",
+   "status": "gespielt",
+   "punkteHeim": 5,
+   "punkteGast": 5
+  },
+  {
+   "durchgang": 1,
+   "runde": 8,
+   "datum": "2026-10-11",
+   "heim": "SGWF10",
+   "gast": "SGWF8",
+   "status": "gespielt",
+   "punkteHeim": 3,
+   "punkteGast": 6
+  },
+  {
+   "durchgang": 1,
+   "runde": 4,
+   "datum": "2026-10-21",
+   "heim": "SSH2",
+   "gast": "LSV6",
+   "status": "gespielt",
+   "punkteHeim": 6,
+   "punkteGast": 2
+  },
+  {
+   "durchgang": 1,
+   "runde": 4,
+   "datum": "2026-10-21",
+   "heim": "HAK2",
+   "gast": "SGWF8",
+   "status": "gespielt",
+   "punkteHeim": 6,
+   "punkteGast": 4
+  },
+  {
+   "durchgang": 1,
+   "runde": 4,
+   "datum": "2026-10-23",
+   "heim": "SGWF10",
+   "gast": "KONT7",
+   "status": "gespielt",
+   "punkteHeim": 6,
+   "punkteGast": 3
+  },
+  {
+   "durchgang": 1,
+   "runde": 4,
+   "datum": "2026-10-23",
+   "heim": "OLYM4",
+   "gast": "NFS7",
+   "status": "gespielt",
+   "punkteHeim": 2,
+   "punkteGast": 6
+  },
+  {
+   "durchgang": 1,
+   "runde": 4,
+   "datum": "2026-10-23",
+   "heim": "LENZ4",
+   "gast": "DOEB3",
+   "status": "gespielt",
+   "punkteHeim": 1,
+   "punkteGast": 6
+  },
+  {
+   "durchgang": 1,
+   "runde": 5,
+   "datum": "2026-11-02",
+   "heim": "KONT7",
+   "gast": "HAK2",
+   "status": "gespielt",
+   "punkteHeim": 2,
+   "punkteGast": 6
+  },
+  {
+   "durchgang": 1,
+   "runde": 5,
+   "datum": "2026-11-05",
+   "heim": "LSV6",
+   "gast": "SGWF10",
+   "status": "gespielt",
+   "punkteHeim": 6,
+   "punkteGast": 4
+  },
+  {
+   "durchgang": 1,
+   "runde": 5,
+   "datum": "2026-11-06",
+   "heim": "SGWF8",
+   "gast": "OLYM4",
+   "status": "gespielt",
+   "punkteHeim": 6,
+   "punkteGast": 2
+  },
+  {
+   "durchgang": 1,
+   "runde": 5,
+   "datum": "2026-11-06",
+   "heim": "NFS7",
+   "gast": "LENZ4",
+   "status": "gespielt",
+   "punkteHeim": 6,
+   "punkteGast": 1
+  },
+  {
+   "durchgang": 1,
+   "runde": 5,
+   "datum": "2026-11-06",
+   "heim": "DOEB3",
+   "gast": "SSH2",
+   "status": "gespielt",
+   "punkteHeim": 5,
+   "punkteGast": 5
+  },
+  {
+   "durchgang": 1,
+   "runde": 6,
+   "datum": "2026-11-09",
+   "heim": "KONT7",
+   "gast": "LSV6",
+   "status": "gespielt",
+   "punkteHeim": 5,
+   "punkteGast": 5
+  },
+  {
+   "durchgang": 1,
+   "runde": 6,
+   "datum": "2026-11-11",
+   "heim": "SSH2",
+   "gast": "NFS7",
+   "status": "gespielt",
+   "punkteHeim": 4,
+   "punkteGast": 6
+  },
+  {
+   "durchgang": 1,
+   "runde": 6,
+   "datum": "2026-11-11",
+   "heim": "HAK2",
+   "gast": "OLYM4",
+   "status": "gespielt",
+   "punkteHeim": 7,
+   "punkteGast": 0
+  },
+  {
+   "durchgang": 1,
+   "runde": 6,
+   "datum": "2026-11-13",
+   "heim": "SGWF10",
+   "gast": "DOEB3",
+   "status": "gespielt",
+   "punkteHeim": 6,
+   "punkteGast": 3
+  },
+  {
+   "durchgang": 1,
+   "runde": 6,
+   "datum": "2026-11-13",
+   "heim": "LENZ4",
+   "gast": "SGWF8",
+   "status": "gespielt",
+   "punkteHeim": 4,
+   "punkteGast": 6
+  },
+  {
+   "durchgang": 1,
+   "runde": 7,
+   "datum": "2026-11-25",
+   "heim": "LSV6",
+   "gast": "HAK2",
+   "status": "gespielt",
+   "punkteHeim": 5,
+   "punkteGast": 5
+  },
+  {
+   "durchgang": 1,
+   "runde": 7,
+   "datum": "2026-11-27",
+   "heim": "OLYM4",
+   "gast": "LENZ4",
+   "status": "gespielt",
+   "punkteHeim": 4,
+   "punkteGast": 6
+  },
+  {
+   "durchgang": 1,
+   "runde": 7,
+   "datum": "2026-11-27",
+   "heim": "SGWF8",
+   "gast": "SSH2",
+   "status": "gespielt",
+   "punkteHeim": 6,
+   "punkteGast": 2
+  },
+  {
+   "durchgang": 1,
+   "runde": 7,
+   "datum": "2026-11-27",
+   "heim": "DOEB3",
+   "gast": "KONT7",
+   "status": "gespielt",
+   "punkteHeim": 6,
+   "punkteGast": 2
+  },
+  {
+   "durchgang": 1,
+   "runde": 7,
+   "datum": "2026-11-27",
+   "heim": "NFS7",
+   "gast": "SGWF10",
+   "status": "gespielt",
+   "punkteHeim": 6,
+   "punkteGast": 2
+  },
+  {
+   "durchgang": 1,
+   "runde": 8,
+   "datum": "2026-11-30",
+   "heim": "KONT7",
+   "gast": "NFS7",
+   "status": "gespielt",
+   "punkteHeim": 2,
+   "punkteGast": 6
+  },
+  {
+   "durchgang": 1,
+   "runde": 8,
+   "datum": "2026-12-02",
+   "heim": "SSH2",
+   "gast": "OLYM4",
+   "status": "geplant",
+   "punkteHeim": null,
+   "punkteGast": null
+  },
+  {
+   "durchgang": 1,
+   "runde": 8,
+   "datum": "2026-12-03",
+   "heim": "LSV6",
+   "gast": "DOEB3",
+   "status": "geplant",
+   "punkteHeim": null,
+   "punkteGast": null
+  },
+  {
+   "durchgang": 1,
+   "runde": 8,
+   "datum": "2026-12-09",
+   "heim": "HAK2",
+   "gast": "LENZ4",
+   "status": "geplant",
+   "punkteHeim": null,
+   "punkteGast": null
+  },
+  {
+   "durchgang": 1,
+   "runde": 9,
+   "datum": "2026-12-11",
+   "heim": "DOEB3",
+   "gast": "HAK2",
+   "status": "geplant",
+   "punkteHeim": null,
+   "punkteGast": null
+  },
+  {
+   "durchgang": 1,
+   "runde": 9,
+   "datum": "2026-12-11",
+   "heim": "NFS7",
+   "gast": "LSV6",
+   "status": "geplant",
+   "punkteHeim": null,
+   "punkteGast": null
+  },
+  {
+   "durchgang": 1,
+   "runde": 9,
+   "datum": "2026-12-11",
+   "heim": "SGWF8",
+   "gast": "KONT7",
+   "status": "geplant",
+   "punkteHeim": null,
+   "punkteGast": null
+  },
+  {
+   "durchgang": 1,
+   "runde": 9,
+   "datum": "2026-12-11",
+   "heim": "OLYM4",
+   "gast": "SGWF10",
+   "status": "geplant",
+   "punkteHeim": null,
+   "punkteGast": null
+  },
+  {
+   "durchgang": 1,
+   "runde": 9,
+   "datum": "2026-12-11",
+   "heim": "LENZ4",
+   "gast": "SSH2",
+   "status": "geplant",
+   "punkteHeim": null,
+   "punkteGast": null
+  },
+  {
+   "durchgang": 2,
+   "runde": 1,
+   "datum": "2027-01-13",
+   "heim": "HAK2",
+   "gast": "SSH2",
+   "status": "geplant",
+   "punkteHeim": null,
+   "punkteGast": null
+  },
+  {
+   "durchgang": 2,
+   "runde": 1,
+   "datum": "2027-01-15",
+   "heim": "LENZ4",
+   "gast": "SGWF10",
+   "status": "geplant",
+   "punkteHeim": null,
+   "punkteGast": null
+  },
+  {
+   "durchgang": 2,
+   "runde": 1,
+   "datum": "2027-01-15",
+   "heim": "OLYM4",
+   "gast": "KONT7",
+   "status": "geplant",
+   "punkteHeim": null,
+   "punkteGast": null
+  },
+  {
+   "durchgang": 2,
+   "runde": 1,
+   "datum": "2027-01-15",
+   "heim": "SGWF8",
+   "gast": "LSV6",
+   "status": "geplant",
+   "punkteHeim": null,
+   "punkteGast": null
+  },
+  {
+   "durchgang": 2,
+   "runde": 1,
+   "datum": "2027-01-15",
+   "heim": "NFS7",
+   "gast": "DOEB3",
+   "status": "geplant",
+   "punkteHeim": null,
+   "punkteGast": null
+  },
+  {
+   "durchgang": 2,
+   "runde": 2,
+   "datum": "2027-01-18",
+   "heim": "KONT7",
+   "gast": "LENZ4",
+   "status": "geplant",
+   "punkteHeim": null,
+   "punkteGast": null
+  },
+  {
+   "durchgang": 2,
+   "runde": 2,
+   "datum": "2027-01-21",
+   "heim": "LSV6",
+   "gast": "OLYM4",
+   "status": "geplant",
+   "punkteHeim": null,
+   "punkteGast": null
+  },
+  {
+   "durchgang": 2,
+   "runde": 2,
+   "datum": "2027-01-22",
+   "heim": "NFS7",
+   "gast": "HAK2",
+   "status": "geplant",
+   "punkteHeim": null,
+   "punkteGast": null
+  },
+  {
+   "durchgang": 2,
+   "runde": 2,
+   "datum": "2027-01-22",
+   "heim": "DOEB3",
+   "gast": "SGWF8",
+   "status": "geplant",
+   "punkteHeim": null,
+   "punkteGast": null
+  },
+  {
+   "durchgang": 2,
+   "runde": 2,
+   "datum": "2027-01-22",
+   "heim": "SGWF10",
+   "gast": "SSH2",
+   "status": "geplant",
+   "punkteHeim": null,
+   "punkteGast": null
+  },
+  {
+   "durchgang": 2,
+   "runde": 3,
+   "datum": "2027-01-27",
+   "heim": "HAK2",
+   "gast": "SGWF10",
+   "status": "geplant",
+   "punkteHeim": null,
+   "punkteGast": null
+  },
+  {
+   "durchgang": 2,
+   "runde": 3,
+   "datum": "2027-01-27",
+   "heim": "SSH2",
+   "gast": "KONT7",
+   "status": "geplant",
+   "punkteHeim": null,
+   "punkteGast": null
+  },
+  {
+   "durchgang": 2,
+   "runde": 3,
+   "datum": "2027-01-29",
+   "heim": "LENZ4",
+   "gast": "LSV6",
+   "status": "geplant",
+   "punkteHeim": null,
+   "punkteGast": null
+  },
+  {
+   "durchgang": 2,
+   "runde": 3,
+   "datum": "2027-01-29",
+   "heim": "OLYM4",
+   "gast": "DOEB3",
+   "status": "geplant",
+   "punkteHeim": null,
+   "punkteGast": null
+  },
+  {
+   "durchgang": 2,
+   "runde": 3,
+   "datum": "2027-01-29",
+   "heim": "SGWF8",
+   "gast": "NFS7",
+   "status": "geplant",
+   "punkteHeim": null,
+   "punkteGast": null
+  },
+  {
+   "durchgang": 2,
+   "runde": 4,
+   "datum": "2027-02-15",
+   "heim": "KONT7",
+   "gast": "SGWF10",
+   "status": "geplant",
+   "punkteHeim": null,
+   "punkteGast": null
+  },
+  {
+   "durchgang": 2,
+   "runde": 4,
+   "datum": "2027-02-18",
+   "heim": "LSV6",
+   "gast": "SSH2",
+   "status": "geplant",
+   "punkteHeim": null,
+   "punkteGast": null
+  },
+  {
+   "durchgang": 2,
+   "runde": 4,
+   "datum": "2027-02-19",
+   "heim": "SGWF8",
+   "gast": "HAK2",
+   "status": "geplant",
+   "punkteHeim": null,
+   "punkteGast": null
+  },
+  {
+   "durchgang": 2,
+   "runde": 4,
+   "datum": "2027-02-19",
+   "heim": "NFS7",
+   "gast": "OLYM4",
+   "status": "geplant",
+   "punkteHeim": null,
+   "punkteGast": null
+  },
+  {
+   "durchgang": 2,
+   "runde": 4,
+   "datum": "2027-02-19",
+   "heim": "DOEB3",
+   "gast": "LENZ4",
+   "status": "geplant",
+   "punkteHeim": null,
+   "punkteGast": null
+  },
+  {
+   "durchgang": 2,
+   "runde": 5,
+   "datum": "2027-02-24",
+   "heim": "HAK2",
+   "gast": "KONT7",
+   "status": "geplant",
+   "punkteHeim": null,
+   "punkteGast": null
+  },
+  {
+   "durchgang": 2,
+   "runde": 5,
+   "datum": "2027-02-24",
+   "heim": "SSH2",
+   "gast": "DOEB3",
+   "status": "geplant",
+   "punkteHeim": null,
+   "punkteGast": null
+  },
+  {
+   "durchgang": 2,
+   "runde": 5,
+   "datum": "2027-02-26",
+   "heim": "SGWF10",
+   "gast": "LSV6",
+   "status": "geplant",
+   "punkteHeim": null,
+   "punkteGast": null
+  },
+  {
+   "durchgang": 2,
+   "runde": 5,
+   "datum": "2027-02-26",
+   "heim": "LENZ4",
+   "gast": "NFS7",
+   "status": "geplant",
+   "punkteHeim": null,
+   "punkteGast": null
+  },
+  {
+   "durchgang": 2,
+   "runde": 5,
+   "datum": "2027-02-26",
+   "heim": "OLYM4",
+   "gast": "SGWF8",
+   "status": "geplant",
+   "punkteHeim": null,
+   "punkteGast": null
+  },
+  {
+   "durchgang": 2,
+   "runde": 6,
+   "datum": "2027-03-04",
+   "heim": "LSV6",
+   "gast": "KONT7",
+   "status": "geplant",
+   "punkteHeim": null,
+   "punkteGast": null
+  },
+  {
+   "durchgang": 2,
+   "runde": 6,
+   "datum": "2027-03-05",
+   "heim": "OLYM4",
+   "gast": "HAK2",
+   "status": "geplant",
+   "punkteHeim": null,
+   "punkteGast": null
+  },
+  {
+   "durchgang": 2,
+   "runde": 6,
+   "datum": "2027-03-05",
+   "heim": "SGWF8",
+   "gast": "LENZ4",
+   "status": "geplant",
+   "punkteHeim": null,
+   "punkteGast": null
+  },
+  {
+   "durchgang": 2,
+   "runde": 6,
+   "datum": "2027-03-05",
+   "heim": "NFS7",
+   "gast": "SSH2",
+   "status": "geplant",
+   "punkteHeim": null,
+   "punkteGast": null
+  },
+  {
+   "durchgang": 2,
+   "runde": 6,
+   "datum": "2027-03-05",
+   "heim": "DOEB3",
+   "gast": "SGWF10",
+   "status": "geplant",
+   "punkteHeim": null,
+   "punkteGast": null
+  },
+  {
+   "durchgang": 2,
+   "runde": 7,
+   "datum": "2027-03-15",
+   "heim": "KONT7",
+   "gast": "DOEB3",
+   "status": "geplant",
+   "punkteHeim": null,
+   "punkteGast": null
+  },
+  {
+   "durchgang": 2,
+   "runde": 7,
+   "datum": "2027-03-17",
+   "heim": "HAK2",
+   "gast": "LSV6",
+   "status": "geplant",
+   "punkteHeim": null,
+   "punkteGast": null
+  },
+  {
+   "durchgang": 2,
+   "runde": 7,
+   "datum": "2027-03-17",
+   "heim": "SSH2",
+   "gast": "SGWF8",
+   "status": "geplant",
+   "punkteHeim": null,
+   "punkteGast": null
+  },
+  {
+   "durchgang": 2,
+   "runde": 7,
+   "datum": "2027-03-19",
+   "heim": "SGWF10",
+   "gast": "NFS7",
+   "status": "geplant",
+   "punkteHeim": null,
+   "punkteGast": null
+  },
+  {
+   "durchgang": 2,
+   "runde": 7,
+   "datum": "2027-03-19",
+   "heim": "LENZ4",
+   "gast": "OLYM4",
+   "status": "geplant",
+   "punkteHeim": null,
+   "punkteGast": null
+  },
+  {
+   "durchgang": 2,
+   "runde": 8,
+   "datum": "2027-04-02",
+   "heim": "LENZ4",
+   "gast": "HAK2",
+   "status": "geplant",
+   "punkteHeim": null,
+   "punkteGast": null
+  },
+  {
+   "durchgang": 2,
+   "runde": 8,
+   "datum": "2027-04-02",
+   "heim": "OLYM4",
+   "gast": "SSH2",
+   "status": "geplant",
+   "punkteHeim": null,
+   "punkteGast": null
+  },
+  {
+   "durchgang": 2,
+   "runde": 8,
+   "datum": "2027-04-02",
+   "heim": "SGWF8",
+   "gast": "SGWF10",
+   "status": "geplant",
+   "punkteHeim": null,
+   "punkteGast": null
+  },
+  {
+   "durchgang": 2,
+   "runde": 8,
+   "datum": "2027-04-02",
+   "heim": "NFS7",
+   "gast": "KONT7",
+   "status": "geplant",
+   "punkteHeim": null,
+   "punkteGast": null
+  },
+  {
+   "durchgang": 2,
+   "runde": 8,
+   "datum": "2027-04-02",
+   "heim": "DOEB3",
+   "gast": "LSV6",
+   "status": "geplant",
+   "punkteHeim": null,
+   "punkteGast": null
+  },
+  {
+   "durchgang": 2,
+   "runde": 9,
+   "datum": "2027-04-12",
+   "heim": "KONT7",
+   "gast": "SGWF8",
+   "status": "geplant",
+   "punkteHeim": null,
+   "punkteGast": null
+  },
+  {
+   "durchgang": 2,
+   "runde": 9,
+   "datum": "2027-04-14",
+   "heim": "HAK2",
+   "gast": "DOEB3",
+   "status": "geplant",
+   "punkteHeim": null,
+   "punkteGast": null
+  },
+  {
+   "durchgang": 2,
+   "runde": 9,
+   "datum": "2027-04-14",
+   "heim": "SSH2",
+   "gast": "LENZ4",
+   "status": "geplant",
+   "punkteHeim": null,
+   "punkteGast": null
+  },
+  {
+   "durchgang": 2,
+   "runde": 9,
+   "datum": "2027-04-15",
+   "heim": "LSV6",
+   "gast": "NFS7",
+   "status": "geplant",
+   "punkteHeim": null,
+   "punkteGast": null
+  },
+  {
+   "durchgang": 2,
+   "runde": 9,
+   "datum": "2027-04-16",
+   "heim": "SGWF10",
+   "gast": "OLYM4",
+   "status": "geplant",
+   "punkteHeim": null,
+   "punkteGast": null
+  }
+ ]
+}

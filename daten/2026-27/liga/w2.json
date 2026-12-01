@@ -1,0 +1,726 @@
+{
+ "bewerb": "w2",
+ "leagueId": 8970,
+ "spiele": [
+  {
+   "durchgang": 1,
+   "runde": 1,
+   "datum": "2026-09-22",
+   "heim": "GEB2",
+   "gast": "LSV13",
+   "status": "gespielt",
+   "punkteHeim": 1,
+   "punkteGast": 6
+  },
+  {
+   "durchgang": 1,
+   "runde": 1,
+   "datum": "2026-09-24",
+   "heim": "SGPF13",
+   "gast": "SKFL21",
+   "status": "gespielt",
+   "punkteHeim": 4,
+   "punkteGast": 6
+  },
+  {
+   "durchgang": 1,
+   "runde": 1,
+   "datum": "2026-09-25",
+   "heim": "TYR1",
+   "gast": "NFS14",
+   "status": "gespielt",
+   "punkteHeim": 3,
+   "punkteGast": 6
+  },
+  {
+   "durchgang": 1,
+   "runde": 1,
+   "datum": "2026-09-25",
+   "heim": "OLYM9",
+   "gast": "EDEN13",
+   "status": "gespielt",
+   "punkteHeim": 6,
+   "punkteGast": 2
+  },
+  {
+   "durchgang": 1,
+   "runde": 2,
+   "datum": "2026-09-29",
+   "heim": "SKFL21",
+   "gast": "TYR1",
+   "status": "gespielt",
+   "punkteHeim": 4,
+   "punkteGast": 6
+  },
+  {
+   "durchgang": 1,
+   "runde": 2,
+   "datum": "2026-10-01",
+   "heim": "LSV13",
+   "gast": "OLYM9",
+   "status": "gespielt",
+   "punkteHeim": 5,
+   "punkteGast": 5
+  },
+  {
+   "durchgang": 1,
+   "runde": 2,
+   "datum": "2026-10-01",
+   "heim": "EDEN13",
+   "gast": "SGPF13",
+   "status": "gespielt",
+   "punkteHeim": 3,
+   "punkteGast": 6
+  },
+  {
+   "durchgang": 1,
+   "runde": 2,
+   "datum": "2026-10-02",
+   "heim": "DOEB6",
+   "gast": "NFS14",
+   "status": "gespielt",
+   "punkteHeim": 2,
+   "punkteGast": 6
+  },
+  {
+   "durchgang": 1,
+   "runde": 3,
+   "datum": "2026-10-06",
+   "heim": "GEB2",
+   "gast": "DOEB6",
+   "status": "gespielt",
+   "punkteHeim": 5,
+   "punkteGast": 5
+  },
+  {
+   "durchgang": 1,
+   "runde": 3,
+   "datum": "2026-10-08",
+   "heim": "SGPF13",
+   "gast": "LSV13",
+   "status": "gespielt",
+   "punkteHeim": 6,
+   "punkteGast": 3
+  },
+  {
+   "durchgang": 1,
+   "runde": 3,
+   "datum": "2026-10-09",
+   "heim": "TYR1",
+   "gast": "EDEN13",
+   "status": "gespielt",
+   "punkteHeim": 6,
+   "punkteGast": 2
+  },
+  {
+   "durchgang": 1,
+   "runde": 3,
+   "datum": "2026-10-09",
+   "heim": "NFS14",
+   "gast": "SKFL21",
+   "status": "gespielt",
+   "punkteHeim": 6,
+   "punkteGast": 1
+  },
+  {
+   "durchgang": 1,
+   "runde": 4,
+   "datum": "2026-10-20",
+   "heim": "GEB2",
+   "gast": "OLYM9",
+   "status": "gespielt",
+   "punkteHeim": 6,
+   "punkteGast": 2
+  },
+  {
+   "durchgang": 1,
+   "runde": 4,
+   "datum": "2026-10-22",
+   "heim": "LSV13",
+   "gast": "TYR1",
+   "status": "gespielt",
+   "punkteHeim": 4,
+   "punkteGast": 6
+  },
+  {
+   "durchgang": 1,
+   "runde": 4,
+   "datum": "2026-10-22",
+   "heim": "EDEN13",
+   "gast": "NFS14",
+   "status": "gespielt",
+   "punkteHeim": 2,
+   "punkteGast": 6
+  },
+  {
+   "durchgang": 1,
+   "runde": 4,
+   "datum": "2026-10-23",
+   "heim": "DOEB6",
+   "gast": "SKFL21",
+   "status": "gespielt",
+   "punkteHeim": 2,
+   "punkteGast": 6
+  },
+  {
+   "durchgang": 1,
+   "runde": 5,
+   "datum": "2026-11-03",
+   "heim": "SKFL21",
+   "gast": "EDEN13",
+   "status": "gespielt",
+   "punkteHeim": 6,
+   "punkteGast": 1
+  },
+  {
+   "durchgang": 1,
+   "runde": 5,
+   "datum": "2026-11-05",
+   "heim": "SGPF13",
+   "gast": "GEB2",
+   "status": "gespielt",
+   "punkteHeim": 6,
+   "punkteGast": 1
+  },
+  {
+   "durchgang": 1,
+   "runde": 5,
+   "datum": "2026-11-06",
+   "heim": "OLYM9",
+   "gast": "DOEB6",
+   "status": "gespielt",
+   "punkteHeim": 5,
+   "punkteGast": 5
+  },
+  {
+   "durchgang": 1,
+   "runde": 5,
+   "datum": "2026-11-06",
+   "heim": "NFS14",
+   "gast": "LSV13",
+   "status": "gespielt",
+   "punkteHeim": 1,
+   "punkteGast": 6
+  },
+  {
+   "durchgang": 1,
+   "runde": 6,
+   "datum": "2026-11-10",
+   "heim": "GEB2",
+   "gast": "TYR1",
+   "status": "gespielt",
+   "punkteHeim": 1,
+   "punkteGast": 6
+  },
+  {
+   "durchgang": 1,
+   "runde": 6,
+   "datum": "2026-11-12",
+   "heim": "LSV13",
+   "gast": "SKFL21",
+   "status": "gespielt",
+   "punkteHeim": 6,
+   "punkteGast": 4
+  },
+  {
+   "durchgang": 1,
+   "runde": 6,
+   "datum": "2026-11-13",
+   "heim": "DOEB6",
+   "gast": "EDEN13",
+   "status": "gespielt",
+   "punkteHeim": 2,
+   "punkteGast": 6
+  },
+  {
+   "durchgang": 1,
+   "runde": 6,
+   "datum": "2026-11-13",
+   "heim": "OLYM9",
+   "gast": "SGPF13",
+   "status": "gespielt",
+   "punkteHeim": 4,
+   "punkteGast": 6
+  },
+  {
+   "durchgang": 1,
+   "runde": 7,
+   "datum": "2026-11-26",
+   "heim": "SGPF13",
+   "gast": "DOEB6",
+   "status": "gespielt",
+   "punkteHeim": 6,
+   "punkteGast": 1
+  },
+  {
+   "durchgang": 1,
+   "runde": 7,
+   "datum": "2026-11-26",
+   "heim": "EDEN13",
+   "gast": "LSV13",
+   "status": "gespielt",
+   "punkteHeim": 2,
+   "punkteGast": 6
+  },
+  {
+   "durchgang": 1,
+   "runde": 7,
+   "datum": "2026-11-27",
+   "heim": "TYR1",
+   "gast": "OLYM9",
+   "status": "gespielt",
+   "punkteHeim": 6,
+   "punkteGast": 3
+  },
+  {
+   "durchgang": 1,
+   "runde": 7,
+   "datum": "2026-11-27",
+   "heim": "NFS14",
+   "gast": "GEB2",
+   "status": "gespielt",
+   "punkteHeim": 7,
+   "punkteGast": 0
+  },
+  {
+   "durchgang": 1,
+   "runde": 8,
+   "datum": "2026-12-01",
+   "heim": "GEB2",
+   "gast": "SKFL21",
+   "status": "geplant",
+   "punkteHeim": null,
+   "punkteGast": null
+  },
+  {
+   "durchgang": 1,
+   "runde": 8,
+   "datum": "2026-12-03",
+   "heim": "SGPF13",
+   "gast": "TYR1",
+   "status": "geplant",
+   "punkteHeim": null,
+   "punkteGast": null
+  },
+  {
+   "durchgang": 1,
+   "runde": 8,
+   "datum": "2026-12-04",
+   "heim": "DOEB6",
+   "gast": "LSV13",
+   "status": "geplant",
+   "punkteHeim": null,
+   "punkteGast": null
+  },
+  {
+   "durchgang": 1,
+   "runde": 8,
+   "datum": "2026-12-04",
+   "heim": "OLYM9",
+   "gast": "NFS14",
+   "status": "geplant",
+   "punkteHeim": null,
+   "punkteGast": null
+  },
+  {
+   "durchgang": 1,
+   "runde": 9,
+   "datum": "2026-12-08",
+   "heim": "SKFL21",
+   "gast": "OLYM9",
+   "status": "geplant",
+   "punkteHeim": null,
+   "punkteGast": null
+  },
+  {
+   "durchgang": 1,
+   "runde": 9,
+   "datum": "2026-12-10",
+   "heim": "EDEN13",
+   "gast": "GEB2",
+   "status": "geplant",
+   "punkteHeim": null,
+   "punkteGast": null
+  },
+  {
+   "durchgang": 1,
+   "runde": 9,
+   "datum": "2026-12-11",
+   "heim": "TYR1",
+   "gast": "DOEB6",
+   "status": "geplant",
+   "punkteHeim": null,
+   "punkteGast": null
+  },
+  {
+   "durchgang": 1,
+   "runde": 9,
+   "datum": "2026-12-11",
+   "heim": "NFS14",
+   "gast": "SGPF13",
+   "status": "geplant",
+   "punkteHeim": null,
+   "punkteGast": null
+  },
+  {
+   "durchgang": 2,
+   "runde": 1,
+   "datum": "2027-01-12",
+   "heim": "SKFL21",
+   "gast": "SGPF13",
+   "status": "geplant",
+   "punkteHeim": null,
+   "punkteGast": null
+  },
+  {
+   "durchgang": 2,
+   "runde": 1,
+   "datum": "2027-01-14",
+   "heim": "LSV13",
+   "gast": "GEB2",
+   "status": "geplant",
+   "punkteHeim": null,
+   "punkteGast": null
+  },
+  {
+   "durchgang": 2,
+   "runde": 1,
+   "datum": "2027-01-14",
+   "heim": "EDEN13",
+   "gast": "OLYM9",
+   "status": "geplant",
+   "punkteHeim": null,
+   "punkteGast": null
+  },
+  {
+   "durchgang": 2,
+   "runde": 1,
+   "datum": "2027-01-15",
+   "heim": "NFS14",
+   "gast": "TYR1",
+   "status": "geplant",
+   "punkteHeim": null,
+   "punkteGast": null
+  },
+  {
+   "durchgang": 2,
+   "runde": 2,
+   "datum": "2027-01-21",
+   "heim": "SGPF13",
+   "gast": "EDEN13",
+   "status": "geplant",
+   "punkteHeim": null,
+   "punkteGast": null
+  },
+  {
+   "durchgang": 2,
+   "runde": 2,
+   "datum": "2027-01-22",
+   "heim": "NFS14",
+   "gast": "DOEB6",
+   "status": "geplant",
+   "punkteHeim": null,
+   "punkteGast": null
+  },
+  {
+   "durchgang": 2,
+   "runde": 2,
+   "datum": "2027-01-22",
+   "heim": "TYR1",
+   "gast": "SKFL21",
+   "status": "geplant",
+   "punkteHeim": null,
+   "punkteGast": null
+  },
+  {
+   "durchgang": 2,
+   "runde": 2,
+   "datum": "2027-01-22",
+   "heim": "OLYM9",
+   "gast": "LSV13",
+   "status": "geplant",
+   "punkteHeim": null,
+   "punkteGast": null
+  },
+  {
+   "durchgang": 2,
+   "runde": 3,
+   "datum": "2027-01-26",
+   "heim": "SKFL21",
+   "gast": "NFS14",
+   "status": "geplant",
+   "punkteHeim": null,
+   "punkteGast": null
+  },
+  {
+   "durchgang": 2,
+   "runde": 3,
+   "datum": "2027-01-28",
+   "heim": "LSV13",
+   "gast": "SGPF13",
+   "status": "geplant",
+   "punkteHeim": null,
+   "punkteGast": null
+  },
+  {
+   "durchgang": 2,
+   "runde": 3,
+   "datum": "2027-01-28",
+   "heim": "EDEN13",
+   "gast": "TYR1",
+   "status": "geplant",
+   "punkteHeim": null,
+   "punkteGast": null
+  },
+  {
+   "durchgang": 2,
+   "runde": 3,
+   "datum": "2027-01-29",
+   "heim": "DOEB6",
+   "gast": "GEB2",
+   "status": "geplant",
+   "punkteHeim": null,
+   "punkteGast": null
+  },
+  {
+   "durchgang": 2,
+   "runde": 4,
+   "datum": "2027-02-16",
+   "heim": "SKFL21",
+   "gast": "DOEB6",
+   "status": "geplant",
+   "punkteHeim": null,
+   "punkteGast": null
+  },
+  {
+   "durchgang": 2,
+   "runde": 4,
+   "datum": "2027-02-19",
+   "heim": "NFS14",
+   "gast": "EDEN13",
+   "status": "geplant",
+   "punkteHeim": null,
+   "punkteGast": null
+  },
+  {
+   "durchgang": 2,
+   "runde": 4,
+   "datum": "2027-02-19",
+   "heim": "TYR1",
+   "gast": "LSV13",
+   "status": "geplant",
+   "punkteHeim": null,
+   "punkteGast": null
+  },
+  {
+   "durchgang": 2,
+   "runde": 4,
+   "datum": "2027-02-19",
+   "heim": "OLYM9",
+   "gast": "GEB2",
+   "status": "geplant",
+   "punkteHeim": null,
+   "punkteGast": null
+  },
+  {
+   "durchgang": 2,
+   "runde": 5,
+   "datum": "2027-02-23",
+   "heim": "GEB2",
+   "gast": "SGPF13",
+   "status": "geplant",
+   "punkteHeim": null,
+   "punkteGast": null
+  },
+  {
+   "durchgang": 2,
+   "runde": 5,
+   "datum": "2027-02-25",
+   "heim": "LSV13",
+   "gast": "NFS14",
+   "status": "geplant",
+   "punkteHeim": null,
+   "punkteGast": null
+  },
+  {
+   "durchgang": 2,
+   "runde": 5,
+   "datum": "2027-02-25",
+   "heim": "EDEN13",
+   "gast": "SKFL21",
+   "status": "geplant",
+   "punkteHeim": null,
+   "punkteGast": null
+  },
+  {
+   "durchgang": 2,
+   "runde": 5,
+   "datum": "2027-02-26",
+   "heim": "DOEB6",
+   "gast": "OLYM9",
+   "status": "geplant",
+   "punkteHeim": null,
+   "punkteGast": null
+  },
+  {
+   "durchgang": 2,
+   "runde": 6,
+   "datum": "2027-03-02",
+   "heim": "SKFL21",
+   "gast": "LSV13",
+   "status": "geplant",
+   "punkteHeim": null,
+   "punkteGast": null
+  },
+  {
+   "durchgang": 2,
+   "runde": 6,
+   "datum": "2027-03-04",
+   "heim": "EDEN13",
+   "gast": "DOEB6",
+   "status": "geplant",
+   "punkteHeim": null,
+   "punkteGast": null
+  },
+  {
+   "durchgang": 2,
+   "runde": 6,
+   "datum": "2027-03-04",
+   "heim": "SGPF13",
+   "gast": "OLYM9",
+   "status": "geplant",
+   "punkteHeim": null,
+   "punkteGast": null
+  },
+  {
+   "durchgang": 2,
+   "runde": 6,
+   "datum": "2027-03-05",
+   "heim": "TYR1",
+   "gast": "GEB2",
+   "status": "geplant",
+   "punkteHeim": null,
+   "punkteGast": null
+  },
+  {
+   "durchgang": 2,
+   "runde": 7,
+   "datum": "2027-03-16",
+   "heim": "GEB2",
+   "gast": "NFS14",
+   "status": "geplant",
+   "punkteHeim": null,
+   "punkteGast": null
+  },
+  {
+   "durchgang": 2,
+   "runde": 7,
+   "datum": "2027-03-18",
+   "heim": "LSV13",
+   "gast": "EDEN13",
+   "status": "geplant",
+   "punkteHeim": null,
+   "punkteGast": null
+  },
+  {
+   "durchgang": 2,
+   "runde": 7,
+   "datum": "2027-03-19",
+   "heim": "DOEB6",
+   "gast": "SGPF13",
+   "status": "geplant",
+   "punkteHeim": null,
+   "punkteGast": null
+  },
+  {
+   "durchgang": 2,
+   "runde": 7,
+   "datum": "2027-03-19",
+   "heim": "OLYM9",
+   "gast": "TYR1",
+   "status": "geplant",
+   "punkteHeim": null,
+   "punkteGast": null
+  },
+  {
+   "durchgang": 2,
+   "runde": 8,
+   "datum": "2027-03-30",
+   "heim": "SKFL21",
+   "gast": "GEB2",
+   "status": "geplant",
+   "punkteHeim": null,
+   "punkteGast": null
+  },
+  {
+   "durchgang": 2,
+   "runde": 8,
+   "datum": "2027-04-01",
+   "heim": "LSV13",
+   "gast": "DOEB6",
+   "status": "geplant",
+   "punkteHeim": null,
+   "punkteGast": null
+  },
+  {
+   "durchgang": 2,
+   "runde": 8,
+   "datum": "2027-04-02",
+   "heim": "NFS14",
+   "gast": "OLYM9",
+   "status": "geplant",
+   "punkteHeim": null,
+   "punkteGast": null
+  },
+  {
+   "durchgang": 2,
+   "runde": 8,
+   "datum": "2027-04-02",
+   "heim": "TYR1",
+   "gast": "SGPF13",
+   "status": "geplant",
+   "punkteHeim": null,
+   "punkteGast": null
+  },
+  {
+   "durchgang": 2,
+   "runde": 9,
+   "datum": "2027-04-13",
+   "heim": "GEB2",
+   "gast": "EDEN13",
+   "status": "geplant",
+   "punkteHeim": null,
+   "punkteGast": null
+  },
+  {
+   "durchgang": 2,
+   "runde": 9,
+   "datum": "2027-04-15",
+   "heim": "SGPF13",
+   "gast": "NFS14",
+   "status": "geplant",
+   "punkteHeim": null,
+   "punkteGast": null
+  },
+  {
+   "durchgang": 2,
+   "runde": 9,
+   "datum": "2027-04-16",
+   "heim": "DOEB6",
+   "gast": "TYR1",
+   "status": "geplant",
+   "punkteHeim": null,
+   "punkteGast": null
+  },
+  {
+   "durchgang": 2,
+   "runde": 9,
+   "datum": "2027-04-16",
+   "heim": "OLYM9",
+   "gast": "SKFL21",
+   "status": "geplant",
+   "punkteHeim": null,
+   "punkteGast": null
+  }
+ ]
+}
