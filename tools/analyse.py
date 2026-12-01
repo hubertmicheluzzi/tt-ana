@@ -85,7 +85,14 @@ def zusammenfassung(bid, konf, k_saison, daten, heute):
          f'Punkteregel: Sieg {pk["sieg"]}, Unentschieden {pk["unentschieden"]}, Niederlage {pk["niederlage"]}',
          f'Datenstand: {daten.get("stand", "")[:10]}, heute {heute}', '']
 
-    if konf['typ'] != 'cup':
+    if konf['typ'] == 'cup':
+        nl = sum(1 for s in daten['spiele'] if F in (s['heim'], s['gast']) and s['status'] == 'gespielt' and s['punkteHeim'] is not None
+                 and res(*((s['punkteHeim'], s['punkteGast']) if s['heim'] == F else (s['punkteGast'], s['punkteHeim']))) == 'N')
+        z.append('MODUS: Doppel-K.O. Nach der ersten Niederlage geht es auf der Verliererseite ("roter Weg") weiter, '
+                 'nach der zweiten Niederlage ist man ausgeschieden.')
+        z.append(f'Unsere Niederlagen bisher: {nl}' + (' -> wir sind auf dem roten Weg, die nächste Niederlage bedeutet das Aus' if nl == 1 else ''))
+        z.append('')
+    else:
         zeilen, quelle = aktuelle_tabelle(daten, pk)
         z.append(f'TABELLE ({quelle}): Platz Mannschaft Spiele S-U-N Spielpunkte Punkte')
         for t in zeilen:
