@@ -67,7 +67,15 @@
     "VIII",
     "IX"
    ],
-   "idQuelle": "tt-verwaltung: WTTV_LIGEN (tt_xttv_import.py); W1=55340 (DOEB3) von Hubert am 30.11.2026 bestätigt"
+   "idQuelle": "tt-verwaltung: WTTV_LIGEN (tt_xttv_import.py); W1=55340 (DOEB3) von Hubert am 30.11.2026 bestätigt",
+   "grenzen": {
+    "wert": "RC",
+    "einzel": 1650,
+    "summe3": null,
+    "regel": "WTTV-Ausschreibung 5.2.6: 3. Klasse 1650 RC je Spieler (gilt nicht für die 1. Mannschaft eines Vereins)",
+    "stichtag": "2026-07-01",
+    "hinweis": "Wert zu Saisonbeginn zählt das ganze Spieljahr; Doppel zählt nicht"
+   }
   },
   {
    "id": "w2",
@@ -92,7 +100,15 @@
     "VIII",
     "IX"
    ],
-   "idQuelle": "tt-verwaltung: WTTV_LIGEN (tt_xttv_import.py); W1=55340 (DOEB3) von Hubert am 30.11.2026 bestätigt"
+   "idQuelle": "tt-verwaltung: WTTV_LIGEN (tt_xttv_import.py); W1=55340 (DOEB3) von Hubert am 30.11.2026 bestätigt",
+   "grenzen": {
+    "wert": "RC",
+    "einzel": 1100,
+    "summe3": null,
+    "regel": "WTTV-Ausschreibung 5.2.6: Gruppe VI 1100 RC je Spieler",
+    "stichtag": "2026-07-01",
+    "hinweis": "Wert zu Saisonbeginn zählt das ganze Spieljahr; Doppel zählt nicht"
+   }
   },
   {
    "id": "v1",
@@ -117,7 +133,15 @@
     "VIII",
     "IX"
    ],
-   "idQuelle": "tt-verwaltung: VOEB_SEITEN (tt_xttv_import.py), voeb_holen.sh"
+   "idQuelle": "tt-verwaltung: VOEB_SEITEN (tt_xttv_import.py), voeb_holen.sh",
+   "grenzen": {
+    "wert": "CRS",
+    "einzel": null,
+    "summe3": 45500,
+    "regel": "VÖB § 34: 1. Klasse B 45.500 CRS für die 3 Einzelspieler; als 1. Mannschaft keine Einzelgrenze (sonst 16.500)",
+    "stichtag": "2026-07-01",
+    "hinweis": "Wert zu Saisonbeginn zählt das ganze Spieljahr; Doppel zählt nicht"
+   }
   },
   {
    "id": "v2",
@@ -142,7 +166,15 @@
     "VIII",
     "IX"
    ],
-   "idQuelle": "tt-verwaltung: VOEB_SEITEN (tt_xttv_import.py), voeb_holen.sh"
+   "idQuelle": "tt-verwaltung: VOEB_SEITEN (tt_xttv_import.py), voeb_holen.sh",
+   "grenzen": {
+    "wert": "CRS",
+    "einzel": 11000,
+    "summe3": 30000,
+    "regel": "VÖB § 34: 4. Klasse 11.000 CRS je Spieler, 30.000 CRS für die 3 Einzelspieler",
+    "stichtag": "2026-07-01",
+    "hinweis": "Wert zu Saisonbeginn zählt das ganze Spieljahr; Doppel zählt nicht"
+   }
   },
   {
    "id": "cupc",
@@ -229,7 +261,15 @@
    ],
    "auslosungHinweis": "16 Startplätze in Auslosungs-Reihenfolge (Platz 1-2 = Spiel 1 der 1. Runde, ungerader Platz = Heim); aus cup/data/auslosung.json übernommen",
    "baumFarbe": "#B100E7",
-   "hervorheben": "DOEB"
+   "hervorheben": "DOEB",
+   "grenzen": {
+    "wert": "RC",
+    "einzel": 1300,
+    "summe3": null,
+    "regel": "WTTV-Cup Bewerb C: 1300 RC und weniger je Spieler",
+    "stichtag": "2026-07-01",
+    "hinweis": "Wert zu Saisonbeginn zählt das ganze Spieljahr; Doppel zählt nicht"
+   }
   },
   {
    "id": "ugaen1",

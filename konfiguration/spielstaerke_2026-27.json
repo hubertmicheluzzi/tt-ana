@@ -1,0 +1,55 @@
+{
+ "format": "tt-ana-spielstaerke/1",
+ "saison": "2026/27",
+ "stichtag": "2026-07-01",
+ "hinweis": "Nur Rufnamen wie in den Spieldaten. Quellen: WTTV RC-Rangliste per 1.7.2026, VÖB CRS-Liste 2026/27 (Stand 01.12.2026). vorbehalt = in der VÖB-Liste mit *) markiert. Cup-Daten (XTTV) verwenden Vornamen: Lukas = Luke, Hubert = HM, Johannes = Joh. I.",
+ "rc": {
+  "Richi": 1312,
+  "Bary": 1302,
+  "Max": 1275,
+  "Luke": 1226,
+  "Lukas": 1226,
+  "Carsten": 1220,
+  "HM": 1180,
+  "Hubert": 1180,
+  "Daniel": 1118,
+  "Gidi": 1105,
+  "Fabi": 997,
+  "Joh. I.": 594,
+  "Johannes": 594
+ },
+ "ohneRc": [
+  "Adi",
+  "Azi",
+  "Cyril",
+  "Leopold",
+  "Maxime",
+  "Nobi",
+  "Norbert",
+  "Thierry",
+  "Thom"
+ ],
+ "crs": {
+  "Erik": 17997,
+  "Georg": 15404,
+  "Richi": 13788,
+  "Luke": 13427,
+  "Max": 12667,
+  "Bary": 12582,
+  "HM": 12171,
+  "Gidi": 11560,
+  "Maxime": 11000,
+  "Fabi": 9701,
+  "Leopold": 8000,
+  "Joh. I.": 7369,
+  "Adi": 7229,
+  "Azi": 7000,
+  "Norbert": 7000,
+  "Thierry": 7000,
+  "Thom": 7000,
+  "Cyril": 6858
+ },
+ "vorbehalt": [
+  "Georg"
+ ]
+}

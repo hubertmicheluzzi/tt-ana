@@ -26,6 +26,13 @@ class TestAnalyse(unittest.TestCase):
         self.assertNotIn('<script>', h)
         self.assertIn('<li>a &amp; b</li>', h)
 
+    def test_spielstaerke_v1(self):
+        bewerbe, k = lade_konfiguration(os.path.join(ROOT, 'konfiguration', '2026-27.json'))
+        d = json.load(open(os.path.join(ROOT, 'daten', '2026-27', 'v1.json'), encoding='utf-8'))
+        t = analyse.spielstaerke_text(bewerbe['v1'], d, '2026-27')
+        self.assertIn('Erik + Georg + Richi = 47189', t)   # Huberts Beispiel: nicht erlaubt
+        self.assertIn('45500', t)
+
 
 if __name__ == '__main__':
     unittest.main()

@@ -12,6 +12,7 @@ Scharf:               --ausfuehren   (braucht ANTHROPIC_API_KEY, kommt aus dem G
 """
 import argparse, html, json, os, re, sys
 from collections import defaultdict
+from itertools import combinations
 from datetime import datetime, timezone, timedelta
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -33,6 +34,9 @@ Regeln:
 - Nenne Spielerinnen und Spieler nur mit den Namen, die in den Daten stehen. Keine Nachnamen ergänzen.
 - Keine Spielorte, keine Uhrzeiten von Trainings, nichts Privates.
 - Rechne nach, bevor du Zahlen nennst (Bilanzen, Punkte, Abstände in der Tabelle).
+- Halte die Spielstärke-Grenzen ein (Abschnitt SPIELSTÄRKE in den Daten): schlag nur Aufstellungen vor, die dort als erlaubt gelten.
+  Wer über der Einzelgrenze liegt, darf in dieser Mannschaft nicht spielen. Bei einer Summengrenze zählen die drei Einzelspieler, das Doppel zählt nicht.
+  Weise auf Spieler hin, die knapp an einer Grenze liegen.
 
 Aufbau (genau diese Überschriften, jeweils mit "## " am Zeilenanfang):
 ## Kurzfazit
@@ -40,6 +44,7 @@ Aufbau (genau diese Überschriften, jeweils mit "## " am Zeilenanfang):
 ## Spielerinnen und Spieler
 ## Doppel
 ## Nächster Gegner
+## Aufstellung und Spielstärke
 ## Tipps für die nächsten Runden
 
 Format: nur einfacher Text. Überschriften mit "## ", Aufzählungen mit "- ", Hervorhebung mit **fett**. Keine Tabellen, kein HTML, keine Links.
@@ -104,6 +109,7 @@ def zusammenfassung(bid, konf, k_saison, daten, heute):
             z.append(f'    {p["nr"]} {p["art"]}: {p["wir"]} – {p["gegner"]} {p["saetze"]} {erg}{" (Ersatz)" if p["ersatz"] else ""}')
     z.append('')
 
+    z.append(spielstaerke_text(konf, daten, k_saison['saison'].replace('/', '-')))
     alle_b = bilanzen(daten)
     z.append(f'UNSERE BILANZEN (gewonnen:verloren, D = Doppel): {bilanz_text(alle_b.get(F, {}))}')
     z.append('')
@@ -134,6 +140,50 @@ def zusammenfassung(bid, konf, k_saison, daten, heute):
         if s['status'] == 'gespielt' and s['punkteHeim'] is not None and F not in (s['heim'], s['gast']):
             z.append(f'{s["datum"]} {s["heim"]} – {s["gast"]} {s["punkteHeim"]}:{s["punkteGast"]}')
     return '\n'.join(z) + '\n'
+
+
+def einzelspieler(s, seite):
+    return sorted({q['name'] for p in s['partien'] if p['art'] == 'Einzel' for q in p[seite] if q.get('name')})
+
+
+def spielstaerke_text(konf, daten, saison):
+    g = konf.get('grenzen')
+    pfad = os.path.join(ROOT, 'konfiguration', f'spielstaerke_{saison}.json')
+    if not g or not os.path.exists(pfad):
+        return ''
+    with open(pfad, encoding='utf-8') as fh:
+        st = json.load(fh)
+    werte, art = st.get(g['wert'].lower(), {}), g['wert']
+    F = daten['fokus']
+    z = [f'SPIELSTÄRKE ({art}, Stand {st["stichtag"]}, gilt das ganze Spieljahr): {g["regel"]}',
+         f'  Einzelgrenze: {g["einzel"] or "keine"} · Summe der 3 Einzelspieler: {g["summe3"] or "keine"} · Doppel zählt nicht']
+    pool = []
+    for s in daten['spiele']:
+        if F in (s['heim'], s['gast']):
+            seite = 'heim' if s['heim'] == F else 'gast'
+            for n in einzelspieler(s, seite) + [q['name'] for q in s['aufstellung' + seite.capitalize()]]:
+                if n and n != '–' and n not in pool:
+                    pool.append(n)
+    pool.sort(key=lambda n: -werte.get(n, 0))
+    for n in pool:
+        w = werte.get(n)
+        if w is None:
+            z.append(f'  {n}: kein {art}-Wert in der Liste' + (' (Einstufung durch den Verband)' if art == 'RC' else ''))
+            continue
+        frei = None if not g['einzel'] else g['einzel'] - w
+        lage = '' if frei is None else ' -> NICHT einsetzbar (über der Einzelgrenze)' if frei < 0 else f', {frei} unter der Grenze' + (' (knapp)' if frei < 50 * (1 if art == 'RC' else 20) else '')
+        z.append(f'  {n}: {w}{" (Wert mit Vorbehalt)" if n in st.get("vorbehalt", []) else ""}{lage}')
+    if g['summe3']:
+        ok = [n for n in pool if n in werte and (not g['einzel'] or werte[n] <= g['einzel'])]
+        kombis = sorted(combinations(ok, 3), key=lambda c: -sum(werte[n] for n in c))
+        verboten = [c for c in kombis if sum(werte[n] for n in c) > g['summe3']]
+        z.append(f'  Dreier-Kombinationen über {g["summe3"]} (NICHT erlaubt): ' +
+                 ('; '.join(f'{" + ".join(c)} = {sum(werte[n] for n in c)}' for c in verboten) or 'keine'))
+        erlaubt = [c for c in kombis if sum(werte[n] for n in c) <= g['summe3']]
+        if erlaubt:
+            c = erlaubt[0]
+            z.append(f'  Stärkste erlaubte Dreier-Kombination: {" + ".join(c)} = {sum(werte[n] for n in c)}; alle übrigen Kombinationen sind erlaubt')
+    return '\n'.join(z) + '\n\n'
 
 
 # ------------------------------------------------------------------ Claude
