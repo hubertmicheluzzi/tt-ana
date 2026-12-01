@@ -6,7 +6,7 @@ name: Seiten veröffentlichen (GitHub Pages)
 
 on:
   workflow_run:
-    workflows: ["XTTV-Daten abrufen (Cup C, UGÄN1)"]
+    workflows: ["XTTV-Daten abrufen (Cup C, UGÄN1)", "Claude-Analyse"]
     types: [completed]
   push:
     branches: [main]

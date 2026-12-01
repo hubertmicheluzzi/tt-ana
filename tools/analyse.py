@@ -1,0 +1,259 @@
+#!/usr/bin/env python3
+"""TT-Ana Claude-Analyse je Mannschaft (seiten/analyse_<bewerb>.html), v0.01.
+
+Läuft über die GitHub Action "Claude-Analyse" (Knopf "Run workflow", Mannschaft auswählen).
+Schickt eine kompakte Zusammenfassung der Saisondaten an Claude und baut daraus eine Seite.
+
+Datenschutz: es gehen nur die Daten raus, die auch auf den öffentlichen Seiten stehen
+(Rufnamen/gekürzte Namen, Ergebnisse, Tabelle). Keine xttvId, keine Spielorte, keine Notizen.
+
+Testmodus (Standard): zeigt nur, was an Claude ginge, und schätzt die Kosten. Kein Schlüssel nötig.
+Scharf:               --ausfuehren   (braucht ANTHROPIC_API_KEY, kommt aus dem GitHub Secret)
+"""
+import argparse, html, json, os, re, sys
+from collections import defaultdict
+from datetime import datetime, timezone, timedelta
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from ttana_format import lade_konfiguration
+from gen_live import sicht, aktuelle_tabelle, res, farbe
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+MODELL = 'claude-opus-5-5'
+EFFORT = 'medium'
+MAX_TOKENS = 16000
+PREIS_EIN, PREIS_AUS = 4.0, 20.0          # Dollar je Million Token (Claude Opus 5.5)
+ACTIONS_URL = 'https://github.com/hubertmicheluzzi/tt-ana/actions/workflows/analyse.yml'
+
+SYSTEM = """Du bist ein erfahrener Tischtennis-Trainer und Mannschaftsführer in Wien und schreibst für die eigene Mannschaft eine Saisonanalyse.
+Schreib auf Deutsch (österreichisch, locker, aber sachlich), direkt an die Mannschaft gerichtet.
+
+Regeln:
+- Verwende nur die Daten aus der Nachricht. Erfinde keine Ergebnisse, Namen oder Zahlen. Wenn etwas fehlt, sag es kurz.
+- Nenne Spielerinnen und Spieler nur mit den Namen, die in den Daten stehen. Keine Nachnamen ergänzen.
+- Keine Spielorte, keine Uhrzeiten von Trainings, nichts Privates.
+- Rechne nach, bevor du Zahlen nennst (Bilanzen, Punkte, Abstände in der Tabelle).
+
+Aufbau (genau diese Überschriften, jeweils mit "## " am Zeilenanfang):
+## Kurzfazit
+## Form und Tabelle
+## Spielerinnen und Spieler
+## Doppel
+## Nächster Gegner
+## Tipps für die nächsten Runden
+
+Format: nur einfacher Text. Überschriften mit "## ", Aufzählungen mit "- ", Hervorhebung mit **fett**. Keine Tabellen, kein HTML, keine Links.
+Länge: insgesamt etwa 500 bis 800 Wörter."""
+
+
+# ------------------------------------------------------------------ Daten kompakt zusammenfassen
+def bilanzen(daten):
+    """Einzel- und Doppelbilanz je Mannschaft und Name aus allen Partien."""
+    b = defaultdict(lambda: defaultdict(lambda: [0, 0]))
+    for s in daten['spiele']:
+        if s['status'] != 'gespielt':
+            continue
+        for p in s['partien']:
+            if p.get('sieger') not in ('heim', 'gast'):
+                continue
+            for seite in ('heim', 'gast'):
+                namen = [q['name'] for q in p[seite] if q.get('name')]
+                if not namen:
+                    continue
+                schluessel = ' / '.join(namen) if p['art'] == 'Doppel' else namen[0]
+                schluessel = ('D ' if p['art'] == 'Doppel' else '') + schluessel
+                b[s[seite]][schluessel][0 if p['sieger'] == seite else 1] += 1
+    return b
+
+
+def bilanz_text(eintraege):
+    z = sorted(eintraege.items(), key=lambda x: (x[0].startswith('D '), -(x[1][0] + x[1][1]), -x[1][0]))
+    return ', '.join(f'{n} {s}:{n_}' for n, (s, n_) in z) or '–'
+
+
+def zusammenfassung(bid, konf, k_saison, daten, heute):
+    F = daten['fokus']
+    verband = k_saison['verbaende'][konf['verband']]
+    pk = verband['punkte']
+    z = [f'Mannschaft: {F} ({konf["label"]}), Saison {k_saison["saison"]}',
+         f'Bewerb: {konf.get("liga") or konf["label"]}, Verband {verband["name"]}, Typ {konf["typ"]}',
+         f'Punkteregel: Sieg {pk["sieg"]}, Unentschieden {pk["unentschieden"]}, Niederlage {pk["niederlage"]}',
+         f'Datenstand: {daten.get("stand", "")[:10]}, heute {heute}', '']
+
+    if konf['typ'] != 'cup':
+        zeilen, quelle = aktuelle_tabelle(daten, pk)
+        z.append(f'TABELLE ({quelle}): Platz Mannschaft Spiele S-U-N Spielpunkte Punkte')
+        for t in zeilen:
+            z.append(f'{t["platz"]}. {t["mannschaft"]} {t["spiele"]} {t["siege"]}-{t["unentschieden"]}-{t["niederlagen"]} '
+                     f'{t.get("einzel", "")} {t["punkte"]}{"  <- wir" if t["mannschaft"] == F else ""}')
+        z.append('')
+
+    eigene = sorted((sicht(s, F) for s in daten['spiele'] if F in (s['heim'], s['gast'])),
+                    key=lambda g: (g['datum'], g['runde']))
+    z.append(f'UNSERE SPIELE ({F}):')
+    for g in eigene:
+        kopf = f'DG{g["durchgang"]} R{g["runde"]} {g["datum"]} {"Heim" if g["ha"] == "H" else "Auswärts"} gegen {g["gegner"]}'
+        if not g['gespielt']:
+            z.append(f'- {kopf}: noch offen ({g["status"]})')
+            continue
+        x = {'S': 'Sieg', 'U': 'Unentschieden', 'N': 'Niederlage'}[res(g['a'], g['b'])]
+        kl = f', kampflos ({g["kampflos"]})' if g['kampflos'] else ''
+        z.append(f'- {kopf}: {g["a"]}:{g["b"]} {x}{kl}; Aufstellung: {", ".join(g["aufstellung"]) or "–"}')
+        for p in g['partien']:
+            erg = 'gewonnen' if p['sieg'] else 'verloren' if p['sieg'] is False else 'offen'
+            z.append(f'    {p["nr"]} {p["art"]}: {p["wir"]} – {p["gegner"]} {p["saetze"]} {erg}{" (Ersatz)" if p["ersatz"] else ""}')
+    z.append('')
+
+    alle_b = bilanzen(daten)
+    z.append(f'UNSERE BILANZEN (gewonnen:verloren, D = Doppel): {bilanz_text(alle_b.get(F, {}))}')
+    z.append('')
+
+    # nächster Gegner: Ergebnisse und Bilanzen dieses Gegners
+    offen = [g for g in eigene if not g['gespielt'] and g['status'] != 'abgesagt']
+    if offen:
+        n = offen[0]
+        G = n['gegner']
+        z.append(f'NÄCHSTES SPIEL: DG{n["durchgang"]} R{n["runde"]} {n["datum"]} {"Heim" if n["ha"] == "H" else "Auswärts"} gegen {G}')
+        frueher = [g for g in eigene if g['gespielt'] and g['gegner'] == G]
+        for g in frueher:
+            z.append(f'  Bisher gegen {G}: {g["datum"]} {g["a"]}:{g["b"]}')
+        z.append(f'  Ergebnisse von {G}:')
+        for s in sorted(daten['spiele'], key=lambda s: s['datum']):
+            if G in (s['heim'], s['gast']) and s['status'] == 'gespielt' and s['punkteHeim'] is not None:
+                gs = sicht(s, G)
+                z.append(f'    {gs["datum"]} gegen {gs["gegner"]} {gs["a"]}:{gs["b"]}; Aufstellung: {", ".join(gs["aufstellung"]) or "–"}')
+        z.append(f'  Bilanzen von {G}: {bilanz_text(alle_b.get(G, {}))}')
+        z.append('')
+        if len(offen) > 1:
+            z.append('WEITERE OFFENE SPIELE: ' + '; '.join(f'{g["datum"]} gegen {g["gegner"]}' for g in offen[1:6]))
+            z.append('')
+
+    # alle anderen Ergebnisse kurz (Stärke der Gegner)
+    z.append('ALLE ERGEBNISSE DES BEWERBS (Datum Heim – Gast Ergebnis):')
+    for s in sorted(daten['spiele'], key=lambda s: (s['datum'], s['heim'])):
+        if s['status'] == 'gespielt' and s['punkteHeim'] is not None and F not in (s['heim'], s['gast']):
+            z.append(f'{s["datum"]} {s["heim"]} – {s["gast"]} {s["punkteHeim"]}:{s["punkteGast"]}')
+    return '\n'.join(z) + '\n'
+
+
+# ------------------------------------------------------------------ Claude
+def frage_claude(text):
+    import anthropic                                       # erst hier, damit der Testmodus ohne Paket läuft
+    client = anthropic.Anthropic()                         # liest ANTHROPIC_API_KEY aus der Umgebung
+    with client.beta.messages.stream(
+        model=MODELL,
+        max_tokens=MAX_TOKENS,
+        system=SYSTEM,
+        output_config={'effort': EFFORT},
+        betas=['server-side-fallback-2026-07-01'],
+        fallbacks='default',                               # lehnt das Modell ab, springt serverseitig ein Ersatzmodell ein
+        messages=[{'role': 'user', 'content': 'Hier die Daten der Saison. Schreib die Analyse.\n\n' + text}],
+    ) as stream:
+        antwort = stream.get_final_message()
+    if antwort.stop_reason == 'refusal':
+        raise RuntimeError('Claude hat die Analyse abgelehnt.')
+    teile = [b.text for b in antwort.content if b.type == 'text']
+    if not teile:
+        raise RuntimeError(f'keine Antwort erhalten (stop_reason {antwort.stop_reason})')
+    u = antwort.usage
+    kosten = (u.input_tokens * PREIS_EIN + u.output_tokens * PREIS_AUS) / 1e6
+    print(f'Token: {u.input_tokens} hinein, {u.output_tokens} heraus · ca. {kosten:.2f} $ · stop_reason {antwort.stop_reason}')
+    return '\n'.join(teile).strip()
+
+
+# ------------------------------------------------------------------ Seite
+def inline(t):
+    t = html.escape(t, quote=False)
+    return re.sub(r'\*\*(.+?)\*\*', r'<strong>\1</strong>', t)
+
+
+def nach_html(text):
+    """Einfacher Text (## / - / **) -> HTML. Alles wird escaped, Claude kann kein HTML einschleusen."""
+    aus, liste, absatz = [], False, []
+
+    def absatz_zu():
+        if absatz:
+            aus.append(f'<p>{inline(" ".join(absatz))}</p>'); absatz.clear()
+    for z in text.splitlines():
+        z = z.rstrip()
+        if z.startswith('- ') or z.startswith('* '):
+            absatz_zu()
+            if not liste:
+                aus.append('<ul>'); liste = True
+            aus.append(f'<li>{inline(z[2:].strip())}</li>'); continue
+        if liste:
+            aus.append('</ul>'); liste = False
+        if z.startswith('#'):
+            absatz_zu(); aus.append(f'<h2>{inline(z.lstrip("#").strip())}</h2>')
+        elif not z.strip():
+            absatz_zu()
+        else:
+            absatz.append(z.strip())
+    absatz_zu()
+    if liste:
+        aus.append('</ul>')
+    return '\n'.join(aus)
+
+
+def seite(bid, konf, f, analyse, zeit):
+    return (SEITE.replace('__TITEL__', html.escape(konf['label']))
+            .replace('__FARBE__', f).replace('__BID__', bid).replace('__ZEIT__', zeit)
+            .replace('__ACTIONS__', ACTIONS_URL).replace('__INHALT__', nach_html(analyse)))
+
+
+SEITE = '''<!DOCTYPE html>
+<html lang="de"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow"><title>TT-Ana Analyse __TITEL__</title>
+<style>
+:root{--bg:#0d1117;--card:#161b22;--line:#30363d;--text:#c9d1d9;--hell:#e6edf3;--dim:#6e7681;--f:__FARBE__}
+*{box-sizing:border-box} body{font-family:'Segoe UI',Arial,sans-serif;background:var(--bg);color:var(--text);font-size:15px;line-height:1.55;margin:0;padding:16px}
+main{max-width:760px;margin:0 auto} h1{font-size:20px;color:var(--hell);margin:0 0 2px;display:flex;gap:10px;align-items:center}
+.pill{border:1px solid var(--f);background:var(--f);color:#fff;border-radius:4px;padding:2px 10px;font-size:14px}
+.unter{font-size:12px;color:var(--dim);margin:0 0 14px} .unter a{color:inherit}
+h2{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--hell);border-left:3px solid var(--f);padding-left:8px;margin:22px 0 8px}
+ul{padding-left:20px;margin:6px 0} li{margin:3px 0} p{margin:6px 0} strong{color:var(--hell)}
+.fuss{margin-top:26px;padding-top:10px;border-top:1px solid var(--line);font-size:12px;color:var(--dim)} .fuss a{color:inherit}
+</style></head>
+<body><main>
+<h1><span class="pill">__TITEL__</span> Claude-Analyse</h1>
+<p class="unter">erstellt __ZEIT__ · <a href="__BID__.html">Status</a> · <a href="index.html">Steuerseite</a></p>
+__INHALT__
+<p class="fuss">Von Claude aus den Ergebnisdaten geschrieben, kann Fehler enthalten. Neu erstellen: <a href="__ACTIONS__">GitHub → Claude-Analyse → Run workflow</a> (nur mit Anmeldung).</p>
+</main></body></html>
+'''
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('bewerb')
+    ap.add_argument('--saison', default='2026-27')
+    ap.add_argument('--ausfuehren', action='store_true')
+    a = ap.parse_args()
+    bewerbe, k_saison = lade_konfiguration(os.path.join(ROOT, 'konfiguration', f'{a.saison}.json'))
+    if a.bewerb not in bewerbe:
+        sys.exit(f'unbekannte Mannschaft {a.bewerb}, möglich: {", ".join(bewerbe)}')
+    konf = bewerbe[a.bewerb]
+    with open(os.path.join(ROOT, 'daten', a.saison, f'{a.bewerb}.json'), encoding='utf-8') as fh:
+        daten = json.load(fh)
+    wien = timezone(timedelta(hours=1))
+    jetzt = datetime.now(wien)
+    text = zusammenfassung(a.bewerb, konf, k_saison, daten, jetzt.strftime('%Y-%m-%d'))
+    schaetzung = (len(SYSTEM) + len(text)) / 3.2           # grob: ~3,2 Zeichen je Token bei deutschem Text
+    print(f'{a.bewerb}: {len(text)} Zeichen Daten, ca. {schaetzung:.0f} Token hinein, '
+          f'geschätzt {(schaetzung * PREIS_EIN + 6000 * PREIS_AUS) / 1e6:.2f} $ je Analyse')
+    if not a.ausfuehren:
+        print('TESTMODUS: nichts an Claude geschickt. Das ginge raus:\n')
+        print(text)
+        return
+    if not os.environ.get('ANTHROPIC_API_KEY'):
+        sys.exit('ANTHROPIC_API_KEY fehlt (GitHub → Settings → Secrets and variables → Actions).')
+    analyse = frage_claude(text)
+    f = farbe(konf, k_saison['verbaende'][konf['verband']])[0]
+    pfad = os.path.join(ROOT, 'seiten', f'analyse_{a.bewerb}.html')
+    with open(pfad, 'w', encoding='utf-8') as fh:
+        fh.write(seite(a.bewerb, konf, f, analyse, jetzt.strftime('%d.%m.%Y %H:%M')))
+    print(f'geschrieben: seiten/analyse_{a.bewerb}.html')
+
+
+if __name__ == '__main__':
+    main()

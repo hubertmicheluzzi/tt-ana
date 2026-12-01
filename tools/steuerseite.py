@@ -33,7 +33,10 @@ def termine(daten, konf):
     return aus
 
 
-def bauen(infos, k_saison, bewerbe, alle_daten, pruefungen, farben, geraet=None):
+ANALYSE_URL = 'https://github.com/hubertmicheluzzi/tt-ana/actions/workflows/analyse.yml'
+
+
+def bauen(infos, k_saison, bewerbe, alle_daten, pruefungen, farben, geraet=None, analysen=()):
     """infos/alle_daten/pruefungen/farben: dict je Bewerb-id. pruefungen = (fehler, warnungen)."""
     ids = list(infos)
     # ---------- Teil A: Konfiguration je Verband
@@ -66,7 +69,8 @@ def bauen(infos, k_saison, bewerbe, alle_daten, pruefungen, farben, geraet=None)
                    f'  <div class="info dim">Zuletzt: {e(i["letzte"])}</div>\n'
                    f'  <div class="knoepfe"><a class="knopf" href="{bid}.html">Status</a>' +
                    (f'<a class="knopf" href="{bid}_baum.html">Baum</a>' if k.get('auslosung') else '') +
-                   f'<span class="knopf aus" title="folgt: Claude-Analyse per Knopf">Analyse</span>' +
+                   (f'<a class="knopf" href="analyse_{bid}.html">Analyse</a>' if bid in analysen else
+                    f'<a class="knopf aus" href="{ANALYSE_URL}" title="noch keine Analyse: auf GitHub erstellen">Analyse</a>') +
                    f'<a class="knopf" href="archiv.html#{bid}">Archiv</a></div>\n</div>\n')
 
     # ---------- Daten für das Skript im Browser

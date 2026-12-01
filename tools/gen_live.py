@@ -397,6 +397,8 @@ def bauen(bid, konf, k_saison, daten, vorlage, alle_bewerbe, archiv=None, archiv
                   + f'\n  <div class="hinweis">Ergebnisse aus Sicht von {e(F)} · * = Ersatzspiel{fehlt}</div>')
     else:
         inhalt = '  <p class="leer">Keine Einzelergebnisse.</p>'
+    if archiv_stand is None and os.path.exists(os.path.join(ROOT, 'seiten', f'analyse_{bid}.html')):
+        inhalt += f'\n  <div class="hinweis"><a href="analyse_{bid}.html" style="color:inherit">Claude-Analyse der Saison lesen</a></div>'
     teile.append(sektion('s08', f'ANA · Einzelpunkte · {rd}', inhalt))
 
     # S09 Gegnerprofile
@@ -531,7 +533,8 @@ def main():
         if os.path.exists(status_pfad):
             with open(status_pfad, encoding='utf-8') as f:
                 geraet = json.load(f)
-        dateien['index.html'] = steuerseite.bauen(infos, k_saison, bewerbe, alle, pruef, farben, geraet)
+        analysen = {b for b in infos if os.path.exists(os.path.join(ziel, f'analyse_{b}.html'))}
+        dateien['index.html'] = steuerseite.bauen(infos, k_saison, bewerbe, alle, pruef, farben, geraet, analysen)
         dateien['archiv.html'] = archiv_seite.bauen(archive, k_saison, bewerbe, farben, ziel)
     for name, inhalt in dateien.items():
         pfad = os.path.join(ziel, name)

@@ -1,0 +1,44 @@
+name: Claude-Analyse
+
+# Schreibt mit Claude eine Saisonanalyse für eine Mannschaft (seiten/analyse_<mannschaft>.html).
+# Start: Actions → Claude-Analyse → "Run workflow" → Mannschaft wählen → grüner Knopf.
+# Kosten: etwa 10 bis 15 Cent je Analyse (wird im Protokoll angezeigt).
+# Voraussetzung (einmalig): Secret ANTHROPIC_API_KEY unter Settings → Secrets and variables → Actions.
+
+on:
+  workflow_dispatch:
+    inputs:
+      mannschaft:
+        description: "Mannschaft"
+        required: true
+        type: choice
+        options: [w1, w2, v1, v2, cupc, ugaen1]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: abruf          # nicht gleichzeitig mit dem Datenabruf, beide schreiben ins Repo
+  cancel-in-progress: false
+
+jobs:
+  analyse:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Claude-Schnittstelle installieren
+        run: python3 -m pip install --quiet anthropic==2.15.0
+      - name: Analyse schreiben
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: python3 tools/analyse.py "${{ inputs.mannschaft }}" --ausfuehren
+      - name: Steuerseite und LIVE-Seiten mit Link auf die Analyse
+        run: python3 tools/gen_live.py --ausfuehren
+      - name: Speichern
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add seiten
+          git commit -m "Claude-Analyse ${{ inputs.mannschaft }} $(date -u +'%Y-%m-%d %H:%M') UTC"
+          git pull --rebase
+          git push
