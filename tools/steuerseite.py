@@ -122,7 +122,7 @@ a.knopf:hover{background:var(--f);color:#fff} .knopf.aus{border-color:var(--line
 </style></head>
 <body><main>
 <h1>TT-Ana</h1>
-<p class="unter">Saison __SAISON__ · Steuerseite · <a href="archiv.html" style="color:inherit">Archiv aller Saisonen</a></p>
+<p class="unter">Saison __SAISON__ · Steuerseite · <a href="verlauf.html" style="color:inherit">Verlauf</a> · <a href="archiv.html" style="color:inherit">Archiv aller Saisonen</a></p>
 
 <h2>A · Status</h2>
 <div class="gesamt"><span class="amp grau" id="amp-gesamt"></span><div><b id="gesamt-text">Status wird geprüft …</b>

@@ -536,6 +536,8 @@ def main():
         analysen = {b for b in infos if os.path.exists(os.path.join(ziel, f'analyse_{b}.html'))}
         dateien['index.html'] = steuerseite.bauen(infos, k_saison, bewerbe, alle, pruef, farben, geraet, analysen)
         dateien['archiv.html'] = archiv_seite.bauen(archive, k_saison, bewerbe, farben, ziel)
+        import verlauf_seite
+        dateien['verlauf.html'] = verlauf_seite.bauen(alle, bewerbe, k_saison)
     for name, inhalt in dateien.items():
         pfad = os.path.join(ziel, name)
         if not os.path.exists(pfad) or open(pfad, encoding='utf-8').read() != inhalt:
