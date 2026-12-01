@@ -23,5 +23,14 @@ class TestVerlauf(unittest.TestCase):
         self.assertAlmostEqual(verlauf_seite.wert(1, 6), -0.5)
 
 
+    def test_regeln(self):
+        import regeln_seite
+        bewerbe, k = lade_konfiguration(os.path.join(ROOT, 'konfiguration', '2026-27.json'))
+        h = regeln_seite.bauen(bewerbe, k)
+        self.assertIn('noindex', h)
+        self.assertIn('45.500', h)
+        self.assertIn('Doppel-K.O.', h)
+
+
 if __name__ == '__main__':
     unittest.main()
