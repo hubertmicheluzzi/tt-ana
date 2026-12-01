@@ -17,7 +17,8 @@ import argparse, copy, glob, json, os, re, sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-BEREICHE = {'wttv': ('wttv', 'meisterschaft'), 'cup': ('wttv', 'cup'), 'voeb': ('voeb', 'meisterschaft'), 'oettv': ('oettv', 'meisterschaft')}
+BEREICHE = {'wttv': ('wttv', 'meisterschaft'), 'cup': ('wttv', 'cup'), 'voeb': ('voeb', 'meisterschaft'), 'oettv': ('oettv', 'meisterschaft'),
+            'nachwuchs': ('wttv', 'nachwuchs')}
 WERT = {'wttv': 'RC', 'voeb': 'CRS'}
 VORLAGE_FELDER = ('partien', 'spielformate', 'spielsystem', 'tabellenreihung', 'saisonstruktur', 'playoff')
 
@@ -92,7 +93,8 @@ def anlegen(eingabe, quelle=None):
         if m.get('farbe'):
             b['farbe'] = m['farbe']
         # Spielsystem usw. aus der Vorlage desselben Bereichs
-        muster = next((v for v in vorlage['bewerbe'] if v['verband'] == verband and v['typ'] == typ), None)
+        muster = (next((v for v in vorlage['bewerbe'] if v['verband'] == verband and v['typ'] == typ), None)
+                  or next((v for v in vorlage['bewerbe'] if v['verband'] == verband and v['typ'] == 'meisterschaft'), None))
         for feld in VORLAGE_FELDER:
             if muster and feld in muster:
                 b[feld] = copy.deepcopy(muster[feld])
@@ -103,7 +105,7 @@ def anlegen(eingabe, quelle=None):
             b['auslosungHinweis'] = 'Auslosung nach Veröffentlichung eintragen (16 Startplätze in Reihenfolge)'
         # Spielstärke-Grenzen
         einzel, summe = m.get('einzel') or None, m.get('summe3') or None
-        if verband in WERT and (einzel or summe):
+        if verband in WERT and typ != 'nachwuchs' and (einzel or summe):
             b['grenzen'] = {'wert': WERT[verband], 'einzel': einzel, 'summe3': summe,
                             'regel': f'{b["liga"]}: ' + ', '.join(x for x in (f'{einzel} {WERT[verband]} je Spieler' if einzel else '',
                                                                                f'{summe} {WERT[verband]} für die 3 Einzelspieler' if summe else '') if x),

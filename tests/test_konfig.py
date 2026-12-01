@@ -8,7 +8,7 @@ from xttv_abruf import Quelle
 
 def eingabe(saison):
     k = json.load(open(os.path.join(ROOT, 'konfiguration', '2026-27.json'), encoding='utf-8'))
-    art = {('wttv', 'meisterschaft'): 'wttv', ('wttv', 'cup'): 'cup', ('voeb', 'meisterschaft'): 'voeb', ('oettv', 'meisterschaft'): 'oettv'}
+    art = {('wttv', 'meisterschaft'): 'wttv', ('wttv', 'cup'): 'cup', ('voeb', 'meisterschaft'): 'voeb', ('oettv', 'meisterschaft'): 'oettv', ('wttv', 'nachwuchs'): 'nachwuchs'}
     return {'format': 'tt-ana-setup/1', 'saison': saison, 'mannschaften': [
         {'name': b['label'], 'bereich': art[(b['verband'], b['typ'])], 'liga': b['liga'], 'verein': b['verein'], 'kuerzel': b['fokus'],
          'leagueId': b['leagueId'], 'teamId': b['teamId'], 'einzel': (b.get('grenzen') or {}).get('einzel'),
@@ -35,6 +35,15 @@ class TestKonfig(unittest.TestCase):
         w3 = neu['bewerbe'][-1]
         self.assertEqual((w3['id'], w3['leagueId'], w3['datenweg']), ('w3', 9001, 'action'))
 
+    def test_nachwuchs(self):
+        e, _ = eingabe('2027/28')
+        e['mannschaften'].append({'name': 'W U15', 'bereich': 'nachwuchs', 'liga': 'U15', 'kuerzel': 'DOEB1', 'einzel': 900})
+        neu, fehler, _ = konfig_anlegen.anlegen(e)
+        u = neu['bewerbe'][-1]
+        self.assertEqual(fehler, [])
+        self.assertEqual((u['id'], u['verband'], u['typ'], u['datenweg']), ('wu15', 'wttv', 'nachwuchs', 'action'))
+        self.assertNotIn('grenzen', u)                       # Nachwuchs: keine Spielstärke-Grenze
+        self.assertIn('partien', u)                          # Spielsystem aus der WTTV-Vorlage
 
     def test_ergaenzen(self):
         import subprocess, tempfile

@@ -8,7 +8,7 @@ Die Seite selbst schreibt nichts. Wird von gen_live.py aufgerufen.
 import json
 
 REPO = 'hubertmicheluzzi/tt-ana'
-BEREICH = {('wttv', 'meisterschaft'): 'wttv', ('wttv', 'cup'): 'cup', ('voeb', 'meisterschaft'): 'voeb', ('oettv', 'meisterschaft'): 'oettv'}
+BEREICH = {('wttv', 'meisterschaft'): 'wttv', ('wttv', 'cup'): 'cup', ('voeb', 'meisterschaft'): 'voeb', ('oettv', 'meisterschaft'): 'oettv', ('wttv', 'nachwuchs'): 'nachwuchs'}
 URL = {'voeb': 'https://voeb.xttv.at/ed/index.php', 'andere': 'https://oettv.xttv.at/ed/index.php'}
 
 
@@ -73,14 +73,15 @@ details{font-size:13px;color:var(--dim);margin-top:16px} pre{white-space:pre-wra
 </main>
 <script>
 const D=__DATEN__;
-const BEREICHE={wttv:'WTTV-Meisterschaft',cup:'WTTV-Cup',voeb:'VÖB',oettv:'ÖTTV-Bundesliga'};
-const WERT={wttv:'RC',cup:'RC',voeb:'CRS',oettv:''};
-const FARBE={wttv:'#1976d2',cup:'#8e24aa',voeb:'#f57c00',oettv:'#00897b'};
+const BEREICHE={wttv:'WTTV-Meisterschaft',nachwuchs:'WTTV-Nachwuchs',cup:'WTTV-Cup',voeb:'VÖB',oettv:'ÖTTV-Bundesliga'};
+const WERT={wttv:'RC',nachwuchs:'',cup:'RC',voeb:'CRS',oettv:''};
+const FARBE={wttv:'#1976d2',nachwuchs:'#43a047',cup:'#8e24aa',voeb:'#f57c00',oettv:'#00897b'};
 const KLASSEN={
  wttv:[['1. Landesliga',2150],['2. Landesliga',2000],['1. Klasse',1850],['2. Klasse',1750],['3. Klasse',1650],['4. Klasse',1550],
   ['Gruppe I',1450],['Gruppe II',1350],['Gruppe III',1250],['Gruppe IV',1200],['Gruppe V',1150],['Gruppe VI',1100],['Gruppe VII',1000],['Gruppe VIII',950],['Gruppe IX',900],['Gruppe X',800]],
  voeb:[['Liga',null,null],['1. Klasse A',16500,45500],['1. Klasse B',16500,45500],['2. Klasse',15000,40000],['3. Klasse',13500,35000],['4. Klasse',11000,30000],['5. Klasse',9500,26000]],
  cup:[['WTTV-Cup, Bewerb Offen',null],['WTTV-Cup, Bewerb A',1800],['WTTV-Cup, Bewerb B',1500],['WTTV-Cup, Bewerb C',1300],['WTTV-Cup, Bewerb D',1100],['WTTV-Cup, Bewerb E',900],['WTTV-Cup, Senioren-B',1200]],
+ nachwuchs:[['Nachwuchsliga'],['U19'],['U17'],['U15'],['U13'],['U11']],
  oettv:[['2. Herren-Bundesliga'],['1. Herren-Bundesliga']]};
 const $=s=>document.querySelector(s), esc=t=>String(t??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 let bloecke=[];
