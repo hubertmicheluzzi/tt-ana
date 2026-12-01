@@ -19,7 +19,7 @@ from datetime import date
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from ttana_format import lade_konfiguration, pruefe
-import steuerseite, cup_baum, archiv_seite
+import steuerseite, cup_baum, archiv_seite, verlauf_seite
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 WTAG = ['Mo.', 'Di.', 'Mi.', 'Do.', 'Fr.', 'Sa.', 'So.']
@@ -327,7 +327,9 @@ def bauen(bid, konf, k_saison, daten, vorlage, alle_bewerbe, archiv=None, archiv
     # S03 Saisonverlauf
     teile.append(sektion('s03', 'VERL · Saisonverlauf',
                          tabelle_html([('Runde' if cup else 'DG.R', 0), ('Datum', 0), ('H/A', 0), ('Gegner', 0), ('Erg', 1), ('MP', 1), ('P', 1)], ver)
-                         + f'\n  <div class="hinweis">Sp {len(gespielt)} · S {cnt["S"]} · U {cnt["U"]} · N {cnt["N"]} · P {pts} · Spielpunkte {sp[0]}:{sp[1]} · {sysnote}</div>'))
+                         + f'\n  <div class="hinweis">Sp {len(gespielt)} · S {cnt["S"]} · U {cnt["U"]} · N {cnt["N"]} · P {pts} · Spielpunkte {sp[0]}:{sp[1]} · {sysnote}</div>'
+                         + (f'\n  <div style="margin-top:12px;overflow-x:auto"><div style="min-width:520px">{verlauf_seite.grafik({bid: daten}, {bid: konf}, W=900, H=340)}</div></div>'
+                            f'\n  <div class="hinweis">{verlauf_seite.LEGENDE} · <a href="verlauf.html" style="color:inherit">alle Mannschaften</a></div>' if gespielt else '')))
 
     # S04 Spielerstatistik
     rows = ''
@@ -536,7 +538,6 @@ def main():
         analysen = {b for b in infos if os.path.exists(os.path.join(ziel, f'analyse_{b}.html'))}
         dateien['index.html'] = steuerseite.bauen(infos, k_saison, bewerbe, alle, pruef, farben, geraet, analysen)
         dateien['archiv.html'] = archiv_seite.bauen(archive, k_saison, bewerbe, farben, ziel)
-        import verlauf_seite
         dateien['verlauf.html'] = verlauf_seite.bauen(alle, bewerbe, k_saison)
     for name, inhalt in dateien.items():
         pfad = os.path.join(ziel, name)

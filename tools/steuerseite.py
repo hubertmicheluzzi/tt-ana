@@ -113,6 +113,7 @@ td{padding:6px;border-bottom:1px solid #1f2937;vertical-align:middle} .c{text-al
 .karte{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--f);border-radius:8px;padding:12px}
 .kopf{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px} .info{font-size:13px} .dim{color:var(--dim);font-size:12px;margin-top:2px}
 .knoepfe{display:flex;gap:8px;margin-top:10px} .knopf{flex:1;text-align:center;border:1px solid var(--f);color:var(--fh);border-radius:6px;padding:8px 0;text-decoration:none;font-size:13px;font-weight:600}
+a.breit{display:block;text-align:center;margin-top:12px;border:1px solid var(--line);border-radius:6px;padding:10px 0;color:var(--hell);text-decoration:none;font-size:14px;font-weight:600} a.breit:hover{border-color:var(--hell)}
 a.knopf:hover{background:var(--f);color:#fff} .knopf.aus{border-color:var(--line);color:var(--grau);cursor:default}
 .termin .tag{white-space:nowrap} .termin .ca{color:var(--dim);font-size:11px} .leer{color:var(--dim);font-size:13px}
 .mini{display:inline-flex;align-items:center;gap:4px;margin-right:8px;white-space:nowrap;color:var(--text)} .mini .amp{width:10px;height:10px}
@@ -134,6 +135,7 @@ __TEIL_A__
 <h2>B · Mannschaften</h2>
 <div class="karten">
 __KARTEN__</div>
+<a class="breit" href="verlauf.html">Verlauf aller Mannschaften</a>
 
 <h2>B · Nächste Termine</h2>
 <p class="leer" style="margin:-4px 0 8px">Meisterschaft und Cup, die nächsten 10 Spiele.</p>

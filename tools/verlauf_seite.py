@@ -8,7 +8,6 @@ Wird von gen_live.py aufgerufen.
 import html
 from collections import Counter
 
-from gen_live import sicht
 
 LINIE = {'w1': '#1976d2', 'w2': '#ef5350', 'v1': '#f57c00', 'v2': '#ab47bc', 'ugaen1': '#00897b'}
 PUNKT = {'S': '#3fb950', 'U': '#58a6ff', 'N': '#f85149'}
@@ -37,7 +36,9 @@ def spieler(daten):
     return namen[:3], namen[3:]
 
 
-def bauen(alle, bewerbe, k_saison):
+def grafik(alle, bewerbe, W=1000, H=520):
+    """SVG mit einer Linie je Mannschaft in alle (dict bid -> Daten)."""
+    from gen_live import sicht
     reihen, max_dg1 = {}, 0
     for bid, d in alle.items():
         F = d['fokus']
@@ -59,25 +60,25 @@ def bauen(alle, bewerbe, k_saison):
 
     werte = [z for p in reihen.values() for _, z, _ in p]
     lo, hi = min(werte + [0]) - 1, max(werte + [0]) + 1
-    W, H, L, R, T, B = 1000, 520, 44, 96, 16, 34
+    L, R, T, B = 44, 96, 16, 34
     X = lambda s: L + s * (W - L - R) / slots
     Y = lambda z: T + (hi - z) * (H - T - B) / (hi - lo)
     svg = []
     schritt = 2 if hi - lo <= 24 else 5
     z = int(lo // schritt) * schritt
     while z <= hi:
-        svg.append(f'<line x1="{L}" x2="{W - R + 10}" y1="{Y(z):.1f}" y2="{Y(z):.1f}" class="{"null" if z == 0 else "gitter"}"/>'
-                   f'<text x="{L - 6}" y="{Y(z) + 4:.1f}" class="ax" text-anchor="end">{z}</text>')
+        svg.append(f'<line x1="{L}" x2="{W - R + 10}" y1="{Y(z):.1f}" y2="{Y(z):.1f}" {'stroke="#6e7681" stroke-dasharray="4 4"' if z == 0 else 'stroke="#21262d"'}/>'
+                   f'<text x="{L - 6}" y="{Y(z) + 4:.1f}" fill="#6e7681" font-size="11" text-anchor="end">{z}</text>')
         z += schritt
     if max_dg2:
         xm = X(max_dg1 + 0.5)
-        svg.append(f'<line x1="{xm:.1f}" x2="{xm:.1f}" y1="{T}" y2="{H - B}" class="trenn"/>'
-                   f'<text x="{(L + xm) / 2:.1f}" y="{T + 10}" class="ax" text-anchor="middle">1. DURCHGANG</text>'
-                   f'<text x="{(xm + W - R) / 2:.1f}" y="{T + 10}" class="ax" text-anchor="middle">2. DURCHGANG</text>')
+        svg.append(f'<line x1="{xm:.1f}" x2="{xm:.1f}" y1="{T}" y2="{H - B}" stroke="#6e7681" stroke-dasharray="3 5"/>'
+                   f'<text x="{(L + xm) / 2:.1f}" y="{T + 10}" fill="#6e7681" font-size="11" text-anchor="middle">1. DURCHGANG</text>'
+                   f'<text x="{(xm + W - R) / 2:.1f}" y="{T + 10}" fill="#6e7681" font-size="11" text-anchor="middle">2. DURCHGANG</text>')
     for dg, n in ((1, max_dg1), (2, max_dg2)):
         for r in range(1, n + 1):
             if r % 2 or n <= 11:
-                svg.append(f'<text x="{X(slot(dg, r)):.1f}" y="{H - 12}" class="ax" text-anchor="middle">R{r}</text>')
+                svg.append(f'<text x="{X(slot(dg, r)):.1f}" y="{H - 12}" fill="#6e7681" font-size="11" text-anchor="middle">R{r}</text>')
     etiketten = []
     for bid, p in reihen.items():
         k = bewerbe[bid]
@@ -95,10 +96,19 @@ def bauen(alle, bewerbe, k_saison):
         if etiketten[i][0] - etiketten[i - 1][0] < 15:
             etiketten[i][0] = etiketten[i - 1][0] + 15
     for y, x, farbe, text in etiketten:
-        svg.append(f'<text x="{x + 8:.1f}" y="{y + 4:.1f}" fill="{farbe}" class="lab">{e(text)}</text>')
+        svg.append(f'<text x="{x + 8:.1f}" y="{y + 4:.1f}" fill="{farbe}" font-size="13" font-weight="700" paint-order="stroke" stroke="#161b22" stroke-width="4">{e(text)}</text>')
 
+    return (f'<svg viewBox="0 0 {W} {H}" role="img" aria-label="Verlauf" style="width:100%;height:auto;background:#161b22;'
+            f'border:1px solid #30363d;border-radius:8px">{"".join(svg)}</svg>')
+
+
+LEGENDE = ('<b style="color:#3fb950;font-weight:normal">● Sieg</b> · <b style="color:#58a6ff;font-weight:normal">● Remis</b> · '
+           '<b style="color:#f85149;font-weight:normal">● Niederlage</b> · Maus auf einen Punkt zeigt das Spiel')
+
+
+def bauen(alle, bewerbe, k_saison):
     kopf = ''
-    for bid in reihen:
+    for bid in alle:
         k = bewerbe[bid]
         stamm, ersatz = spieler(alle[bid])
         farbe = LINIE.get(bid) or k.get('farbe') or '#888'
@@ -107,7 +117,7 @@ def bauen(alle, bewerbe, k_saison):
                  f'<span class="wer"><span class="sp" style="color:{farbe}">{e(", ".join(stamm)) or "–"}</span>' +
                  (f' <span class="ers">({e(", ".join(ersatz))})</span>' if ersatz else '') + '</span></div>\n')
     return (SEITE.replace('__SAISON__', e(k_saison['saison'])).replace('__KOPF__', kopf)
-            .replace('__SVG__', f'<svg viewBox="0 0 {W} {H}" role="img" aria-label="Verlauf aller Mannschaften">{"".join(svg)}</svg>'))
+            .replace('__SVG__', grafik(alle, bewerbe)).replace('__LEGENDE__', LEGENDE))
 
 
 SEITE = '''<!DOCTYPE html>
@@ -133,6 +143,6 @@ svg{width:100%;height:auto;background:var(--card);border:1px solid var(--line);b
 <div class="kopf">
 __KOPF__</div>
 <div class="bild">__SVG__</div>
-<p class="leg"><b style="color:#3fb950">● Sieg</b> · <b style="color:#58a6ff">● Remis</b> · <b style="color:#f85149">● Niederlage</b> · Maus auf einen Punkt zeigt das Spiel</p>
+<p class="leg">__LEGENDE__</p>
 </main></body></html>
 '''
