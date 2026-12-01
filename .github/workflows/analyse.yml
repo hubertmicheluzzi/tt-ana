@@ -12,9 +12,9 @@ on:
         description: "Mannschaft"
         required: true
         type: choice
-        options: [w1, w2, v1, v2, cupc, ugaen1, andere]
+        options: ["W1", "W2", "V1", "V2", "Cup C", "UGÄN1", "W DOEB1", "W DOEB2", "W DOEB4", "W DOEB5", "W CupE", "W CupSen B", "W U15-I"]
       andere:
-        description: "nur bei 'andere': Kennung der Mannschaft (z. B. w3, steht in der Adresse ihrer LIVE-Seite)"
+        description: "nur für eine Mannschaft, die oben fehlt: Name eintragen (z. B. W DOEB3). Wenn ausgefüllt, gilt dieser Name."
         required: false
         type: string
 
@@ -39,14 +39,13 @@ jobs:
           WAHL: ${{ inputs.mannschaft }}
           ANDERE: ${{ inputs.andere }}
         run: |
-          M="$WAHL"; [ "$M" = "andere" ] && M="$ANDERE"
+          E="$WAHL"; [ -n "$ANDERE" ] && E="$ANDERE"
+          M=$(python3 tools/analyse.py "$E" --finde)
+          echo "Mannschaft: $E -> $M"
+          echo "M=$M" >> "$GITHUB_ENV"
           python3 tools/analyse.py "$M" --ausfuehren
       - name: Speichern (bei gleichzeitigen Läufen neu aufsetzen und nochmals versuchen)
-        env:
-          WAHL: ${{ inputs.mannschaft }}
-          ANDERE: ${{ inputs.andere }}
         run: |
-          M="$WAHL"; [ "$M" = "andere" ] && M="$ANDERE"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           cp "seiten/analyse_$M.html" "$RUNNER_TEMP/analyse.html"

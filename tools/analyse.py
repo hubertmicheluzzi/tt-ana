@@ -285,15 +285,35 @@ __INHALT__
 '''
 
 
+def finde(eingabe, bewerbe):
+    """Kennung oder Name, egal wie geschrieben: "W2", "w2", "Cup C", "cupc", "UGÄN" -> Kennung oder None."""
+    norm = lambda t: ''.join(str(t).lower().split())
+    e = norm(eingabe)
+    if not e:
+        return None
+    for bid, k in bewerbe.items():
+        if e in (norm(bid), norm(k['label'])):
+            return bid
+    passend = [bid for bid, k in bewerbe.items() if norm(k['label']).startswith(e) or norm(bid).startswith(e)]
+    return passend[0] if len(passend) == 1 else None
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('bewerb')
     ap.add_argument('--saison', default='2026-27')
     ap.add_argument('--ausfuehren', action='store_true')
+    ap.add_argument('--finde', action='store_true', help='nur die Kennung zur Eingabe ausgeben')
     a = ap.parse_args()
     bewerbe, k_saison = lade_konfiguration(os.path.join(ROOT, 'konfiguration', f'{a.saison}.json'))
-    if a.bewerb not in bewerbe:
-        sys.exit(f'unbekannte Mannschaft {a.bewerb}, möglich: {", ".join(bewerbe)}')
+    gefunden = finde(a.bewerb, bewerbe)
+    if not gefunden:
+        sys.exit(f'Mannschaft "{a.bewerb}" nicht eindeutig gefunden. Möglich: '
+                 + ', '.join(k['label'] for k in bewerbe.values()))
+    if a.finde:
+        print(gefunden)
+        return
+    a.bewerb = gefunden
     konf = bewerbe[a.bewerb]
     with open(os.path.join(ROOT, 'daten', a.saison, f'{a.bewerb}.json'), encoding='utf-8') as fh:
         daten = json.load(fh)
