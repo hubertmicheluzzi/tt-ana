@@ -91,19 +91,21 @@ def seite(pos_text, spieler, doppel):
 
 
 def partien_aus(g, nummern):
-    """getGameDetails -> (partien, aufstellungHeim, aufstellungGast)"""
-    spieler, heim_pos, gast_pos = {}, [], []
+    """getGameDetails -> (partien, aufstellungHeim, aufstellungGast)
+
+    Welche Positionen Heim und welche Gast sind, steht in den Spielen selbst (player_home/player_away):
+    bei der Bundesliga Heim = Zahlen, in der WTTV-Meisterschaft umgekehrt.
+    Leere Positionen (w.o., Spieler nicht angetreten) zählen nicht: kein Spieler, kein Spiel in der Bilanz
+    (wie in der offiziellen XTTV-Rangliste)."""
+    spieler, leer = {}, set()
     for p in g.iter("player"):
         pos = x(p, "position")
         if not pos:
             continue
         spieler[pos] = {"name": vorname(p), "xttvId": None}
-        # Heim = Zahlen, Gast = Buchstaben (Erkenntnis UGÄNAna); Reserve (R…) nicht in der Aufstellung
-        if pos.isdigit() and int(pos) <= 4:
-            heim_pos.append(pos)
-        elif pos.isalpha() and len(pos) == 1 and pos <= "D":
-            gast_pos.append(pos)
-    partien = []
+        if not x(p, "first_name").strip():
+            leer.add(pos)
+    partien, pos_heim, pos_gast = [], [], []
     for gr in g.iter("game_result"):
         try:
             nr = int(x(gr, "number"))
@@ -111,19 +113,30 @@ def partien_aus(g, nummern):
         except ValueError:
             continue
         doppel = x(gr, "type").lower().startswith("double")
-        h = seite(x(gr, "player_home"), spieler, doppel)
-        gg = seite(x(gr, "player_away"), spieler, doppel)
+        ph, pg = x(gr, "player_home"), x(gr, "player_away")
+        h, gg = seite(ph, spieler, doppel), seite(pg, spieler, doppel)
+        if not doppel:
+            pos_heim += [t for t in ph.split() if t in spieler]
+            pos_gast += [t for t in pg.split() if t in spieler]
         n = 2 if doppel else 1
         if len(h) != n or len(gg) != n:
             continue
+        if any(q["name"] == "?" for q in h + gg):
+            continue                                   # w.o.: zählt nicht
         regulaer = nummern and 0 < nr <= len(nummern)
         partien.append({"nr": nummern[nr - 1] if regulaer else str(nr), "art": "Doppel" if doppel else "Einzel",
                         "heim": h, "gast": gg, "saetze": f"{a}:{b}", "saetzeDetail": None,
                         "sieger": "heim" if a > b else "gast" if b > a else None,
                         "ersatz": None if regulaer or not nummern else True})
-    reihe = lambda ps: [spieler[p] for p in sorted(ps)]
-    # Doppel-Positionen (z. B. 5/6, E/F) sind keine eigenen Spieler der Aufstellung
-    return partien, reihe([p for p in heim_pos if p <= "3"] or heim_pos), reihe([p for p in gast_pos if p <= "C"] or gast_pos)
+    if not pos_heim and not pos_gast:                  # keine Einzel lesbar: alte Regel (Heim = Zahlen)
+        pos_heim = [p for p in spieler if p.isdigit() and int(p) <= 4]
+        pos_gast = [p for p in spieler if p.isalpha() and len(p) == 1 and p <= "D"]
+    def reihe(ps):
+        # Reihenfolge der ersten Einsätze = Aufstellung 1-3; Einwechsel-/Reservepositionen danach
+        geordnet = list(dict.fromkeys(ps))
+        haupt = [p for p in geordnet if p not in leer][:3]
+        return [spieler[p] for p in sorted(haupt, key=lambda p: (len(p), p))]
+    return partien, reihe(pos_heim), reihe(pos_gast)
 
 
 def spiele_xml(bid, konf, quelle):
@@ -135,8 +148,11 @@ def spiele_xml(bid, konf, quelle):
             yield g, 2
 
 
+LESER = 2   # bei Änderungen am Lesen der Spielberichte erhöhen: dann werden alle Berichte neu gelesen
+
+
 def abrufen(bid, konf, quelle, alt):
-    alt_spiele = {s["id"]: s for s in (alt or {}).get("spiele", []) if s.get("id")}
+    alt_spiele = {s["id"]: s for s in (alt or {}).get("spiele", []) if s.get("id")} if (alt or {}).get("leser") == LESER else {}
     mannschaften, spiele, neu_gelesen = {}, [], 0
     for g, dg_fest in spiele_xml(bid, konf, quelle):
         gid = zahl(g, "game_id")
@@ -185,7 +201,7 @@ def abrufen(bid, konf, quelle, alt):
     return {"format": FORMAT, "stand": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
             "quelle": "xttv-api", "saison": "2026/27", "bewerb": bid, "fokus": fokus,
             "mannschaften": sorted(mannschaften.values(), key=lambda m: m["code"]),
-            "spiele": spiele, "tabellen": (alt or {}).get("tabellen", [])}, neu_gelesen
+            "spiele": spiele, "tabellen": (alt or {}).get("tabellen", []), "leser": LESER}, neu_gelesen
 
 
 def main():
