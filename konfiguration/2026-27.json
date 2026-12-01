@@ -326,7 +326,24 @@
     "bonuspunkte": "Hälfte der Punkte aus Durchgang 1, aufgerundet",
     "aufAbstieg": "1. oben steigt auf; 2. oben Qualifikation; 14.–16. steigen ab"
    },
-   "regeln": "doku/regeln_ugaen1_2026-27.md"
+   "regeln": "doku/regeln_ugaen1_2026-27.md",
+   "playoff": {
+    "gruppen": [
+     {
+      "name": "oberes Play-off",
+      "von": 1,
+      "bis": 8
+     },
+     {
+      "name": "unteres Play-off",
+      "von": 9,
+      "bis": 16
+     }
+    ],
+    "bonus": "Hälfte der Punkte aus dem 1. Durchgang, aufgerundet",
+    "leagueIds": [],
+    "hinweis": "Bundesligabestimmungen § 2.2/§ 4. Falls XTTV das Play-off als eigene Liga führt: deren leagueId hier eintragen, die Spiele zählen dann als 2. Durchgang. Reihung im Play-off: Punkte inkl. Bonus, dann Spielverhältnis aus dem Play-off (Annahme)."
+   }
   }
  ],
  "hinweis": "Teil A der Steuerseite. Wird einmal pro MS-Jahr (Ende Juli) neu angelegt."

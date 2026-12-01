@@ -126,11 +126,19 @@ def partien_aus(g, nummern):
     return partien, reihe([p for p in heim_pos if p <= "3"] or heim_pos), reihe([p for p in gast_pos if p <= "C"] or gast_pos)
 
 
+def spiele_xml(bid, konf, quelle):
+    """Spiele der Liga; Play-off-Ligen (konf playoff.leagueIds) zählen als 2. Durchgang."""
+    for g in quelle.xml("getLeagueResults", bewerb=bid, leagueId=konf["leagueId"]).iter("game"):
+        yield g, None
+    for lid in (konf.get("playoff") or {}).get("leagueIds", []):
+        for g in quelle.xml("getLeagueResults", bewerb=bid, leagueId=lid).iter("game"):
+            yield g, 2
+
+
 def abrufen(bid, konf, quelle, alt):
-    root = quelle.xml("getLeagueResults", bewerb=bid, leagueId=konf["leagueId"])
     alt_spiele = {s["id"]: s for s in (alt or {}).get("spiele", []) if s.get("id")}
     mannschaften, spiele, neu_gelesen = {}, [], 0
-    for g in root.iter("game"):
+    for g, dg_fest in spiele_xml(bid, konf, quelle):
         gid = zahl(g, "game_id")
         heim = x(g, "team_home_code") or x(g, "team_home_short_name")
         gast = x(g, "team_away_code") or x(g, "team_away_short_name")
@@ -138,7 +146,7 @@ def abrufen(bid, konf, quelle, alt):
         mannschaften[gast] = {"code": gast, "name": x(g, "team_away_short_name") or None, "xttvId": zahl(g, "team_away_id")}
         gespielt = x(g, "played") == "1"
         ph, pg = (zahl(g, "matches_won_home"), zahl(g, "matches_won_away")) if gespielt else (None, None)
-        s = {"id": gid, "durchgang": zahl(g, "period_nr") or 1, "runde": zahl(g, "round_nr"),
+        s = {"id": gid, "durchgang": dg_fest or zahl(g, "period_nr") or 1, "runde": zahl(g, "round_nr"),
              "datum": iso(x(g, "date")), "zeit": x(g, "time") or None, "datumGenau": True,
              "heim": heim, "gast": gast, "platztausch": False,
              "status": "gespielt" if gespielt else "geplant", "verschobenVon": None, "kampflos": None,

@@ -14,7 +14,7 @@ Regeln (aus DoebAna übernommen):
 - Kampflos nur, wenn die Daten es ausdrücklich melden; fehlende Partien = "Einzel ausstehend".
 - Tabelle: die zuletzt vom Verband gelieferte; sonst aus allen Ligaspielen berechnet.
 """
-import argparse, html, json, os, sys
+import argparse, html, json, math, os, sys
 from datetime import date
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -120,7 +120,36 @@ def tabelle_berechnen(daten, punkte, bis_datum=None):
     return zeilen
 
 
-def aktuelle_tabelle(daten, punkte):
+def playoff_tabelle(daten, punkte, konf):
+    """2. Durchgang als Play-off (2. Bundesliga): Gruppe nach dem Endstand des 1. Durchgangs,
+    halbe Punkte aus dem 1. Durchgang (aufgerundet) als Bonus. None, solange es keinen 2. Durchgang gibt."""
+    po = konf.get('playoff')
+    if not po or not any(s['durchgang'] == 2 for s in daten['spiele']):
+        return None
+    dg1 = tabelle_berechnen(dict(daten, spiele=[s for s in daten['spiele'] if s['durchgang'] == 1]), punkte)
+    platz = {z['mannschaft']: z['platz'] for z in dg1}
+    bonus = {z['mannschaft']: math.ceil(z['punkte'] / 2) for z in dg1}
+    p_f = platz.get(daten['fokus'])
+    gruppe = next((g for g in po['gruppen'] if p_f and g['von'] <= p_f <= g['bis']), po['gruppen'][0])
+    teams = [m for m, p in platz.items() if gruppe['von'] <= p <= gruppe['bis']]
+    dg2 = tabelle_berechnen(dict(daten, spiele=[s for s in daten['spiele'] if s['durchgang'] == 2 and s['heim'] in teams and s['gast'] in teams]), punkte)
+    zeilen = {z['mannschaft']: z for z in dg2}
+    for m in teams:
+        z = zeilen.setdefault(m, {'mannschaft': m, 'spiele': 0, 'siege': 0, 'unentschieden': 0, 'niederlagen': 0,
+                                  'sg': 0, 'sv': 0, 'satz_g': 0, 'satz_v': 0, 'punkte': 0})
+        z['bonus'] = bonus.get(m, 0)
+        z['punkte'] += z['bonus']
+    q = lambda g, v: g / v if v else float('inf') if g else 0
+    aus = sorted(zeilen.values(), key=lambda z: (-z['punkte'], -q(z['sg'], z['sv']), -z['sg'], -q(z['satz_g'], z['satz_v']), z['mannschaft']))
+    for i, z in enumerate(aus, gruppe['von']):
+        z['platz'] = i; z['einzel'] = f"{z['sg']}:{z['sv']}"
+    return aus, f"{gruppe['name']}, Punkte inkl. Bonus aus dem 1. Durchgang ({po['bonus']})"
+
+
+def aktuelle_tabelle(daten, punkte, konf=None):
+    po = playoff_tabelle(daten, punkte, konf) if konf else None
+    if po:
+        return po
     if daten['tabellen']:
         tb = max(daten['tabellen'], key=lambda t: (t['durchgang'], t['nachRunde'], t['datum']))
         return tb['zeilen'], f"Verband, Stand {dmy(tb['datum'])}" if tb['quelle'] == 'xttv' else f"berechnet (TT-Verwaltung), Stand {dmy(tb['datum'])}"
@@ -249,7 +278,9 @@ def bauen(bid, konf, k_saison, daten, vorlage, alle_bewerbe, archiv=None, archiv
     liga = f'{verband["name"]} · {konf["liga"]}'
     sysnote = f'{verband["name"]}: Sieg {punkte["sieg"]}, Unentschieden {punkte["unentschieden"]}, Niederlage {punkte["niederlage"]}'
 
-    tab, tab_quelle = ([], '') if cup else aktuelle_tabelle(daten, punkte)
+    tab, tab_quelle = ([], '') if cup else aktuelle_tabelle(daten, punkte, konf)
+    playoff = bool(tab) and 'bonus' in tab[0]
+    anzahl = len(daten['mannschaften']) if playoff else len(tab)
     eig = next((z for z in tab if z['mannschaft'] == F), None)
     rang = eig['platz'] if eig else None
 
@@ -349,7 +380,8 @@ def bauen(bid, konf, k_saison, daten, vorlage, alle_bewerbe, archiv=None, archiv
         tr = ''
         for z in tab:
             cells = (f'<td class="c">{z["spiele"]}</td><td class="c win">{z["siege"]}</td><td class="c">{z["unentschieden"]}</td>'
-                     f'<td class="c">{z["niederlagen"]}</td><td class="c">{z["einzel"]}</td>')
+                     f'<td class="c">{z["niederlagen"]}</td><td class="c">{z["einzel"]}</td>'
+                     + (f'<td class="c">{z["bonus"]}</td>' if playoff else ''))
             if z['mannschaft'] == F:
                 tr += (f'      <tr class="highlight-row"><td class="c"><span class="pos-badge">{z["platz"]}</span></td>'
                        f'<td><strong>{e(z["mannschaft"])}</strong></td>{cells}<td class="c num"><strong>{z["punkte"]}</strong></td></tr>\n')
@@ -357,7 +389,7 @@ def bauen(bid, konf, k_saison, daten, vorlage, alle_bewerbe, archiv=None, archiv
                 tr += (f'      <tr><td class="c"><span class="pos-badge{" top3" if z["platz"] <= 3 else ""}">{z["platz"]}</span></td>'
                        f'<td>{e(z["mannschaft"])}</td>{cells}<td class="c num">{z["punkte"]}</td></tr>\n')
         teile.append(sektion('s05', f'TAB · {e(liga)}',
-                             tabelle_html([('#', 1), ('Mannschaft', 0), ('Sp', 1), ('S', 1), ('U', 1), ('N', 1), ('Spiele', 1), ('P', 1)], tr)
+                             tabelle_html([('#', 1), ('Mannschaft', 0), ('Sp', 1), ('S', 1), ('U', 1), ('N', 1), ('Spiele', 1)] + ([('Bonus', 1)] if playoff else []) + [('P', 1)], tr)
                              + f'\n  <div class="hinweis">Tabelle {e(tab_quelle)} · {sysnote}</div>'))
 
     # S06 Nächstes Spiel
@@ -418,7 +450,7 @@ def bauen(bid, konf, k_saison, daten, vorlage, alle_bewerbe, archiv=None, archiv
       <tr><td>Siege</td><td class="c win">{cnt["S"]}</td><td>Spielpunkte</td><td class="c num">{sp[0]}:{sp[1]}</td></tr>
       <tr><td>Unentschieden</td><td class="c draw">{cnt["U"]}</td><td>Einzel-Gewinnquote</td><td class="c num">{round(100 * es / (es + en)) if es + en else 0}%</td></tr>
       <tr><td>Niederlagen</td><td class="c loss">{cnt["N"]}</td><td>Doppel-Gewinnquote</td><td class="c num">{round(100 * dbl[0] / sum(dbl)) if sum(dbl) else 0}%</td></tr>
-      <tr><td>Tabellenplatz</td><td class="c num">{f"{rang}/{len(tab)}" if rang else "–"}</td><td>Spiele gespielt</td><td class="c num">{len(gespielt)}/{plan}</td></tr>
+      <tr><td>Tabellenplatz</td><td class="c num">{f"{rang}/{anzahl}" if rang else "–"}</td><td>Spiele gespielt</td><td class="c num">{len(gespielt)}/{plan}</td></tr>
     </tbody>
   </table>
   <div class="hinweis">Einzel {es}:{en} · Doppel {dbl[0]}:{dbl[1]}{kontrolle}</div>'''))
@@ -447,8 +479,8 @@ def bauen(bid, konf, k_saison, daten, vorlage, alle_bewerbe, archiv=None, archiv
              .replace('__INHALT__', ''.join(teile)))
     if archiv_stand:
         seite = seite.replace('<body>\n', '<body>\n' + archiv_banner(f'{T} · Stand nach {archiv_stand}', bid), 1)
-    return seite, {'bewerb': bid, 'fokus': F, 'gespielt': len(gespielt), 'punkte': pts, 'spielpunkte': f'{sp[0]}:{sp[1]}',
-                   'rang': rang, 'mannschaften': len(tab), 'tabelle': f'{eig["einzel"]} / {eig["punkte"]} P' if eig else '–',
+    return seite, {'bewerb': bid, 'fokus': F, 'gespielt': len(gespielt), 'punkte': eig['punkte'] if playoff and eig else pts, 'spielpunkte': f'{sp[0]}:{sp[1]}',
+                   'rang': rang, 'mannschaften': anzahl, 'tabelle': f'{eig["einzel"]} / {eig["punkte"]} P' if eig else '–',
                    'letzte': rd, 'stand': daten['stand']}
 
 

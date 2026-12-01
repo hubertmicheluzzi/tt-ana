@@ -92,8 +92,13 @@ def zusammenfassung(bid, konf, k_saison, daten, heute):
                  'nach der zweiten Niederlage ist man ausgeschieden.')
         z.append(f'Unsere Niederlagen bisher: {nl}' + (' -> wir sind auf dem roten Weg, die nächste Niederlage bedeutet das Aus' if nl == 1 else ''))
         z.append('')
-    else:
-        zeilen, quelle = aktuelle_tabelle(daten, pk)
+    if konf.get('playoff'):
+        po = konf['playoff']
+        z.append('MODUS: Im 2. Durchgang wird die Liga geteilt: ' + ', '.join(f'Plätze {g["von"]}-{g["bis"]} {g["name"]}' for g in po['gruppen'])
+                 + f'. Bonus: {po["bonus"]}. Danach jeder gegen jeden in der eigenen Gruppe.')
+        z.append('')
+    if konf['typ'] != 'cup':
+        zeilen, quelle = aktuelle_tabelle(daten, pk, konf)
         z.append(f'TABELLE ({quelle}): Platz Mannschaft Spiele S-U-N Spielpunkte Punkte')
         for t in zeilen:
             z.append(f'{t["platz"]}. {t["mannschaft"]} {t["spiele"]} {t["siege"]}-{t["unentschieden"]}-{t["niederlagen"]} '
