@@ -67,7 +67,7 @@ details{font-size:13px;color:var(--dim);margin-top:16px} pre{white-space:pre-wra
 <div id="meldungen"></div>
 
 <details><summary>So funktioniert „Bestätigen“</summary>
-<p>Die Seite prüft die Eingaben und öffnet dann GitHub mit einem fertig ausgefüllten Eintrag („Issue“). Dort angemeldet auf „Create“ klicken. Die Action „Konfiguration anlegen“ prüft alles noch einmal (auch gegen XTTV), legt die Saison an und schreibt das Ergebnis als Kommentar dazu. Eine laufende Saison wird nie überschrieben, dafür gibt es nur einen Probelauf.</p>
+<p>Die Seite prüft die Eingaben und öffnet dann GitHub mit einem fertig ausgefüllten Eintrag („Issue“). Dort angemeldet auf „Create“ klicken. Die Action „Konfiguration anlegen“ prüft alles noch einmal (auch gegen XTTV), legt die Saison an und schreibt das Ergebnis als Kommentar dazu. Eine laufende Saison wird nie überschrieben: neue Mannschaften werden ergänzt, Änderungen an bestehenden gibt es nur als Probelauf.</p>
 <p>Liga- und Mannschafts-Nr.: die Adresse der Tabellenseite (enthält <code>lid=</code>) und/oder der Mannschaftsseite (<code>tid=</code>) aus XTTV einfügen. Gibt es noch keine Auslosung, das Feld leer lassen und später nachtragen.</p>
 <pre id="vorschau"></pre></details>
 </main>
@@ -163,9 +163,9 @@ $('#ok').onclick=()=>{
   if(f.length){$('#meldungen').innerHTML=html;return;}
   const lauf=e.saison===D.saison;
   const body='Bitte nicht ändern, einfach auf „Create“ klicken.\n\n```json\n'+JSON.stringify(e)+'\n```\n';
-  const titel=`TT-Ana Konfiguration ${e.saison}${lauf?' (Probelauf)':''}`;
+  const titel=`TT-Ana Konfiguration ${e.saison}${lauf?' (laufende Saison)':''}`;
   const url=`https://github.com/${D.repo}/issues/new?title=${encodeURIComponent(titel)}&body=${encodeURIComponent(body)}`;
-  html+=`<div class="meld g">Alles ausgefüllt.${lauf?' Das ist die laufende Saison: es gibt nur einen Probelauf, nichts wird überschrieben.':''} GitHub öffnet sich, dort auf „Create“ klicken. Das Ergebnis kommt nach etwa einer Minute als Kommentar.</div>`;
+  html+=`<div class="meld g">Alles ausgefüllt.${lauf?' Das ist die laufende Saison: neue Mannschaften werden ergänzt, bestehende bleiben unverändert (sonst nur Probelauf).':''} GitHub öffnet sich, dort auf „Create“ klicken. Das Ergebnis kommt nach etwa einer Minute als Kommentar.</div>`;
   $('#meldungen').innerHTML=html;
   if(url.length<7500) window.open(url,'_blank');
   else { navigator.clipboard&&navigator.clipboard.writeText(body);

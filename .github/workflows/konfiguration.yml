@@ -11,6 +11,7 @@ on:
 permissions:
   contents: write
   issues: write
+  actions: write
 
 concurrency:
   group: abruf
@@ -51,6 +52,8 @@ jobs:
             git commit -m "Konfiguration aus Issue #${{ github.event.issue.number }}"
             git pull --rebase
             git push
+            # gleich einen Datenabruf starten, damit neue Mannschaften sofort Seiten bekommen
+            GH_TOKEN=${{ github.token }} gh api -X POST "repos/${{ github.repository }}/actions/workflows/abruf.yml/dispatches" -f ref=main || true
           fi
       - name: Ergebnis ins Issue schreiben
         if: always()

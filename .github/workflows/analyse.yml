@@ -12,7 +12,11 @@ on:
         description: "Mannschaft"
         required: true
         type: choice
-        options: [w1, w2, v1, v2, cupc, ugaen1]
+        options: [w1, w2, v1, v2, cupc, ugaen1, andere]
+      andere:
+        description: "nur bei 'andere': Kennung der Mannschaft (z. B. w3, steht in der Adresse ihrer LIVE-Seite)"
+        required: false
+        type: string
 
 permissions:
   contents: write
@@ -31,7 +35,11 @@ jobs:
       - name: Analyse schreiben
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-        run: python3 tools/analyse.py "${{ inputs.mannschaft }}" --ausfuehren
+          WAHL: ${{ inputs.mannschaft }}
+          ANDERE: ${{ inputs.andere }}
+        run: |
+          M="$WAHL"; [ "$M" = "andere" ] && M="$ANDERE"
+          python3 tools/analyse.py "$M" --ausfuehren
       - name: Steuerseite und LIVE-Seiten mit Link auf die Analyse
         run: python3 tools/gen_live.py --ausfuehren
       - name: Speichern
@@ -39,6 +47,6 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add seiten
-          git commit -m "Claude-Analyse ${{ inputs.mannschaft }} $(date -u +'%Y-%m-%d %H:%M') UTC"
+          git commit -m "Claude-Analyse $(date -u +'%Y-%m-%d %H:%M') UTC"
           git pull --rebase
           git push

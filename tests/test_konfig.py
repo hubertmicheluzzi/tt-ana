@@ -36,5 +36,17 @@ class TestKonfig(unittest.TestCase):
         self.assertEqual((w3['id'], w3['leagueId'], w3['datenweg']), ('w3', 9001, 'action'))
 
 
+    def test_ergaenzen(self):
+        import subprocess, tempfile
+        e, _ = eingabe('2026/27')
+        e['mannschaften'].append({'name': 'W3', 'bereich': 'wttv', 'liga': 'Gruppe III', 'kuerzel': 'DOEB8', 'leagueId': 9001})
+        with tempfile.NamedTemporaryFile('w', suffix='.json', delete=False) as f:
+            json.dump(e, f)
+        r = subprocess.run([sys.executable, '-I', os.path.join(ROOT, 'tools', 'konfig_anlegen.py'), f.name], capture_output=True, text=True)
+        os.unlink(f.name)
+        self.assertIn('Ergänzt um 1 Mannschaft(en): W3', r.stdout)
+        self.assertIn('TESTMODUS', r.stdout)      # ohne --ausfuehren bleibt alles unverändert
+
+
 if __name__ == '__main__':
     unittest.main()

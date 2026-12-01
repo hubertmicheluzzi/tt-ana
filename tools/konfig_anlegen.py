@@ -170,9 +170,23 @@ def main():
         if laufend:
             with open(ziel, encoding='utf-8') as f:
                 alt = json.load(f)
-            ziel = os.path.join(ROOT, 'konfiguration', 'entwurf', datei)
-            zeilen.append(f'Saison {konf["saison"]} gibt es schon. Probelauf: nur Entwurf, die laufende Datei bleibt unverändert.')
-            zeilen += ['', 'Vergleich mit der laufenden Konfiguration:'] + [f'- {x}' for x in vergleich(konf, alt)]
+            v = vergleich(konf, alt)
+            neue = [b for b in konf['bewerbe'] if b['label'] not in {o['label'] for o in alt['bewerbe']}]
+            nur_neue = neue and all(x.endswith(': gleich wie bisher') or x.endswith(': neu') for x in v)
+            if nur_neue:
+                # Ergänzen: bestehende Mannschaften bleiben exakt wie sie sind, nur neue kommen dazu
+                ids = {o['id'] for o in alt['bewerbe']}
+                for b in neue:
+                    b['id'] = kennung(b['label'], ids); ids.add(b['id'])
+                alt['bewerbe'] += neue
+                konf = alt
+                zeilen.append(f'Saison {konf["saison"]} läuft schon. Ergänzt um {len(neue)} Mannschaft(en): '
+                              + ', '.join(b['label'] for b in neue) + '. Die bestehenden bleiben unverändert.')
+            else:
+                ziel = os.path.join(ROOT, 'konfiguration', 'entwurf', datei)
+                zeilen.append(f'Saison {konf["saison"]} gibt es schon. Probelauf: nur Entwurf, die laufende Datei bleibt unverändert.'
+                              + (' (Ergänzen geht nur, wenn die bestehenden Mannschaften gleich bleiben.)' if neue else ''))
+            zeilen += ['', 'Vergleich mit der laufenden Konfiguration:'] + [f'- {x}' for x in v]
         zeilen += ['', f'{len(konf["bewerbe"])} Mannschaften: ' + ', '.join(b['label'] for b in konf['bewerbe'])]
     if hinweise:
         zeilen += ['', 'Hinweise:'] + [f'- {x}' for x in hinweise]

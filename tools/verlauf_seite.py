@@ -10,6 +10,7 @@ from collections import Counter
 
 
 LINIE = {'w1': '#1976d2', 'w2': '#ef5350', 'v1': '#f57c00', 'v2': '#ab47bc', 'ugaen1': '#00897b'}
+EXTRA = ['#26c6da', '#d4e157', '#ff7043', '#8d6e63', '#ec407a', '#7e57c2', '#9ccc65', '#ffa726', '#29b6f6', '#bdbdbd']
 PUNKT = {'S': '#3fb950', 'U': '#58a6ff', 'N': '#f85149'}
 VERBAND = {'wttv': 'WTTV', 'voeb': 'VÖB', 'oettv': 'ÖTTV'}
 
@@ -82,7 +83,7 @@ def grafik(alle, bewerbe, W=1000, H=520):
     etiketten = []
     for bid, p in reihen.items():
         k = bewerbe[bid]
-        farbe = LINIE.get(bid) or k.get('farbe') or '#888'
+        farbe = LINIE.get(bid) or k.get('farbe') or EXTRA[sorted(alle).index(bid) % len(EXTRA)]
         punkte = [(X(0) if i == 0 else X(slot(*s)), Y(z)) for i, (s, z, _) in enumerate(p)]
         svg.append(f'<polyline points="{" ".join(f"{x:.1f},{y:.1f}" for x, y in punkte)}" fill="none" stroke="{farbe}" stroke-width="2.5" stroke-linejoin="round"/>')
         for (x, y), (_, z, info) in zip(punkte[1:], p[1:]):
@@ -111,7 +112,7 @@ def bauen(alle, bewerbe, k_saison):
     for bid in alle:
         k = bewerbe[bid]
         stamm, ersatz = spieler(alle[bid])
-        farbe = LINIE.get(bid) or k.get('farbe') or '#888'
+        farbe = LINIE.get(bid) or k.get('farbe') or EXTRA[sorted(alle).index(bid) % len(EXTRA)]
         liga = k['liga'] if k['typ'] == 'cup' else f'{VERBAND.get(k["verband"], k["verband"].upper())} {k["liga"]}'
         kopf += (f'<div class="team"><span class="kz" style="color:{farbe}">{e(k["label"])}</span><span class="liga">{e(liga)}</span>'
                  f'<span class="wer"><span class="sp" style="color:{farbe}">{e(", ".join(stamm)) or "–"}</span>' +
