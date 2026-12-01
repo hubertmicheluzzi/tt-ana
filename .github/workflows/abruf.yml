@@ -7,6 +7,7 @@ on:
 
 permissions:
   contents: write
+  actions: write
 
 concurrency:
   group: abruf
@@ -55,3 +56,8 @@ jobs:
             git commit -m "Daten aktualisiert $(date -u +'%Y-%m-%d %H:%M') UTC"
             git push
           fi
+      - name: Veröffentlichen anstoßen, wenn der Abruf von einer anderen Action gestartet wurde
+        if: github.actor == 'github-actions[bot]'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/${{ github.repository }}/actions/workflows/veroeffentlichen.yml/dispatches" -f ref=main
