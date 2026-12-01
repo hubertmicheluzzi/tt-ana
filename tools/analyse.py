@@ -168,11 +168,11 @@ def spielstaerke_text(konf, daten, saison):
     for n in pool:
         w = werte.get(n)
         if w is None:
-            z.append(f'  {n}: kein {art}-Wert in der Liste' + (' (Einstufung durch den Verband)' if art == 'RC' else ''))
+            z.append(f'  {n}: kein {art}-Wert (hatte zu Saisonbeginn noch keine Spiele), für die Grenze nicht relevant')
             continue
         frei = None if not g['einzel'] else g['einzel'] - w
         lage = '' if frei is None else ' -> NICHT einsetzbar (über der Einzelgrenze)' if frei < 0 else f', {frei} unter der Grenze' + (' (knapp)' if frei < 50 * (1 if art == 'RC' else 20) else '')
-        z.append(f'  {n}: {w}{" (Wert mit Vorbehalt)" if n in st.get("vorbehalt", []) else ""}{lage}')
+        z.append(f'  {n}: {w}{lage}')
     if g['summe3']:
         ok = [n for n in pool if n in werte and (not g['einzel'] or werte[n] <= g['einzel'])]
         kombis = sorted(combinations(ok, 3), key=lambda c: -sum(werte[n] for n in c))

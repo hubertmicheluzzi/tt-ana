@@ -2,7 +2,7 @@
  "format": "tt-ana-spielstaerke/1",
  "saison": "2026/27",
  "stichtag": "2026-07-01",
- "hinweis": "Nur Rufnamen wie in den Spieldaten. Quellen: WTTV RC-Rangliste per 1.7.2026, VÖB CRS-Liste 2026/27 (Stand 01.12.2026). vorbehalt = in der VÖB-Liste mit *) markiert. Cup-Daten (XTTV) verwenden Vornamen: Lukas = Luke, Hubert = HM, Johannes = Joh. I.",
+ "hinweis": "Nur Rufnamen wie in den Spieldaten. Quellen: WTTV RC-Rangliste per 1.7.2026, VÖB CRS-Liste 2026/27 (Stand 01.12.2026). Cup-Daten (XTTV) verwenden Vornamen: Lukas = Luke, Hubert = HM, Johannes = Joh. I. Wer zum Stichtag noch nie gespielt hat, hat keinen RC-Wert (ratingscentral.com) und ist für die Grenze nicht relevant. HM = Hubert.",
  "rc": {
   "Richi": 1312,
   "Bary": 1302,
@@ -48,8 +48,5 @@
   "Thierry": 7000,
   "Thom": 7000,
   "Cyril": 6858
- },
- "vorbehalt": [
-  "Georg"
- ]
+ }
 }
