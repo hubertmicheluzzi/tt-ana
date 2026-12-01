@@ -2,7 +2,7 @@ name: XTTV-Daten abrufen (Cup C, UGÄN1)
 
 on:
   schedule:
-    - cron: "23 5,17 * * *"   # zweimal täglich, 6:23 und 18:23 Uhr Wiener Winterzeit (GitHub startet oft später)
+    - cron: "23 5,17 * * *"   # zweimal täglich, 6:23 und 18:23 Uhr Wiener Winterzeit (GitHub startet oft später) 
   workflow_dispatch: {}       # Knopf "Run workflow"
 
 permissions:
