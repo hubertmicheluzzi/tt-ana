@@ -1,6 +1,6 @@
 {
  "format": "tt-ana/1",
- "stand": "2026-11-30T13:20:09Z",
+ "stand": "2026-12-01T16:32:44Z",
  "quelle": "xttv-api",
  "saison": "2026/27",
  "bewerb": "ugaen1",
@@ -17225,5 +17225,6 @@
    "partien": []
   }
  ],
- "tabellen": []
+ "tabellen": [],
+ "leser": 2
 }

@@ -1,6 +1,6 @@
 {
  "format": "tt-ana/1",
- "stand": "2026-12-01T16:10:02Z",
+ "stand": "2026-12-01T16:35:15Z",
  "quelle": "xttv-api",
  "saison": "2026/27",
  "bewerb": "wcupe",
@@ -281,20 +281,6 @@
    "punkteGast": 3,
    "aufstellungHeim": [
     {
-     "name": "Michael",
-     "xttvId": null
-    },
-    {
-     "name": "Patrick",
-     "xttvId": null
-    },
-    {
-     "name": "Albert",
-     "xttvId": null
-    }
-   ],
-   "aufstellungGast": [
-    {
      "name": "Christopher",
      "xttvId": null
     },
@@ -304,6 +290,20 @@
     },
     {
      "name": "Honglei",
+     "xttvId": null
+    }
+   ],
+   "aufstellungGast": [
+    {
+     "name": "Michael",
+     "xttvId": null
+    },
+    {
+     "name": "Patrick",
+     "xttvId": null
+    },
+    {
+     "name": "Albert",
      "xttvId": null
     }
    ],
@@ -484,20 +484,6 @@
    "punkteGast": 0,
    "aufstellungHeim": [
     {
-     "name": "Lukas",
-     "xttvId": null
-    },
-    {
-     "name": "Tomislav",
-     "xttvId": null
-    },
-    {
-     "name": "Leon",
-     "xttvId": null
-    }
-   ],
-   "aufstellungGast": [
-    {
      "name": "Michael",
      "xttvId": null
     },
@@ -507,6 +493,20 @@
     },
     {
      "name": "Erik",
+     "xttvId": null
+    }
+   ],
+   "aufstellungGast": [
+    {
+     "name": "Lukas",
+     "xttvId": null
+    },
+    {
+     "name": "Tomislav",
+     "xttvId": null
+    },
+    {
+     "name": "Leon",
      "xttvId": null
     }
    ],
@@ -754,20 +754,6 @@
    "punkteGast": 4,
    "aufstellungHeim": [
     {
-     "name": "David",
-     "xttvId": null
-    },
-    {
-     "name": "Antoni",
-     "xttvId": null
-    },
-    {
-     "name": "Tobias",
-     "xttvId": null
-    }
-   ],
-   "aufstellungGast": [
-    {
      "name": "Anton",
      "xttvId": null
     },
@@ -777,6 +763,20 @@
     },
     {
      "name": "Franz",
+     "xttvId": null
+    }
+   ],
+   "aufstellungGast": [
+    {
+     "name": "David",
+     "xttvId": null
+    },
+    {
+     "name": "Antoni",
+     "xttvId": null
+    },
+    {
+     "name": "Tobias",
      "xttvId": null
     }
    ],
@@ -1394,20 +1394,6 @@
    "punkteGast": 0,
    "aufstellungHeim": [
     {
-     "name": "Lukas",
-     "xttvId": null
-    },
-    {
-     "name": "Leon",
-     "xttvId": null
-    },
-    {
-     "name": "?",
-     "xttvId": null
-    }
-   ],
-   "aufstellungGast": [
-    {
      "name": "Peter",
      "xttvId": null
     },
@@ -1417,6 +1403,16 @@
     },
     {
      "name": "Leopold",
+     "xttvId": null
+    }
+   ],
+   "aufstellungGast": [
+    {
+     "name": "Lukas",
+     "xttvId": null
+    },
+    {
+     "name": "Leon",
      "xttvId": null
     }
    ],
@@ -1460,54 +1456,6 @@
      "saetzeDetail": null,
      "sieger": "heim",
      "ersatz": null
-    },
-    {
-     "nr": "3",
-     "art": "Einzel",
-     "heim": [
-      {
-       "name": "Leopold",
-       "xttvId": null
-      }
-     ],
-     "gast": [
-      {
-       "name": "?",
-       "xttvId": null
-      }
-     ],
-     "saetze": "3:0",
-     "saetzeDetail": null,
-     "sieger": "heim",
-     "ersatz": null
-    },
-    {
-     "nr": "4",
-     "art": "Doppel",
-     "heim": [
-      {
-       "name": "Jürgen",
-       "xttvId": null
-      },
-      {
-       "name": "Leopold",
-       "xttvId": null
-      }
-     ],
-     "gast": [
-      {
-       "name": "?",
-       "xttvId": null
-      },
-      {
-       "name": "?",
-       "xttvId": null
-      }
-     ],
-     "saetze": "3:0",
-     "saetzeDetail": null,
-     "sieger": "heim",
-     "ersatz": null
     }
    ]
   },
@@ -1529,20 +1477,6 @@
    "punkteGast": 4,
    "aufstellungHeim": [
     {
-     "name": "Filip",
-     "xttvId": null
-    },
-    {
-     "name": "Patrick",
-     "xttvId": null
-    },
-    {
-     "name": "Oleksandr",
-     "xttvId": null
-    }
-   ],
-   "aufstellungGast": [
-    {
      "name": "Rainer-Dieter",
      "xttvId": null
     },
@@ -1552,6 +1486,20 @@
     },
     {
      "name": "Andreas",
+     "xttvId": null
+    }
+   ],
+   "aufstellungGast": [
+    {
+     "name": "Filip",
+     "xttvId": null
+    },
+    {
+     "name": "Patrick",
+     "xttvId": null
+    },
+    {
+     "name": "Oleksandr",
      "xttvId": null
     }
    ],
@@ -1664,20 +1612,6 @@
    "punkteGast": 2,
    "aufstellungHeim": [
     {
-     "name": "Nenad",
-     "xttvId": null
-    },
-    {
-     "name": "Christine",
-     "xttvId": null
-    },
-    {
-     "name": "Eva",
-     "xttvId": null
-    }
-   ],
-   "aufstellungGast": [
-    {
      "name": "Jonas",
      "xttvId": null
     },
@@ -1687,6 +1621,20 @@
     },
     {
      "name": "Fabian",
+     "xttvId": null
+    }
+   ],
+   "aufstellungGast": [
+    {
+     "name": "Nenad",
+     "xttvId": null
+    },
+    {
+     "name": "Christine",
+     "xttvId": null
+    },
+    {
+     "name": "Eva",
      "xttvId": null
     }
    ],
@@ -2332,20 +2280,6 @@
    "punkteGast": 2,
    "aufstellungHeim": [
     {
-     "name": "Patrick",
-     "xttvId": null
-    },
-    {
-     "name": "Albert",
-     "xttvId": null
-    },
-    {
-     "name": "Manfred",
-     "xttvId": null
-    }
-   ],
-   "aufstellungGast": [
-    {
      "name": "Thomas",
      "xttvId": null
     },
@@ -2355,6 +2289,20 @@
     },
     {
      "name": "Johann",
+     "xttvId": null
+    }
+   ],
+   "aufstellungGast": [
+    {
+     "name": "Patrick",
+     "xttvId": null
+    },
+    {
+     "name": "Albert",
+     "xttvId": null
+    },
+    {
+     "name": "Manfred",
      "xttvId": null
     }
    ],
@@ -3035,5 +2983,6 @@
    "partien": []
   }
  ],
- "tabellen": []
+ "tabellen": [],
+ "leser": 2
 }

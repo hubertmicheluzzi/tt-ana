@@ -1,6 +1,6 @@
 {
  "format": "tt-ana/1",
- "stand": "2026-12-01T16:10:12Z",
+ "stand": "2026-12-01T16:35:23Z",
  "quelle": "xttv-api",
  "saison": "2026/27",
  "bewerb": "wcupsenb",
@@ -82,19 +82,11 @@
     {
      "name": "Andrea",
      "xttvId": null
-    },
-    {
-     "name": "Andrea",
-     "xttvId": null
     }
    ],
    "aufstellungGast": [
     {
      "name": "Hubert",
-     "xttvId": null
-    },
-    {
-     "name": "Cyril",
      "xttvId": null
     },
     {
@@ -237,10 +229,6 @@
     {
      "name": "Werner",
      "xttvId": null
-    },
-    {
-     "name": "Werner",
-     "xttvId": null
     }
    ],
    "aufstellungGast": [
@@ -250,10 +238,6 @@
     },
     {
      "name": "Anton",
-     "xttvId": null
-    },
-    {
-     "name": "Franz",
      "xttvId": null
     }
    ],
@@ -386,29 +370,21 @@
    "punkteGast": 4,
    "aufstellungHeim": [
     {
-     "name": "Robert",
-     "xttvId": null
-    },
-    {
-     "name": "Pia",
-     "xttvId": null
-    },
-    {
-     "name": "Robert",
-     "xttvId": null
-    }
-   ],
-   "aufstellungGast": [
-    {
      "name": "Michael",
      "xttvId": null
     },
     {
      "name": "Andrea",
      "xttvId": null
+    }
+   ],
+   "aufstellungGast": [
+    {
+     "name": "Robert",
+     "xttvId": null
     },
     {
-     "name": "Andrea",
+     "name": "Pia",
      "xttvId": null
     }
    ],
@@ -541,29 +517,21 @@
    "punkteGast": 5,
    "aufstellungHeim": [
     {
-     "name": "Thomas",
-     "xttvId": null
-    },
-    {
-     "name": "Eva",
-     "xttvId": null
-    },
-    {
-     "name": "Thomas",
-     "xttvId": null
-    }
-   ],
-   "aufstellungGast": [
-    {
      "name": "Harald",
      "xttvId": null
     },
     {
      "name": "Wolfgang",
      "xttvId": null
+    }
+   ],
+   "aufstellungGast": [
+    {
+     "name": "Thomas",
+     "xttvId": null
     },
     {
-     "name": "Wolfgang",
+     "name": "Eva",
      "xttvId": null
     }
    ],
@@ -696,29 +664,21 @@
    "punkteGast": 3,
    "aufstellungHeim": [
     {
-     "name": "Andreas",
+     "name": "Christian",
      "xttvId": null
     },
     {
-     "name": "Werner",
-     "xttvId": null
-    },
-    {
-     "name": "Andreas",
+     "name": "Christian",
      "xttvId": null
     }
    ],
    "aufstellungGast": [
     {
-     "name": "Christian",
+     "name": "Andreas",
      "xttvId": null
     },
     {
-     "name": "Christian",
-     "xttvId": null
-    },
-    {
-     "name": "Christian",
+     "name": "Werner",
      "xttvId": null
     }
    ],
@@ -851,29 +811,21 @@
    "punkteGast": 0,
    "aufstellungHeim": [
     {
-     "name": "Gerald",
-     "xttvId": null
-    },
-    {
-     "name": "Michael",
-     "xttvId": null
-    },
-    {
-     "name": "Gerald",
-     "xttvId": null
-    }
-   ],
-   "aufstellungGast": [
-    {
      "name": "Heinz",
      "xttvId": null
     },
     {
      "name": "Thomas",
      "xttvId": null
+    }
+   ],
+   "aufstellungGast": [
+    {
+     "name": "Gerald",
+     "xttvId": null
     },
     {
-     "name": "Heinz",
+     "name": "Michael",
      "xttvId": null
     }
    ],
@@ -1012,10 +964,6 @@
     {
      "name": "Andreas",
      "xttvId": null
-    },
-    {
-     "name": "Andreas",
-     "xttvId": null
     }
    ],
    "aufstellungGast": [
@@ -1025,10 +973,6 @@
     },
     {
      "name": "Anton",
-     "xttvId": null
-    },
-    {
-     "name": "Franz",
      "xttvId": null
     }
    ],
@@ -1161,29 +1105,21 @@
    "punkteGast": 2,
    "aufstellungHeim": [
     {
-     "name": "Cyril",
+     "name": "Christian",
      "xttvId": null
     },
     {
-     "name": "Hubert",
-     "xttvId": null
-    },
-    {
-     "name": "Hubert",
+     "name": "Christian",
      "xttvId": null
     }
    ],
    "aufstellungGast": [
     {
-     "name": "Christian",
+     "name": "Cyril",
      "xttvId": null
     },
     {
-     "name": "Christian",
-     "xttvId": null
-    },
-    {
-     "name": "Christian",
+     "name": "Hubert",
      "xttvId": null
     }
    ],
@@ -1379,5 +1315,6 @@
    "partien": []
   }
  ],
- "tabellen": []
+ "tabellen": [],
+ "leser": 2
 }
