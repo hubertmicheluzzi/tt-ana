@@ -129,7 +129,7 @@ SEITE = '''<!DOCTYPE html>
 *{box-sizing:border-box} body{font-family:'Segoe UI',Arial,sans-serif;background:var(--bg);color:var(--text);font-size:14px;margin:0;padding:16px}
 main{max-width:1040px;margin:0 auto} h1{font-size:20px;color:var(--hell);margin:0 0 2px} .unter{font-size:12px;color:var(--dim);margin:0 0 12px} .unter a{color:inherit}
 .kopf{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin-bottom:12px}
-.team{padding:3px 0;font-size:14px} .kz{display:inline-block;width:58px;font-weight:700} .liga{display:inline-block;min-width:240px;color:var(--dim);font-size:12px;letter-spacing:.04em;text-transform:uppercase}
+.team{padding:3px 0;font-size:14px} .kz{display:inline-block;min-width:96px;white-space:nowrap;margin-right:6px;font-weight:700} .liga{display:inline-block;min-width:240px;color:var(--dim);font-size:12px;letter-spacing:.04em;text-transform:uppercase}
 .ers{color:var(--dim)}
 svg{width:100%;height:auto;background:var(--card);border:1px solid var(--line);border-radius:8px}
 .gitter{stroke:#21262d} .null{stroke:#6e7681;stroke-dasharray:4 4} .trenn{stroke:#6e7681;stroke-dasharray:3 5}
