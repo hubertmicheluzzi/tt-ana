@@ -1,0 +1,40 @@
+import json, os, sys, unittest
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, 'tools'))
+import konfig_anlegen
+from xttv_abruf import Quelle
+
+
+def eingabe(saison):
+    k = json.load(open(os.path.join(ROOT, 'konfiguration', '2026-27.json'), encoding='utf-8'))
+    art = {('wttv', 'meisterschaft'): 'wttv', ('wttv', 'cup'): 'cup', ('voeb', 'meisterschaft'): 'voeb', ('oettv', 'meisterschaft'): 'oettv'}
+    return {'format': 'tt-ana-setup/1', 'saison': saison, 'mannschaften': [
+        {'name': b['label'], 'bereich': art[(b['verband'], b['typ'])], 'liga': b['liga'], 'verein': b['verein'], 'kuerzel': b['fokus'],
+         'leagueId': b['leagueId'], 'teamId': b['teamId'], 'einzel': (b.get('grenzen') or {}).get('einzel'),
+         'summe3': (b.get('grenzen') or {}).get('summe3'), 'datenweg': b['datenweg']} for b in k['bewerbe']]}, k
+
+
+class TestKonfig(unittest.TestCase):
+    def test_probelauf_gleich(self):
+        e, alt = eingabe('2026/27')
+        neu, fehler, _ = konfig_anlegen.anlegen(e, Quelle(os.path.join(ROOT, 'tests', 'xml')))
+        self.assertEqual(fehler, [])
+        self.assertTrue(all('gleich wie bisher' in z for z in konfig_anlegen.vergleich(neu, alt)))
+        ug = next(b for b in neu['bewerbe'] if b['label'] == 'UGÄN1')
+        self.assertEqual(ug['playoff']['leagueIds'], [])
+        self.assertEqual(ug['partien'], [str(i) for i in range(1, 11)])
+
+    def test_fehler_und_links(self):
+        e, _ = eingabe('2027/28')
+        e['mannschaften'][4]['kuerzel'] = 'DOEB9'
+        e['mannschaften'].append({'name': 'W3', 'bereich': 'wttv', 'liga': 'Gruppe III', 'kuerzel': 'DOEB8',
+                                  'links': 'https://oettv.xttv.at/ed/index.php?lid=9001'})
+        neu, fehler, hinweise = konfig_anlegen.anlegen(e, Quelle(os.path.join(ROOT, 'tests', 'xml')))
+        self.assertTrue(any('DOEB9' in f for f in fehler))
+        w3 = neu['bewerbe'][-1]
+        self.assertEqual((w3['id'], w3['leagueId'], w3['datenweg']), ('w3', 9001, 'action'))
+
+
+if __name__ == '__main__':
+    unittest.main()

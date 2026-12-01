@@ -19,7 +19,7 @@ from datetime import date
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from ttana_format import lade_konfiguration, pruefe
-import steuerseite, cup_baum, archiv_seite, verlauf_seite, regeln_seite
+import steuerseite, cup_baum, archiv_seite, verlauf_seite, regeln_seite, konfig_seite
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 WTAG = ['Mo.', 'Di.', 'Mi.', 'Do.', 'Fr.', 'Sa.', 'So.']
@@ -572,6 +572,7 @@ def main():
         dateien['archiv.html'] = archiv_seite.bauen(archive, k_saison, bewerbe, farben, ziel)
         dateien['verlauf.html'] = verlauf_seite.bauen(alle, bewerbe, k_saison)
         dateien['regeln.html'] = regeln_seite.bauen(bewerbe, k_saison)
+        dateien['konfiguration.html'] = konfig_seite.bauen(bewerbe, k_saison)
     for name, inhalt in dateien.items():
         pfad = os.path.join(ziel, name)
         if not os.path.exists(pfad) or open(pfad, encoding='utf-8').read() != inhalt:

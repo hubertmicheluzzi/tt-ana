@@ -1,0 +1,65 @@
+name: Konfiguration anlegen
+
+# Läuft, wenn auf GitHub ein Issue "TT-Ana Konfiguration ..." angelegt wird (von seiten/konfiguration.html, Knopf "Bestätigen").
+# Nur Issues des Repo-Besitzers werden verarbeitet. Prüft die Eingaben (auch gegen XTTV), legt die Saison an
+# und schreibt das Ergebnis als Kommentar ins Issue. Eine laufende Saison wird nie überschrieben (nur Probelauf/Entwurf).
+
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: abruf
+  cancel-in-progress: false
+
+jobs:
+  anlegen:
+    if: startsWith(github.event.issue.title, 'TT-Ana Konfiguration') && github.event.issue.user.login == github.repository_owner
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Eingabe aus dem Issue lesen
+        env:
+          INHALT: ${{ github.event.issue.body }}
+        run: |
+          python3 - <<'PY'
+          import json, os, re, sys
+          m = re.search(r"```json\s*(\{.*\})\s*```", os.environ.get("INHALT", ""), re.S)
+          if not m:
+              open("bericht.md", "w").write("FEHLER: kein JSON-Block im Issue gefunden.\n"); sys.exit(0)
+          json.dump(json.loads(m.group(1)), open("eingabe.json", "w"), ensure_ascii=False)
+          PY
+      - name: Prüfen und anlegen
+        id: anlegen
+        env:
+          WTTV_API_KEY: ${{ secrets.WTTV_API_KEY }}
+        run: |
+          if [ -f eingabe.json ]; then
+            python3 tools/konfig_anlegen.py eingabe.json --ausfuehren --bericht bericht.md && echo "ok=1" >> "$GITHUB_OUTPUT" || echo "ok=0" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Speichern
+        if: steps.anlegen.outputs.ok == '1'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add konfiguration
+          if ! git diff --cached --quiet; then
+            git commit -m "Konfiguration aus Issue #${{ github.event.issue.number }}"
+            git pull --rebase
+            git push
+          fi
+      - name: Ergebnis ins Issue schreiben
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NR: ${{ github.event.issue.number }}
+          OK: ${{ steps.anlegen.outputs.ok }}
+        run: |
+          [ -f bericht.md ] || echo "FEHLER: Ablauf abgebrochen, Details im Protokoll der Action." > bericht.md
+          { echo '```'; cat bericht.md; echo '```'; } > kommentar.md
+          gh api "repos/${{ github.repository }}/issues/$NR/comments" -F body=@kommentar.md > /dev/null
+          if [ "$OK" = "1" ]; then gh api -X PATCH "repos/${{ github.repository }}/issues/$NR" -f state=closed > /dev/null; fi
