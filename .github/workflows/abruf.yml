@@ -54,6 +54,7 @@ jobs:
             echo "Keine neuen Daten."
           else
             git commit -m "Daten aktualisiert $(date -u +'%Y-%m-%d %H:%M') UTC"
+            git pull -q --rebase -X theirs origin main   # falls inzwischen eine Analyse gespeichert wurde
             git push
           fi
       - name: Veröffentlichen anstoßen, wenn der Abruf von einer anderen Action gestartet wurde

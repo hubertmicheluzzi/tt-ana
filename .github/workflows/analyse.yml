@@ -21,15 +21,16 @@ on:
 permissions:
   contents: write
 
-concurrency:
-  group: abruf          # nicht gleichzeitig mit dem Datenabruf, beide schreiben ins Repo
-  cancel-in-progress: false
+# Keine gemeinsame Warteschlange: GitHub behält je Gruppe nur einen wartenden Lauf und bricht
+# ältere ab. Mehrere Analysen dürfen gleichzeitig laufen, das Speichern unten verträgt das.
 
 jobs:
   analyse:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
+        with:
+          ref: main            # neuester Stand, nicht der beim Start
       - name: Claude-Schnittstelle installieren
         run: python3 -m pip install --quiet anthropic==2.15.0
       - name: Analyse schreiben
@@ -40,13 +41,23 @@ jobs:
         run: |
           M="$WAHL"; [ "$M" = "andere" ] && M="$ANDERE"
           python3 tools/analyse.py "$M" --ausfuehren
-      - name: Steuerseite und LIVE-Seiten mit Link auf die Analyse
-        run: python3 tools/gen_live.py --ausfuehren
-      - name: Speichern
+      - name: Speichern (bei gleichzeitigen Läufen neu aufsetzen und nochmals versuchen)
+        env:
+          WAHL: ${{ inputs.mannschaft }}
+          ANDERE: ${{ inputs.andere }}
         run: |
+          M="$WAHL"; [ "$M" = "andere" ] && M="$ANDERE"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add seiten
-          git commit -m "Claude-Analyse $(date -u +'%Y-%m-%d %H:%M') UTC"
-          git pull --rebase
-          git push
+          cp "seiten/analyse_$M.html" "$RUNNER_TEMP/analyse.html"
+          for i in 1 2 3 4 5; do
+            git fetch -q origin main
+            git reset -q --hard origin/main
+            cp "$RUNNER_TEMP/analyse.html" "seiten/analyse_$M.html"
+            python3 tools/gen_live.py --ausfuehren > /dev/null
+            git add seiten
+            git commit -q -m "Claude-Analyse $M $(date -u +'%Y-%m-%d %H:%M') UTC" || { echo "nichts zu speichern"; exit 0; }
+            git push -q origin HEAD:main && { echo "gespeichert"; exit 0; }
+            echo "Push abgelehnt, neuer Versuch $i"; sleep $((i * 5))
+          done
+          exit 1
