@@ -1,6 +1,6 @@
 {
  "format": "tt-ana/1",
- "stand": "2026-12-01T16:35:15Z",
+ "stand": "2026-12-02T14:31:31Z",
  "quelle": "xttv-api",
  "saison": "2026/27",
  "bewerb": "wcupe",
@@ -2911,6 +2911,161 @@
    "datumGenau": true,
    "heim": "TT141",
    "gast": "HAK1",
+   "platztausch": false,
+   "status": "gespielt",
+   "verschobenVon": null,
+   "kampflos": null,
+   "bestaetigt": false,
+   "punkteHeim": 4,
+   "punkteGast": 1,
+   "aufstellungHeim": [
+    {
+     "name": "Bernhard",
+     "xttvId": null
+    },
+    {
+     "name": "Kurt",
+     "xttvId": null
+    },
+    {
+     "name": "Philipp",
+     "xttvId": null
+    }
+   ],
+   "aufstellungGast": [
+    {
+     "name": "Claudia",
+     "xttvId": null
+    },
+    {
+     "name": "Jürgen",
+     "xttvId": null
+    },
+    {
+     "name": "Peter",
+     "xttvId": null
+    }
+   ],
+   "partien": [
+    {
+     "nr": "1",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Bernhard",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Claudia",
+       "xttvId": null
+      }
+     ],
+     "saetze": "3:2",
+     "saetzeDetail": null,
+     "sieger": "heim",
+     "ersatz": null
+    },
+    {
+     "nr": "2",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Kurt",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Jürgen",
+       "xttvId": null
+      }
+     ],
+     "saetze": "1:3",
+     "saetzeDetail": null,
+     "sieger": "gast",
+     "ersatz": null
+    },
+    {
+     "nr": "3",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Philipp",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Peter",
+       "xttvId": null
+      }
+     ],
+     "saetze": "3:0",
+     "saetzeDetail": null,
+     "sieger": "heim",
+     "ersatz": null
+    },
+    {
+     "nr": "4",
+     "art": "Doppel",
+     "heim": [
+      {
+       "name": "Bernhard",
+       "xttvId": null
+      },
+      {
+       "name": "Philipp",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Peter",
+       "xttvId": null
+      },
+      {
+       "name": "Jürgen",
+       "xttvId": null
+      }
+     ],
+     "saetze": "3:1",
+     "saetzeDetail": null,
+     "sieger": "heim",
+     "ersatz": null
+    },
+    {
+     "nr": "5",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Bernhard",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Jürgen",
+       "xttvId": null
+      }
+     ],
+     "saetze": "3:2",
+     "saetzeDetail": null,
+     "sieger": "heim",
+     "ersatz": null
+    }
+   ]
+  },
+  {
+   "id": 455562,
+   "durchgang": 1,
+   "runde": 4,
+   "datum": "2026-12-15",
+   "zeit": "19:00",
+   "datumGenau": true,
+   "heim": "TT141",
+   "gast": "DOEB1",
    "platztausch": false,
    "status": "geplant",
    "verschobenVon": null,
