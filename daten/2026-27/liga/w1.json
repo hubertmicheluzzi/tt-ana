@@ -378,9 +378,9 @@
    "datum": "2026-12-02",
    "heim": "SSH2",
    "gast": "OLYM4",
-   "status": "geplant",
-   "punkteHeim": null,
-   "punkteGast": null
+   "status": "gespielt",
+   "punkteHeim": 5,
+   "punkteGast": 5
   },
   {
    "durchgang": 1,

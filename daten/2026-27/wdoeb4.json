@@ -1,6 +1,6 @@
 {
  "format": "tt-ana/1",
- "stand": "2026-12-01T16:34:21Z",
+ "stand": "2026-12-03T18:56:21Z",
  "quelle": "xttv-api",
  "saison": "2026/27",
  "bewerb": "wdoeb4",
@@ -5711,7 +5711,7 @@
    "id": 457083,
    "durchgang": 1,
    "runde": 7,
-   "datum": "2026-12-11",
+   "datum": "2026-12-16",
    "zeit": "19:00",
    "datumGenau": true,
    "heim": "SOX1",
@@ -5737,15 +5737,250 @@
    "heim": "NFS9",
    "gast": "KAI2",
    "platztausch": false,
-   "status": "geplant",
+   "status": "gespielt",
    "verschobenVon": null,
    "kampflos": null,
    "bestaetigt": false,
-   "punkteHeim": null,
-   "punkteGast": null,
-   "aufstellungHeim": [],
-   "aufstellungGast": [],
-   "partien": []
+   "punkteHeim": 4,
+   "punkteGast": 6,
+   "aufstellungHeim": [
+    {
+     "name": "Gerald",
+     "xttvId": null
+    },
+    {
+     "name": "Jürgen",
+     "xttvId": null
+    },
+    {
+     "name": "Walter",
+     "xttvId": null
+    }
+   ],
+   "aufstellungGast": [
+    {
+     "name": "Grazyna",
+     "xttvId": null
+    },
+    {
+     "name": "Piotr",
+     "xttvId": null
+    },
+    {
+     "name": "Wojciech",
+     "xttvId": null
+    }
+   ],
+   "partien": [
+    {
+     "nr": "I",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Gerald",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Grazyna",
+       "xttvId": null
+      }
+     ],
+     "saetze": "0:3",
+     "saetzeDetail": null,
+     "sieger": "gast",
+     "ersatz": null
+    },
+    {
+     "nr": "II",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Jürgen",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Piotr",
+       "xttvId": null
+      }
+     ],
+     "saetze": "1:3",
+     "saetzeDetail": null,
+     "sieger": "gast",
+     "ersatz": null
+    },
+    {
+     "nr": "III",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Walter",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Wojciech",
+       "xttvId": null
+      }
+     ],
+     "saetze": "3:1",
+     "saetzeDetail": null,
+     "sieger": "heim",
+     "ersatz": null
+    },
+    {
+     "nr": "IIIA",
+     "art": "Doppel",
+     "heim": [
+      {
+       "name": "Jürgen",
+       "xttvId": null
+      },
+      {
+       "name": "Walter",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Piotr",
+       "xttvId": null
+      },
+      {
+       "name": "Wojciech",
+       "xttvId": null
+      }
+     ],
+     "saetze": "1:3",
+     "saetzeDetail": null,
+     "sieger": "gast",
+     "ersatz": null
+    },
+    {
+     "nr": "IV",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Jürgen",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Grazyna",
+       "xttvId": null
+      }
+     ],
+     "saetze": "3:1",
+     "saetzeDetail": null,
+     "sieger": "heim",
+     "ersatz": null
+    },
+    {
+     "nr": "V",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Gerald",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Wojciech",
+       "xttvId": null
+      }
+     ],
+     "saetze": "2:3",
+     "saetzeDetail": null,
+     "sieger": "gast",
+     "ersatz": null
+    },
+    {
+     "nr": "VI",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Walter",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Piotr",
+       "xttvId": null
+      }
+     ],
+     "saetze": "3:0",
+     "saetzeDetail": null,
+     "sieger": "heim",
+     "ersatz": null
+    },
+    {
+     "nr": "VII",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Jürgen",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Wojciech",
+       "xttvId": null
+      }
+     ],
+     "saetze": "0:3",
+     "saetzeDetail": null,
+     "sieger": "gast",
+     "ersatz": null
+    },
+    {
+     "nr": "VIII",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Walter",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Grazyna",
+       "xttvId": null
+      }
+     ],
+     "saetze": "3:0",
+     "saetzeDetail": null,
+     "sieger": "heim",
+     "ersatz": null
+    },
+    {
+     "nr": "IX",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Gerald",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Piotr",
+       "xttvId": null
+      }
+     ],
+     "saetze": "0:3",
+     "saetzeDetail": null,
+     "sieger": "gast",
+     "ersatz": null
+    }
+   ]
   },
   {
    "id": 457090,

@@ -1,6 +1,6 @@
 {
  "format": "tt-ana/1",
- "stand": "2026-11-29T15:47:02Z",
+ "stand": "2026-12-03T13:17:03Z",
  "quelle": "macmini-nextcloud",
  "saison": "2026/27",
  "bewerb": "w1",
@@ -2078,16 +2078,16 @@
    "datum": "2026-12-02",
    "heim": "SSH2",
    "gast": "OLYM4",
-   "status": "geplant",
-   "punkteHeim": null,
-   "punkteGast": null,
+   "status": "gespielt",
+   "punkteHeim": 5,
+   "punkteGast": 5,
    "id": null,
    "zeit": null,
    "datumGenau": true,
    "platztausch": false,
    "verschobenVon": null,
    "kampflos": null,
-   "bestaetigt": false,
+   "bestaetigt": true,
    "aufstellungHeim": [],
    "aufstellungGast": [],
    "partien": []
@@ -3137,7 +3137,7 @@
   {
    "durchgang": 1,
    "nachRunde": 7,
-   "datum": "2026-12-01",
+   "datum": "2026-12-03",
    "quelle": "berechnet",
    "zeilen": [
     {
@@ -3172,6 +3172,16 @@
     },
     {
      "platz": 4,
+     "mannschaft": "SSH2",
+     "spiele": 8,
+     "siege": 3,
+     "unentschieden": 2,
+     "niederlagen": 3,
+     "einzel": "36:35",
+     "punkte": 8
+    },
+    {
+     "platz": 5,
      "mannschaft": "LSV6",
      "spiele": 7,
      "siege": 3,
@@ -3179,16 +3189,6 @@
      "niederlagen": 2,
      "einzel": "34:33",
      "punkte": 8
-    },
-    {
-     "platz": 5,
-     "mannschaft": "SSH2",
-     "spiele": 7,
-     "siege": 3,
-     "unentschieden": 1,
-     "niederlagen": 3,
-     "einzel": "31:30",
-     "punkte": 7
     },
     {
      "platz": 6,
@@ -3233,12 +3233,12 @@
     {
      "platz": 10,
      "mannschaft": "OLYM4",
-     "spiele": 7,
+     "spiele": 8,
      "siege": 0,
-     "unentschieden": 0,
+     "unentschieden": 1,
      "niederlagen": 7,
-     "einzel": "18:43",
-     "punkte": 0
+     "einzel": "23:48",
+     "punkte": 1
     }
    ]
   }
