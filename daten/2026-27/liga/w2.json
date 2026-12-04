@@ -288,9 +288,9 @@
    "datum": "2026-12-01",
    "heim": "GEB2",
    "gast": "SKFL21",
-   "status": "geplant",
-   "punkteHeim": null,
-   "punkteGast": null
+   "status": "gespielt",
+   "punkteHeim": 2,
+   "punkteGast": 6
   },
   {
    "durchgang": 1,
@@ -298,9 +298,9 @@
    "datum": "2026-12-03",
    "heim": "SGPF13",
    "gast": "TYR1",
-   "status": "geplant",
-   "punkteHeim": null,
-   "punkteGast": null
+   "status": "gespielt",
+   "punkteHeim": 5,
+   "punkteGast": 5
   },
   {
    "durchgang": 1,
@@ -318,16 +318,6 @@
    "datum": "2026-12-04",
    "heim": "OLYM9",
    "gast": "NFS14",
-   "status": "geplant",
-   "punkteHeim": null,
-   "punkteGast": null
-  },
-  {
-   "durchgang": 1,
-   "runde": 9,
-   "datum": "2026-12-08",
-   "heim": "SKFL21",
-   "gast": "OLYM9",
    "status": "geplant",
    "punkteHeim": null,
    "punkteGast": null
@@ -358,6 +348,16 @@
    "datum": "2026-12-11",
    "heim": "NFS14",
    "gast": "SGPF13",
+   "status": "geplant",
+   "punkteHeim": null,
+   "punkteGast": null
+  },
+  {
+   "durchgang": 1,
+   "runde": 9,
+   "datum": "2026-12-15",
+   "heim": "SKFL21",
+   "gast": "OLYM9",
    "status": "geplant",
    "punkteHeim": null,
    "punkteGast": null

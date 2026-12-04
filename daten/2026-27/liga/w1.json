@@ -388,9 +388,9 @@
    "datum": "2026-12-03",
    "heim": "LSV6",
    "gast": "DOEB3",
-   "status": "geplant",
-   "punkteHeim": null,
-   "punkteGast": null
+   "status": "gespielt",
+   "punkteHeim": 5,
+   "punkteGast": 5
   },
   {
    "durchgang": 1,

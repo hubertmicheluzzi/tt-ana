@@ -1,6 +1,6 @@
 {
  "format": "tt-ana/1",
- "stand": "2026-12-03T13:17:03Z",
+ "stand": "2026-12-04T00:47:02Z",
  "quelle": "macmini-nextcloud",
  "saison": "2026/27",
  "bewerb": "w1",
@@ -2102,15 +2102,237 @@
    "heim": "LSV6",
    "gast": "DOEB3",
    "platztausch": false,
-   "status": "geplant",
+   "status": "gespielt",
    "verschobenVon": null,
    "kampflos": null,
    "bestaetigt": false,
-   "punkteHeim": null,
-   "punkteGast": null,
+   "punkteHeim": 5,
+   "punkteGast": 5,
    "aufstellungHeim": [],
-   "aufstellungGast": [],
-   "partien": []
+   "aufstellungGast": [
+    {
+     "name": "Max",
+     "xttvId": null
+    },
+    {
+     "name": "Bary",
+     "xttvId": null
+    },
+    {
+     "name": "Richi",
+     "xttvId": null
+    }
+   ],
+   "partien": [
+    {
+     "nr": "I",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Alex",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Max",
+       "xttvId": null
+      }
+     ],
+     "saetze": "3:1",
+     "saetzeDetail": null,
+     "sieger": "heim",
+     "ersatz": null
+    },
+    {
+     "nr": "II",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Maren",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Bary",
+       "xttvId": null
+      }
+     ],
+     "saetze": "0:3",
+     "saetzeDetail": null,
+     "sieger": "gast",
+     "ersatz": null
+    },
+    {
+     "nr": "III",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Rick",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Richi",
+       "xttvId": null
+      }
+     ],
+     "saetze": "3:2",
+     "saetzeDetail": null,
+     "sieger": "heim",
+     "ersatz": null
+    },
+    {
+     "nr": "IIIA",
+     "art": "Doppel",
+     "heim": [
+      {
+       "name": "Maren",
+       "xttvId": null
+      },
+      {
+       "name": "Rick",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Max",
+       "xttvId": null
+      },
+      {
+       "name": "Richi",
+       "xttvId": null
+      }
+     ],
+     "saetze": "3:1",
+     "saetzeDetail": null,
+     "sieger": "heim",
+     "ersatz": null
+    },
+    {
+     "nr": "IV",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Alex",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Bary",
+       "xttvId": null
+      }
+     ],
+     "saetze": "0:3",
+     "saetzeDetail": null,
+     "sieger": "gast",
+     "ersatz": null
+    },
+    {
+     "nr": "V",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Rick",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Max",
+       "xttvId": null
+      }
+     ],
+     "saetze": "3:0",
+     "saetzeDetail": null,
+     "sieger": "heim",
+     "ersatz": null
+    },
+    {
+     "nr": "VI",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Maren",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Richi",
+       "xttvId": null
+      }
+     ],
+     "saetze": "3:0",
+     "saetzeDetail": null,
+     "sieger": "heim",
+     "ersatz": null
+    },
+    {
+     "nr": "VII",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Rick",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Bary",
+       "xttvId": null
+      }
+     ],
+     "saetze": "1:3",
+     "saetzeDetail": null,
+     "sieger": "gast",
+     "ersatz": null
+    },
+    {
+     "nr": "VIII",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Alex",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Richi",
+       "xttvId": null
+      }
+     ],
+     "saetze": "2:3",
+     "saetzeDetail": null,
+     "sieger": "gast",
+     "ersatz": null
+    },
+    {
+     "nr": "IX",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Maren",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Max",
+       "xttvId": null
+      }
+     ],
+     "saetze": "1:3",
+     "saetzeDetail": null,
+     "sieger": "gast",
+     "ersatz": null
+    }
+   ]
   },
   {
    "durchgang": 1,
@@ -3199,6 +3421,114 @@
      "niederlagen": 3,
      "einzel": "28:28",
      "punkte": 7
+    },
+    {
+     "platz": 7,
+     "mannschaft": "LENZ4",
+     "spiele": 7,
+     "siege": 3,
+     "unentschieden": 0,
+     "niederlagen": 4,
+     "einzel": "27:35",
+     "punkte": 6
+    },
+    {
+     "platz": 8,
+     "mannschaft": "SGWF10",
+     "spiele": 8,
+     "siege": 2,
+     "unentschieden": 1,
+     "niederlagen": 5,
+     "einzel": "33:41",
+     "punkte": 5
+    },
+    {
+     "platz": 9,
+     "mannschaft": "KONT7",
+     "spiele": 8,
+     "siege": 1,
+     "unentschieden": 1,
+     "niederlagen": 6,
+     "einzel": "25:45",
+     "punkte": 3
+    },
+    {
+     "platz": 10,
+     "mannschaft": "OLYM4",
+     "spiele": 8,
+     "siege": 0,
+     "unentschieden": 1,
+     "niederlagen": 7,
+     "einzel": "23:48",
+     "punkte": 1
+    }
+   ]
+  },
+  {
+   "durchgang": 1,
+   "nachRunde": 8,
+   "datum": "2026-12-04",
+   "quelle": "berechnet",
+   "zeilen": [
+    {
+     "platz": 1,
+     "mannschaft": "NFS7",
+     "spiele": 8,
+     "siege": 6,
+     "unentschieden": 1,
+     "niederlagen": 1,
+     "einzel": "44:23",
+     "punkte": 13
+    },
+    {
+     "platz": 2,
+     "mannschaft": "SGWF8",
+     "spiele": 8,
+     "siege": 6,
+     "unentschieden": 1,
+     "niederlagen": 1,
+     "einzel": "45:27",
+     "punkte": 13
+    },
+    {
+     "platz": 3,
+     "mannschaft": "HAK2",
+     "spiele": 7,
+     "siege": 5,
+     "unentschieden": 2,
+     "niederlagen": 0,
+     "einzel": "41:21",
+     "punkte": 12
+    },
+    {
+     "platz": 4,
+     "mannschaft": "LSV6",
+     "spiele": 8,
+     "siege": 3,
+     "unentschieden": 3,
+     "niederlagen": 2,
+     "einzel": "39:38",
+     "punkte": 9
+    },
+    {
+     "platz": 5,
+     "mannschaft": "SSH2",
+     "spiele": 8,
+     "siege": 3,
+     "unentschieden": 2,
+     "niederlagen": 3,
+     "einzel": "36:35",
+     "punkte": 8
+    },
+    {
+     "platz": 6,
+     "mannschaft": "DOEB3",
+     "spiele": 8,
+     "siege": 3,
+     "unentschieden": 2,
+     "niederlagen": 3,
+     "einzel": "33:33",
+     "punkte": 8
     },
     {
      "platz": 7,
