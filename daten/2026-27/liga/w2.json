@@ -306,21 +306,21 @@
    "durchgang": 1,
    "runde": 8,
    "datum": "2026-12-04",
-   "heim": "DOEB6",
-   "gast": "LSV13",
-   "status": "geplant",
-   "punkteHeim": null,
-   "punkteGast": null
+   "heim": "OLYM9",
+   "gast": "NFS14",
+   "status": "gespielt",
+   "punkteHeim": 1,
+   "punkteGast": 6
   },
   {
    "durchgang": 1,
    "runde": 8,
    "datum": "2026-12-04",
-   "heim": "OLYM9",
-   "gast": "NFS14",
-   "status": "geplant",
-   "punkteHeim": null,
-   "punkteGast": null
+   "heim": "DOEB6",
+   "gast": "LSV13",
+   "status": "gespielt",
+   "punkteHeim": 0,
+   "punkteGast": 7
   },
   {
    "durchgang": 1,
