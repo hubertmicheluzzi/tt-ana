@@ -1,6 +1,6 @@
 {
  "format": "tt-ana/1",
- "stand": "2026-12-04T23:59:02Z",
+ "stand": "2026-12-05T14:33:36Z",
  "quelle": "xttv-api",
  "saison": "2026/27",
  "bewerb": "wdoeb2",
@@ -8533,7 +8533,7 @@
    "status": "gespielt",
    "verschobenVon": null,
    "kampflos": null,
-   "bestaetigt": false,
+   "bestaetigt": true,
    "punkteHeim": 3,
    "punkteGast": 6,
    "aufstellungHeim": [
@@ -8765,15 +8765,190 @@
    "heim": "TT142",
    "gast": "KONT4",
    "platztausch": false,
-   "status": "geplant",
+   "status": "gespielt",
    "verschobenVon": null,
    "kampflos": null,
-   "bestaetigt": false,
-   "punkteHeim": null,
-   "punkteGast": null,
-   "aufstellungHeim": [],
-   "aufstellungGast": [],
-   "partien": []
+   "bestaetigt": true,
+   "punkteHeim": 6,
+   "punkteGast": 1,
+   "aufstellungHeim": [
+    {
+     "name": "Johannes",
+     "xttvId": null
+    },
+    {
+     "name": "Wolfgang",
+     "xttvId": null
+    },
+    {
+     "name": "Michael",
+     "xttvId": null
+    }
+   ],
+   "aufstellungGast": [
+    {
+     "name": "Tibor",
+     "xttvId": null
+    },
+    {
+     "name": "Rita",
+     "xttvId": null
+    },
+    {
+     "name": "Hans-Purbu",
+     "xttvId": null
+    }
+   ],
+   "partien": [
+    {
+     "nr": "I",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Johannes",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Tibor",
+       "xttvId": null
+      }
+     ],
+     "saetze": "3:0",
+     "saetzeDetail": null,
+     "sieger": "heim",
+     "ersatz": null
+    },
+    {
+     "nr": "II",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Wolfgang",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Rita",
+       "xttvId": null
+      }
+     ],
+     "saetze": "3:0",
+     "saetzeDetail": null,
+     "sieger": "heim",
+     "ersatz": null
+    },
+    {
+     "nr": "III",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Michael",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Hans-Purbu",
+       "xttvId": null
+      }
+     ],
+     "saetze": "3:1",
+     "saetzeDetail": null,
+     "sieger": "heim",
+     "ersatz": null
+    },
+    {
+     "nr": "IIIA",
+     "art": "Doppel",
+     "heim": [
+      {
+       "name": "Michael",
+       "xttvId": null
+      },
+      {
+       "name": "Wolfgang",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Hans-Purbu",
+       "xttvId": null
+      },
+      {
+       "name": "Rita",
+       "xttvId": null
+      }
+     ],
+     "saetze": "3:2",
+     "saetzeDetail": null,
+     "sieger": "heim",
+     "ersatz": null
+    },
+    {
+     "nr": "IV",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Wolfgang",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Tibor",
+       "xttvId": null
+      }
+     ],
+     "saetze": "3:0",
+     "saetzeDetail": null,
+     "sieger": "heim",
+     "ersatz": null
+    },
+    {
+     "nr": "V",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Johannes",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Hans-Purbu",
+       "xttvId": null
+      }
+     ],
+     "saetze": "0:3",
+     "saetzeDetail": null,
+     "sieger": "gast",
+     "ersatz": null
+    },
+    {
+     "nr": "VI",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Michael",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Rita",
+       "xttvId": null
+      }
+     ],
+     "saetze": "3:1",
+     "saetzeDetail": null,
+     "sieger": "heim",
+     "ersatz": null
+    }
+   ]
   },
   {
    "id": 456283,
