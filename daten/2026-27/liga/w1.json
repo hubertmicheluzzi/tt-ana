@@ -406,16 +406,6 @@
    "durchgang": 1,
    "runde": 9,
    "datum": "2026-12-11",
-   "heim": "DOEB3",
-   "gast": "HAK2",
-   "status": "geplant",
-   "punkteHeim": null,
-   "punkteGast": null
-  },
-  {
-   "durchgang": 1,
-   "runde": 9,
-   "datum": "2026-12-11",
    "heim": "NFS7",
    "gast": "LSV6",
    "status": "geplant",
@@ -448,6 +438,16 @@
    "datum": "2026-12-11",
    "heim": "LENZ4",
    "gast": "SSH2",
+   "status": "geplant",
+   "punkteHeim": null,
+   "punkteGast": null
+  },
+  {
+   "durchgang": 1,
+   "runde": 9,
+   "datum": "2026-12-18",
+   "heim": "DOEB3",
+   "gast": "HAK2",
    "status": "geplant",
    "punkteHeim": null,
    "punkteGast": null

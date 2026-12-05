@@ -1,6 +1,6 @@
 {
  "format": "tt-ana/1",
- "stand": "2026-12-04T22:47:02Z",
+ "stand": "2026-12-05T20:47:02Z",
  "quelle": "macmini-nextcloud",
  "saison": "2026/27",
  "bewerb": "w1",
@@ -1527,15 +1527,15 @@
    "aufstellungHeim": [],
    "aufstellungGast": [
     {
+     "name": "Richi",
+     "xttvId": null
+    },
+    {
      "name": "Max",
      "xttvId": null
     },
     {
      "name": "Bary",
-     "xttvId": null
-    },
-    {
-     "name": "Richi",
      "xttvId": null
     }
    ],
@@ -2111,15 +2111,15 @@
    "aufstellungHeim": [],
    "aufstellungGast": [
     {
+     "name": "Richi",
+     "xttvId": null
+    },
+    {
      "name": "Max",
      "xttvId": null
     },
     {
      "name": "Bary",
-     "xttvId": null
-    },
-    {
-     "name": "Richi",
      "xttvId": null
     }
    ],
@@ -2355,26 +2355,6 @@
    "partien": []
   },
   {
-   "id": null,
-   "durchgang": 1,
-   "runde": 9,
-   "datum": "2026-12-11",
-   "zeit": "19:00",
-   "datumGenau": true,
-   "heim": "DOEB3",
-   "gast": "HAK2",
-   "platztausch": false,
-   "status": "geplant",
-   "verschobenVon": null,
-   "kampflos": null,
-   "bestaetigt": false,
-   "punkteHeim": null,
-   "punkteGast": null,
-   "aufstellungHeim": [],
-   "aufstellungGast": [],
-   "partien": []
-  },
-  {
    "durchgang": 1,
    "runde": 9,
    "datum": "2026-12-11",
@@ -2451,6 +2431,39 @@
    "kampflos": null,
    "bestaetigt": false,
    "aufstellungHeim": [],
+   "aufstellungGast": [],
+   "partien": []
+  },
+  {
+   "id": null,
+   "durchgang": 1,
+   "runde": 9,
+   "datum": "2026-12-18",
+   "zeit": "19:00",
+   "datumGenau": true,
+   "heim": "DOEB3",
+   "gast": "HAK2",
+   "platztausch": false,
+   "status": "geplant",
+   "verschobenVon": null,
+   "kampflos": null,
+   "bestaetigt": false,
+   "punkteHeim": null,
+   "punkteGast": null,
+   "aufstellungHeim": [
+    {
+     "name": "Richi",
+     "xttvId": null
+    },
+    {
+     "name": "Max",
+     "xttvId": null
+    },
+    {
+     "name": "Bary",
+     "xttvId": null
+    }
+   ],
    "aufstellungGast": [],
    "partien": []
   },

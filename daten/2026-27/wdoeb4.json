@@ -1,6 +1,6 @@
 {
  "format": "tt-ana/1",
- "stand": "2026-12-04T14:02:30Z",
+ "stand": "2026-12-05T23:20:44Z",
  "quelle": "xttv-api",
  "saison": "2026/27",
  "bewerb": "wdoeb4",
@@ -6183,15 +6183,230 @@
    "heim": "DOEB4",
    "gast": "KORN3",
    "platztausch": false,
-   "status": "geplant",
+   "status": "gespielt",
    "verschobenVon": null,
    "kampflos": null,
    "bestaetigt": false,
-   "punkteHeim": null,
-   "punkteGast": null,
-   "aufstellungHeim": [],
-   "aufstellungGast": [],
-   "partien": []
+   "punkteHeim": 6,
+   "punkteGast": 3,
+   "aufstellungHeim": [
+    {
+     "name": "Gottfried",
+     "xttvId": null
+    },
+    {
+     "name": "Carsten",
+     "xttvId": null
+    },
+    {
+     "name": "Daniel",
+     "xttvId": null
+    }
+   ],
+   "aufstellungGast": [
+    {
+     "name": "Heinz",
+     "xttvId": null
+    },
+    {
+     "name": "Clemens",
+     "xttvId": null
+    },
+    {
+     "name": "Bernhard",
+     "xttvId": null
+    }
+   ],
+   "partien": [
+    {
+     "nr": "I",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Gottfried",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Heinz",
+       "xttvId": null
+      }
+     ],
+     "saetze": "0:3",
+     "saetzeDetail": null,
+     "sieger": "gast",
+     "ersatz": null
+    },
+    {
+     "nr": "II",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Carsten",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Clemens",
+       "xttvId": null
+      }
+     ],
+     "saetze": "3:1",
+     "saetzeDetail": null,
+     "sieger": "heim",
+     "ersatz": null
+    },
+    {
+     "nr": "III",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Daniel",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Bernhard",
+       "xttvId": null
+      }
+     ],
+     "saetze": "3:2",
+     "saetzeDetail": null,
+     "sieger": "heim",
+     "ersatz": null
+    },
+    {
+     "nr": "IIIA",
+     "art": "Doppel",
+     "heim": [
+      {
+       "name": "Carsten",
+       "xttvId": null
+      },
+      {
+       "name": "Daniel",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Clemens",
+       "xttvId": null
+      },
+      {
+       "name": "Bernhard",
+       "xttvId": null
+      }
+     ],
+     "saetze": "3:1",
+     "saetzeDetail": null,
+     "sieger": "heim",
+     "ersatz": null
+    },
+    {
+     "nr": "IV",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Carsten",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Heinz",
+       "xttvId": null
+      }
+     ],
+     "saetze": "3:0",
+     "saetzeDetail": null,
+     "sieger": "heim",
+     "ersatz": null
+    },
+    {
+     "nr": "V",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Gottfried",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Bernhard",
+       "xttvId": null
+      }
+     ],
+     "saetze": "1:3",
+     "saetzeDetail": null,
+     "sieger": "gast",
+     "ersatz": null
+    },
+    {
+     "nr": "VI",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Daniel",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Clemens",
+       "xttvId": null
+      }
+     ],
+     "saetze": "2:3",
+     "saetzeDetail": null,
+     "sieger": "gast",
+     "ersatz": null
+    },
+    {
+     "nr": "VII",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Carsten",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Bernhard",
+       "xttvId": null
+      }
+     ],
+     "saetze": "3:2",
+     "saetzeDetail": null,
+     "sieger": "heim",
+     "ersatz": null
+    },
+    {
+     "nr": "VIII",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Daniel",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Heinz",
+       "xttvId": null
+      }
+     ],
+     "saetze": "3:1",
+     "saetzeDetail": null,
+     "sieger": "heim",
+     "ersatz": null
+    }
+   ]
   },
   {
    "id": 457091,
