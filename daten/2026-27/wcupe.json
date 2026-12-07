@@ -1,6 +1,6 @@
 {
  "format": "tt-ana/1",
- "stand": "2026-12-02T14:31:31Z",
+ "stand": "2026-12-07T17:19:44Z",
  "quelle": "xttv-api",
  "saison": "2026/27",
  "bewerb": "wcupe",
@@ -3061,7 +3061,7 @@
    "id": 455562,
    "durchgang": 1,
    "runde": 4,
-   "datum": "2026-12-15",
+   "datum": "2026-12-11",
    "zeit": "19:00",
    "datumGenau": true,
    "heim": "TT141",

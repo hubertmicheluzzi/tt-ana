@@ -1,6 +1,6 @@
 {
  "format": "tt-ana/1",
- "stand": "2026-12-06T14:33:45Z",
+ "stand": "2026-12-07T17:19:30Z",
  "quelle": "xttv-api",
  "saison": "2026/27",
  "bewerb": "ugaen1",
@@ -14899,7 +14899,7 @@
    "status": "gespielt",
    "verschobenVon": null,
    "kampflos": null,
-   "bestaetigt": false,
+   "bestaetigt": true,
    "punkteHeim": 6,
    "punkteGast": 2,
    "aufstellungHeim": [
@@ -15106,7 +15106,7 @@
    "status": "gespielt",
    "verschobenVon": null,
    "kampflos": null,
-   "bestaetigt": false,
+   "bestaetigt": true,
    "punkteHeim": 2,
    "punkteGast": 6,
    "aufstellungHeim": [
@@ -15313,7 +15313,7 @@
    "status": "gespielt",
    "verschobenVon": null,
    "kampflos": null,
-   "bestaetigt": false,
+   "bestaetigt": true,
    "punkteHeim": 6,
    "punkteGast": 3,
    "aufstellungHeim": [
@@ -15540,7 +15540,7 @@
    "status": "gespielt",
    "verschobenVon": null,
    "kampflos": null,
-   "bestaetigt": false,
+   "bestaetigt": true,
    "punkteHeim": 4,
    "punkteGast": 6,
    "aufstellungHeim": [
@@ -15795,7 +15795,7 @@
    "status": "gespielt",
    "verschobenVon": null,
    "kampflos": null,
-   "bestaetigt": false,
+   "bestaetigt": true,
    "punkteHeim": 3,
    "punkteGast": 6,
    "aufstellungHeim": [
