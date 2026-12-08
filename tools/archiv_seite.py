@@ -6,6 +6,7 @@ Zeigt je Saison und Mannschaft die eingefrorenen Rundenseiten.
 - frühere Saisonen: alle Dateien ar<saison>_<team>_<dg>-<r>.html im Ordner seiten (z. B. ar2526_w1_1-3.html)
 Wird von gen_live.py aufgerufen.
 """
+import analyse_stand
 import html, os, re
 
 ALT = re.compile(r'^ar(\d{4})_([a-z0-9]+)_(\d)-(\d+)\.html$')
@@ -25,7 +26,7 @@ def zeile(label, farbe, knoepfe, anker=''):
             f'<div class="runden">{knoepfe or "<span class=leer>noch keine Runde</span>"}</div></div>\n')
 
 
-def bauen(archive, k_saison, bewerbe, farben, ordner):
+def bauen(archive, k_saison, bewerbe, farben, ordner, analysen=None):
     teile = f'<h2>Saison {e(k_saison["saison"])}</h2>\n'
     for bid, runden in archive.items():
         k = bewerbe[bid]
@@ -35,6 +36,10 @@ def bauen(archive, k_saison, bewerbe, farben, ordner):
                 kn += f'<span class="dg">DG{dg}</span>'
             kn += ''.join(f'<a class="rd" href="{r["datei"]}" title="{e(r["stand"])} · {dm(r["datum"])}">'
                           f'{r["r"]}<small>{dm(r["datum"])}</small></a>' for r in runden if r['dg'] == dg)
+        al = ([('analyse_' + bid + '.html', 'aktuell' + (f' ({analysen[bid]})' if analysen[bid] else ''))] if analysen and bid in analysen else []) \
+            + analyse_stand.aeltere(ordner, bid)
+        if al:
+            kn += '<span class="dg">Analysen</span>' + ''.join(f'<a class="an" href="{n}">{e(t)}</a>' for n, t in al)
         teile += zeile(k['label'], farben[bid][0], kn, bid)
 
     # frühere Saisonen aus den Dateien
@@ -69,6 +74,7 @@ h2 small{text-transform:none;letter-spacing:0;font-weight:normal;color:var(--dim
 .pill{flex:none;width:58px;text-align:center;border:1px solid var(--f);background:var(--f);color:#fff;border-radius:4px;padding:3px 0;font-size:13px;font-weight:700;white-space:nowrap}
 .runden{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .dg{font-size:11px;color:var(--dim);margin:0 2px 0 6px} .dg:first-child{margin-left:0}
+.an{display:inline-block;padding:5px 9px;border:1px dashed var(--line);border-radius:6px;color:var(--hell);text-decoration:none;font-size:12px;background:var(--card)}
 .rd{display:inline-flex;flex-direction:column;align-items:center;min-width:40px;padding:4px 6px;border:1px solid var(--line);border-radius:6px;color:var(--hell);text-decoration:none;font-weight:700;font-size:13px;background:var(--card)}
 .rd small{font-weight:normal;font-size:10px;color:var(--dim)} .rd:hover{border-color:var(--hell)}
 .leer{color:var(--dim);font-size:12px}

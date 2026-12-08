@@ -45,6 +45,19 @@ jobs:
         run: python3 tools/pruefe_daten.py daten/2026-27/*.json
       - name: LIVE-Seiten erzeugen
         run: python3 tools/gen_live.py --ausfuehren
+      - name: Claude-Analysen für Mannschaften mit neu fertiger Runde (je ca. 10-15 Cent)
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: |
+          if [ -z "$ANTHROPIC_API_KEY" ]; then echo "Secret ANTHROPIC_API_KEY fehlt - keine automatischen Analysen."; exit 0; fi
+          F=$(python3 tools/analyse.py --faellig)
+          if [ -z "$F" ]; then echo "Keine Analyse fällig."; exit 0; fi
+          python3 -m pip install --quiet anthropic==2.15.0
+          for M in $F; do
+            echo "Analyse $M"
+            python3 tools/analyse.py "$M" --ausfuehren || echo "Analyse $M fehlgeschlagen - der nächste Abruf versucht es wieder."
+          done
+          python3 tools/gen_live.py --ausfuehren > /dev/null
       - name: Änderungen speichern
         run: |
           git config user.name "github-actions[bot]"

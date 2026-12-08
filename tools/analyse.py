@@ -17,7 +17,9 @@ from datetime import datetime, timezone, timedelta
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from ttana_format import lade_konfiguration
-from gen_live import sicht, aktuelle_tabelle, res, farbe
+from gen_live import sicht, aktuelle_tabelle, res, farbe, archiv_runden
+import analyse_stand
+import shutil
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MODELL = 'claude-opus-5-5'
@@ -257,15 +259,18 @@ def nach_html(text):
     return '\n'.join(aus)
 
 
-def seite(bid, konf, f, analyse, zeit):
+def seite(bid, konf, f, analyse, zeit, key='', iso=''):
+    stand = f' · Stand nach {analyse_stand.runde_text(key)}' if key else ''
     return (SEITE.replace('__TITEL__', html.escape(konf['label']))
+            .replace('__MARKE__', f'<meta name="ttana-analyse" content="{key}|{iso}">')
+            .replace('__STAND__', stand)
             .replace('__FARBE__', f).replace('__BID__', bid).replace('__ZEIT__', zeit)
             .replace('__ACTIONS__', ACTIONS_URL).replace('__INHALT__', nach_html(analyse)))
 
 
 SEITE = '''<!DOCTYPE html>
 <html lang="de"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="robots" content="noindex, nofollow"><title>TT-Ana Analyse __TITEL__</title>
+<meta name="robots" content="noindex, nofollow">__MARKE__<title>TT-Ana Analyse __TITEL__</title>
 <style>
 :root{--bg:#0d1117;--card:#161b22;--line:#30363d;--text:#c9d1d9;--hell:#e6edf3;--dim:#6e7681;--f:__FARBE__}
 *{box-sizing:border-box} body{font-family:'Segoe UI',Arial,sans-serif;background:var(--bg);color:var(--text);font-size:15px;line-height:1.55;margin:0;padding:16px}
@@ -278,9 +283,9 @@ ul{padding-left:20px;margin:6px 0} li{margin:3px 0} p{margin:6px 0} strong{color
 </style></head>
 <body><main>
 <h1><span class="pill">__TITEL__</span> Claude-Analyse</h1>
-<p class="unter">erstellt __ZEIT__ · <a href="__BID__.html">Status</a> · <a href="index.html">Steuerseite</a></p>
+<p class="unter">erstellt __ZEIT____STAND__ · <a href="__BID__.html">Status</a> · <a href="index.html">Steuerseite</a> · <a href="archiv.html#__BID__">frühere Analysen</a></p>
 __INHALT__
-<p class="fuss">Von Claude aus den Ergebnisdaten geschrieben, kann Fehler enthalten. Neu erstellen: <a href="__ACTIONS__">GitHub → Claude-Analyse → Run workflow</a> (nur mit Anmeldung).</p>
+<p class="fuss">Von Claude aus den Ergebnisdaten geschrieben, kann Fehler enthalten. Eine neue Analyse entsteht automatisch, sobald die nächste Runde fertig ist (beim Datenabruf zweimal täglich). Sofort neu erstellen: <a href="__ACTIONS__">GitHub → Claude-Analyse → Run workflow</a> (nur mit Anmeldung).</p>
 </main></body></html>
 '''
 
@@ -300,12 +305,23 @@ def finde(eingabe, bewerbe):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument('bewerb')
+    ap.add_argument('bewerb', nargs='?', default='')
+    ap.add_argument('--faellig', action='store_true', help='nur die Kennungen ausgeben, für die eine neue Analyse fällig ist')
     ap.add_argument('--saison', default='2026-27')
     ap.add_argument('--ausfuehren', action='store_true')
     ap.add_argument('--finde', action='store_true', help='nur die Kennung zur Eingabe ausgeben')
     a = ap.parse_args()
     bewerbe, k_saison = lade_konfiguration(os.path.join(ROOT, 'konfiguration', f'{a.saison}.json'))
+    if a.faellig:
+        for bid, k in bewerbe.items():
+            dp = os.path.join(ROOT, 'daten', a.saison, f'{bid}.json')
+            if not os.path.exists(dp):
+                continue
+            with open(dp, encoding='utf-8') as fh:
+                runden = archiv_runden(json.load(fh), k)
+            if analyse_stand.faellig(analyse_stand.lies(os.path.join(ROOT, 'seiten', f'analyse_{bid}.html')), runden, k['typ'] == 'cup'):
+                print(bid)
+        return
     gefunden = finde(a.bewerb, bewerbe)
     if not gefunden:
         sys.exit(f'Mannschaft "{a.bewerb}" nicht eindeutig gefunden. Möglich: '
@@ -332,8 +348,15 @@ def main():
     analyse = frage_claude(text)
     f = farbe(konf, k_saison['verbaende'][konf['verband']])[0]
     pfad = os.path.join(ROOT, 'seiten', f'analyse_{a.bewerb}.html')
+    alt = analyse_stand.lies(pfad)
+    if alt:                                                # bisherige Analyse bleibt als ältere Analyse erhalten
+        name = analyse_stand.archiv_name(a.bewerb, alt)
+        shutil.copyfile(pfad, os.path.join(ROOT, 'seiten', name))
+        print(f'bisherige Analyse aufgehoben: seiten/{name}')
+    runden = archiv_runden(daten, konf)
+    key = analyse_stand.runde_key(runden[-1], konf['typ'] == 'cup') if runden else ''
     with open(pfad, 'w', encoding='utf-8') as fh:
-        fh.write(seite(a.bewerb, konf, f, analyse, jetzt.strftime('%d.%m.%Y %H:%M')))
+        fh.write(seite(a.bewerb, konf, f, analyse, jetzt.strftime('%d.%m.%Y %H:%M'), key, jetzt.strftime('%Y-%m-%d %H:%M')))
     print(f'geschrieben: seiten/analyse_{a.bewerb}.html')
 
 

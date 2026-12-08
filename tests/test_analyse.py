@@ -34,5 +34,20 @@ class TestAnalyse(unittest.TestCase):
         self.assertIn('45500', t)
 
 
+class TestAnalyseStand(unittest.TestCase):
+    def test_faellig(self):
+        import analyse_stand as a
+        r = [{'dg': 1, 'r': 8, 'datum': '2026-12-04'}]
+        self.assertTrue(a.faellig(None, r, False))
+        self.assertFalse(a.faellig(None, [], False))
+        self.assertFalse(a.faellig(('1-8', '2026-12-05 10:00'), r, False))
+        self.assertTrue(a.faellig(('1-7', '2026-12-05 10:00'), r, False))
+        self.assertTrue(a.faellig(('', '2026-12-01 10:00'), r, False))       # alte Seite ohne Marke
+        self.assertFalse(a.faellig(('', '2026-12-05 10:00'), r, False))
+        self.assertFalse(a.faellig(('r8', '2026-12-05 10:00'), r, True))
+        self.assertEqual(a.archiv_name('w2', ('', '2026-12-01 17:59')), 'analyse_w2_2026-12-01.html')
+        self.assertEqual(a.runde_text('1-8'), 'DG1 R8')
+
+
 if __name__ == '__main__':
     unittest.main()

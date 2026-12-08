@@ -1,6 +1,8 @@
 name: Claude-Analyse
 
 # Schreibt mit Claude eine Saisonanalyse für eine Mannschaft (seiten/analyse_<mannschaft>.html).
+# Normalerweise nicht nötig: der Datenabruf erstellt nach jeder fertigen Runde selbst eine neue Analyse.
+# Die bisherige bleibt als ältere Analyse erhalten (Archiv-Seite).
 # Start: Actions → Claude-Analyse → "Run workflow" → Mannschaft wählen → grüner Knopf.
 # Kosten: etwa 10 bis 15 Cent je Analyse (wird im Protokoll angezeigt).
 # Voraussetzung (einmalig): Secret ANTHROPIC_API_KEY unter Settings → Secrets and variables → Actions.
@@ -48,11 +50,11 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          cp "seiten/analyse_$M.html" "$RUNNER_TEMP/analyse.html"
+          mkdir -p "$RUNNER_TEMP/an" && cp seiten/analyse_"$M".html seiten/analyse_"$M"_*.html "$RUNNER_TEMP/an/" 2>/dev/null || true
           for i in 1 2 3 4 5; do
             git fetch -q origin main
             git reset -q --hard origin/main
-            cp "$RUNNER_TEMP/analyse.html" "seiten/analyse_$M.html"
+            cp "$RUNNER_TEMP"/an/*.html seiten/
             python3 tools/gen_live.py --ausfuehren > /dev/null
             git add seiten
             git commit -q -m "Claude-Analyse $M $(date -u +'%Y-%m-%d %H:%M') UTC" || { echo "nichts zu speichern"; exit 0; }
