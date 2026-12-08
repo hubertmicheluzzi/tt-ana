@@ -128,9 +128,22 @@ def main():
         print(f"{bid}: {len(d['spiele'])} Spiele, {sum(len(s['partien']) for s in d['spiele'])} Partien, "
               f"{len(d['tabellen'])} Tabelle(n) · {len(F)} Fehler, {len(W)} Warnungen")
         for t in F + W: print("   ", t)
+    # geplante Aufstellungen aller doeb-termine-Bewerbe (auch Cups) für die Übersichtsseite
+    KENNUNG = {"cupsenb": "wcupsenb"}
+    geplant = {"quelle": "doeb-termine/data/termine.json", "stand": termine.get("stand"), "bewerbe": {}}
+    for bid, b in termine["bewerbe"].items():
+        liste = [{"durchgang": s.get("durchgang"), "runde": s.get("runde"), "datum": s.get("datum"), "gegner": s.get("gegner"),
+                  "spieler": [n.strip() for n in s["spieler"].split(",") if n.strip()]}
+                 for s in b.get("spiele", []) if s.get("status") == "upcoming" and s.get("spieler")]
+        geplant["bewerbe"][KENNUNG.get(bid, bid)] = liste
+    print(f"geplante Aufstellungen: {sum(len(v) for v in geplant['bewerbe'].values())}")
     if not a.ausfuehren:
         print("TESTMODUS: nichts geschrieben. Mit --ausfuehren schreiben.")
         return
+    os.makedirs(os.path.join(daten_ordner, "geplant"), exist_ok=True)
+    with open(os.path.join(daten_ordner, "geplant", "aufstellungen.json"), "w", encoding="utf-8") as f:
+        json.dump(geplant, f, ensure_ascii=False, indent=1)
+        f.write("\n")
     if fehler:
         print("ABBRUCH: Fehler gefunden, nichts geschrieben."); sys.exit(1)
     os.makedirs(ziel, exist_ok=True)

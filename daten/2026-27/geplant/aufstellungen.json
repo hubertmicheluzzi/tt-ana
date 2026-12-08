@@ -1,0 +1,70 @@
+{
+ "quelle": "doeb-termine/data/termine.json",
+ "stand": "2026-12-08T10:17:03Z",
+ "bewerbe": {
+  "w1": [
+   {
+    "durchgang": 1,
+    "runde": 9,
+    "datum": "2026-12-18",
+    "gegner": "HAK2",
+    "spieler": [
+     "Richi",
+     "Max",
+     "Bary"
+    ]
+   }
+  ],
+  "w2": [
+   {
+    "durchgang": 1,
+    "runde": 9,
+    "datum": "2026-12-11",
+    "gegner": "TYR1",
+    "spieler": [
+     "Maxime",
+     "Thierry",
+     "Cyril"
+    ]
+   }
+  ],
+  "v1": [
+   {
+    "durchgang": 1,
+    "runde": 11,
+    "datum": "2026-12-10",
+    "gegner": "WN 1",
+    "spieler": [
+     "Bary",
+     "Richi"
+    ]
+   }
+  ],
+  "v2": [
+   {
+    "durchgang": 1,
+    "runde": 11,
+    "datum": "2026-12-09",
+    "gegner": "HG I 3",
+    "spieler": [
+     "Fabi",
+     "Cyril",
+     "Adi"
+    ]
+   }
+  ],
+  "cupc": [
+   {
+    "durchgang": 1,
+    "runde": 4,
+    "datum": "2026-12-18",
+    "gegner": "LSV1",
+    "spieler": [
+     "Luke",
+     "HM"
+    ]
+   }
+  ],
+  "wcupsenb": []
+ }
+}
