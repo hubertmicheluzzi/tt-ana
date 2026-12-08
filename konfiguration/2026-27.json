@@ -529,8 +529,25 @@
     "wo": "tritt ein Team im 3er-Format nur mit 2 Spielern an, werden die betroffenen Partien w.o. gewertet",
     "hinweis": "laut Hubert 30.11.2026; die XTTV-API liefert w.o.-Partien und teils die letzte Partie nicht mit"
    },
-   "auslosung": [],
-   "auslosungHinweis": "Auslosung nach Veröffentlichung eintragen (16 Startplätze in Reihenfolge)",
+   "auslosung": [
+    "EDEN2",
+    "LENZ3",
+    "LENZ2",
+    "DOEB1",
+    "SGPF1",
+    "LENZ1",
+    "TT141",
+    "SSH1",
+    "EDEN1",
+    "HAK1",
+    "NFS1",
+    "NFS3",
+    "KONT1",
+    "OLYM1",
+    "NFS2",
+    "TYR1"
+   ],
+   "auslosungHinweis": "16 Startplätze in Auslosungs-Reihenfolge (Platz 1-2 = Spiel 1 der 1. Runde, ungerader Platz = Heim); aus der Reihenfolge der XTTV-Spielnummern der 1. Runde abgeleitet (wie bei Cup C bestätigt)",
    "grenzen": {
     "wert": "RC",
     "einzel": 900,
@@ -538,7 +555,10 @@
     "regel": "WTTV-Cup, Bewerb E: 900 RC je Spieler",
     "stichtag": "2026-07-01",
     "hinweis": "Wert zu Saisonbeginn zählt das ganze Spieljahr; Doppel zählt nicht"
-   }
+   },
+   "baumName": "Bewerb E",
+   "baumFarbe": "#B100E7",
+   "hervorheben": "DOEB"
   },
   {
    "id": "wcupsenb",
