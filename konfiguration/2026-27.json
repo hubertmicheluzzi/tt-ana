@@ -547,7 +547,7 @@
     "NFS2",
     "TYR1"
    ],
-   "auslosungHinweis": "16 Startplätze in Auslosungs-Reihenfolge (Platz 1-2 = Spiel 1 der 1. Runde, ungerader Platz = Heim); aus der Reihenfolge der XTTV-Spielnummern der 1. Runde abgeleitet (wie bei Cup C bestätigt)",
+   "auslosungHinweis": "16 Startplätze in Auslosungs-Reihenfolge (Platz 1-2 = Spiel 1 der 1. Runde, ungerader Platz = Heim); aus XTTV abgeleitet, stimmt mit cup/data/auslosung.json überein (08.12.2026)",
    "grenzen": {
     "wert": "RC",
     "einzel": 900,
@@ -625,24 +625,24 @@
     "hinweis": "laut Hubert 30.11.2026; die XTTV-API liefert w.o.-Partien und teils die letzte Partie nicht mit"
    },
    "auslosung": [
+    "Freilos",
+    "TYR1",
+    "Freilos",
+    "SGPF2",
     "SKFL1",
     "Freilos",
     "HAK1",
     "DOEB1",
-    "TYR1",
-    "Freilos",
-    "SGPF2",
+    "LSV1",
+    "LENZ2",
+    "SGPF1",
     "Freilos",
     "LENZ1",
     "Freilos",
     "SGPF3",
-    "Freilos",
-    "LSV1",
-    "LENZ2",
-    "SGPF1",
     "Freilos"
    ],
-   "auslosungHinweis": "16 Startplätze, aus den Spielen der Runden 1 bis 4 abgeleitet (Hubert-Screenshot 08.12.2026); passt zu allen Spielen, Lage der Freilose innerhalb eines Spiels und Spiegelung der Baumhälften nicht belegt",
+   "auslosungHinweis": "16 Startplätze in Auslosungs-Reihenfolge (Platz 1-2 = Spiel 1 der 1. Runde, ungerader Platz = Heim); aus cup/data/auslosung.json übernommen (08.12.2026)",
    "grenzen": {
     "wert": "RC",
     "einzel": 1200,
