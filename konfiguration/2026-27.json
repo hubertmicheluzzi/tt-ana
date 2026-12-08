@@ -624,8 +624,25 @@
     "wo": "tritt ein Team im 3er-Format nur mit 2 Spielern an, werden die betroffenen Partien w.o. gewertet",
     "hinweis": "laut Hubert 30.11.2026; die XTTV-API liefert w.o.-Partien und teils die letzte Partie nicht mit"
    },
-   "auslosung": [],
-   "auslosungHinweis": "Auslosung nach Veröffentlichung eintragen (16 Startplätze in Reihenfolge)",
+   "auslosung": [
+    "SKFL1",
+    "Freilos",
+    "HAK1",
+    "DOEB1",
+    "TYR1",
+    "Freilos",
+    "SGPF2",
+    "Freilos",
+    "LENZ1",
+    "Freilos",
+    "SGPF3",
+    "Freilos",
+    "LSV1",
+    "LENZ2",
+    "SGPF1",
+    "Freilos"
+   ],
+   "auslosungHinweis": "16 Startplätze, aus den Spielen der Runden 1 bis 4 abgeleitet (Hubert-Screenshot 08.12.2026); passt zu allen Spielen, Lage der Freilose innerhalb eines Spiels und Spiegelung der Baumhälften nicht belegt",
    "grenzen": {
     "wert": "RC",
     "einzel": 1200,
@@ -633,7 +650,10 @@
     "regel": "WTTV-Cup, Senioren-B: 1200 RC je Spieler",
     "stichtag": "2026-07-01",
     "hinweis": "Wert zu Saisonbeginn zählt das ganze Spieljahr; Doppel zählt nicht"
-   }
+   },
+   "baumName": "Senioren B",
+   "baumFarbe": "#B100E7",
+   "hervorheben": "DOEB"
   },
   {
    "id": "wu15i",
