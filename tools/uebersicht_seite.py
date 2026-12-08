@@ -9,7 +9,7 @@ Reines HTML/CSS, kein Skript. Wird von gen_live.py aufgerufen.
 import html
 import json
 import os
-from datetime import date
+from datetime import date, timedelta
 
 MONATE = ['Jänner', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember']
 TAGE = ['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So']
@@ -90,8 +90,13 @@ def bauen(alle, bewerbe, k_saison, geplant, heute=None):
     liste = spiele_liste(alle, bewerbe, geplant)
     kommend = [g for g in liste if not g['gespielt'] and g['status'] != 'abgesagt' and g['datum'][:10] >= heute]
     vergangen = [g for g in liste if g['gespielt']]
-    grenze = sorted((g['datum'] for g in vergangen), reverse=True)[:12]
-    letzte = [g for g in vergangen if grenze and g['datum'] >= grenze[-1]]
+    # je Mannschaft das letzte Ergebnis, dazu alle Ergebnisse der letzten 14 Tage
+    letzte_je = {}
+    for g in vergangen:
+        if g['datum'] > letzte_je.get(g['bid'], {'datum': ''})['datum']:
+            letzte_je[g['bid']] = g
+    ab = (date.fromisoformat(heute) - timedelta(days=14)).isoformat()
+    letzte = [g for g in vergangen if g['datum'][:10] >= ab or letzte_je.get(g['bid']) is g]
     legende = ''.join(f'<span><i style="background:{farben[bid]}"></i><b>{e(bewerbe[bid]["label"])}</b> {e(liga_text(bewerbe[bid]))}</span>'
                       for bid in alle)
     return (SEITE.replace('__SAISON__', e(k_saison['saison'])).replace('__LEGENDE__', legende)
