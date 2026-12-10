@@ -1,6 +1,6 @@
 {
  "format": "tt-ana/1",
- "stand": "2026-12-08T10:17:03Z",
+ "stand": "2026-12-09T23:17:02Z",
  "quelle": "macmini-nextcloud",
  "saison": "2026/27",
  "bewerb": "v1",
@@ -1808,7 +1808,7 @@
    "id": null,
    "durchgang": 1,
    "runde": 11,
-   "datum": "2026-12-10",
+   "datum": "2027-12-31",
    "zeit": "18:00",
    "datumGenau": true,
    "heim": "DÖB 1",
@@ -1826,7 +1826,11 @@
      "xttvId": null
     },
     {
-     "name": "Richi",
+     "name": "Georg",
+     "xttvId": null
+    },
+    {
+     "name": "HM",
      "xttvId": null
     }
    ],

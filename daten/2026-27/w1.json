@@ -1,6 +1,6 @@
 {
  "format": "tt-ana/1",
- "stand": "2026-12-08T10:17:03Z",
+ "stand": "2026-12-09T23:17:02Z",
  "quelle": "macmini-nextcloud",
  "saison": "2026/27",
  "bewerb": "w1",
@@ -2340,16 +2340,16 @@
    "datum": "2026-12-09",
    "heim": "HAK2",
    "gast": "LENZ4",
-   "status": "geplant",
-   "punkteHeim": null,
-   "punkteGast": null,
+   "status": "gespielt",
+   "punkteHeim": 6,
+   "punkteGast": 3,
    "id": null,
    "zeit": null,
    "datumGenau": true,
    "platztausch": false,
    "verschobenVon": null,
    "kampflos": null,
-   "bestaetigt": false,
+   "bestaetigt": true,
    "aufstellungHeim": [],
    "aufstellungGast": [],
    "partien": []
@@ -3480,11 +3480,21 @@
   {
    "durchgang": 1,
    "nachRunde": 8,
-   "datum": "2026-12-04",
+   "datum": "2026-12-09",
    "quelle": "berechnet",
    "zeilen": [
     {
      "platz": 1,
+     "mannschaft": "HAK2",
+     "spiele": 8,
+     "siege": 6,
+     "unentschieden": 2,
+     "niederlagen": 0,
+     "einzel": "47:24",
+     "punkte": 14
+    },
+    {
+     "platz": 2,
      "mannschaft": "NFS7",
      "spiele": 8,
      "siege": 6,
@@ -3494,7 +3504,7 @@
      "punkte": 13
     },
     {
-     "platz": 2,
+     "platz": 3,
      "mannschaft": "SGWF8",
      "spiele": 8,
      "siege": 6,
@@ -3502,16 +3512,6 @@
      "niederlagen": 1,
      "einzel": "45:27",
      "punkte": 13
-    },
-    {
-     "platz": 3,
-     "mannschaft": "HAK2",
-     "spiele": 7,
-     "siege": 5,
-     "unentschieden": 2,
-     "niederlagen": 0,
-     "einzel": "41:21",
-     "punkte": 12
     },
     {
      "platz": 4,
@@ -3546,11 +3546,11 @@
     {
      "platz": 7,
      "mannschaft": "LENZ4",
-     "spiele": 7,
+     "spiele": 8,
      "siege": 3,
      "unentschieden": 0,
-     "niederlagen": 4,
-     "einzel": "27:35",
+     "niederlagen": 5,
+     "einzel": "30:41",
      "punkte": 6
     },
     {

@@ -1,6 +1,6 @@
 {
  "quelle": "doeb-termine/data/termine.json",
- "stand": "2026-12-08T10:17:03Z",
+ "stand": "2026-12-09T23:17:02Z",
  "bewerbe": {
   "w1": [
    {
@@ -32,11 +32,12 @@
    {
     "durchgang": 1,
     "runde": 11,
-    "datum": "2026-12-10",
+    "datum": "2027-12-31",
     "gegner": "WN 1",
     "spieler": [
      "Bary",
-     "Richi"
+     "Georg",
+     "HM"
     ]
    }
   ],
