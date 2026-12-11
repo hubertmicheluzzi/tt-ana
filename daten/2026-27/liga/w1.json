@@ -406,6 +406,16 @@
    "durchgang": 1,
    "runde": 9,
    "datum": "2026-12-11",
+   "heim": "OLYM4",
+   "gast": "SGWF10",
+   "status": "gespielt",
+   "punkteHeim": 1,
+   "punkteGast": 6
+  },
+  {
+   "durchgang": 1,
+   "runde": 9,
+   "datum": "2026-12-11",
    "heim": "NFS7",
    "gast": "LSV6",
    "status": "geplant",
@@ -418,16 +428,6 @@
    "datum": "2026-12-11",
    "heim": "SGWF8",
    "gast": "KONT7",
-   "status": "geplant",
-   "punkteHeim": null,
-   "punkteGast": null
-  },
-  {
-   "durchgang": 1,
-   "runde": 9,
-   "datum": "2026-12-11",
-   "heim": "OLYM4",
-   "gast": "SGWF10",
    "status": "geplant",
    "punkteHeim": null,
    "punkteGast": null

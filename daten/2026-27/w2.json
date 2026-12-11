@@ -2066,16 +2066,16 @@
    "datum": "2026-12-11",
    "heim": "NFS14",
    "gast": "SGPF13",
-   "status": "geplant",
-   "punkteHeim": null,
-   "punkteGast": null,
+   "status": "gespielt",
+   "punkteHeim": 6,
+   "punkteGast": 2,
    "id": null,
    "zeit": null,
    "datumGenau": true,
    "platztausch": false,
    "verschobenVon": null,
    "kampflos": null,
-   "bestaetigt": false,
+   "bestaetigt": true,
    "aufstellungHeim": [],
    "aufstellungGast": [],
    "partien": []
@@ -2923,18 +2923,18 @@
   {
    "durchgang": 1,
    "nachRunde": 8,
-   "datum": "2026-12-04",
+   "datum": "2026-12-11",
    "quelle": "berechnet",
    "zeilen": [
     {
      "platz": 1,
      "mannschaft": "NFS14",
-     "spiele": 7,
-     "siege": 6,
+     "spiele": 8,
+     "siege": 7,
      "unentschieden": 0,
      "niederlagen": 1,
-     "einzel": "38:15",
-     "punkte": 12
+     "einzel": "44:17",
+     "punkte": 14
     },
     {
      "platz": 2,
@@ -2948,22 +2948,22 @@
     },
     {
      "platz": 3,
-     "mannschaft": "SGPF13",
-     "spiele": 7,
-     "siege": 5,
-     "unentschieden": 1,
-     "niederlagen": 1,
-     "einzel": "39:23",
-     "punkte": 11
-    },
-    {
-     "platz": 4,
      "mannschaft": "TYR1",
      "spiele": 7,
      "siege": 5,
      "unentschieden": 1,
      "niederlagen": 1,
      "einzel": "38:25",
+     "punkte": 11
+    },
+    {
+     "platz": 4,
+     "mannschaft": "SGPF13",
+     "spiele": 8,
+     "siege": 5,
+     "unentschieden": 1,
+     "niederlagen": 2,
+     "einzel": "41:29",
      "punkte": 11
     },
     {

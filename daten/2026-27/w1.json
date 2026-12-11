@@ -2358,6 +2358,26 @@
    "durchgang": 1,
    "runde": 9,
    "datum": "2026-12-11",
+   "heim": "OLYM4",
+   "gast": "SGWF10",
+   "status": "gespielt",
+   "punkteHeim": 1,
+   "punkteGast": 6,
+   "id": null,
+   "zeit": null,
+   "datumGenau": true,
+   "platztausch": false,
+   "verschobenVon": null,
+   "kampflos": null,
+   "bestaetigt": true,
+   "aufstellungHeim": [],
+   "aufstellungGast": [],
+   "partien": []
+  },
+  {
+   "durchgang": 1,
+   "runde": 9,
+   "datum": "2026-12-11",
    "heim": "NFS7",
    "gast": "LSV6",
    "status": "geplant",
@@ -2380,26 +2400,6 @@
    "datum": "2026-12-11",
    "heim": "SGWF8",
    "gast": "KONT7",
-   "status": "geplant",
-   "punkteHeim": null,
-   "punkteGast": null,
-   "id": null,
-   "zeit": null,
-   "datumGenau": true,
-   "platztausch": false,
-   "verschobenVon": null,
-   "kampflos": null,
-   "bestaetigt": false,
-   "aufstellungHeim": [],
-   "aufstellungGast": [],
-   "partien": []
-  },
-  {
-   "durchgang": 1,
-   "runde": 9,
-   "datum": "2026-12-11",
-   "heim": "OLYM4",
-   "gast": "SGWF10",
    "status": "geplant",
    "punkteHeim": null,
    "punkteGast": null,
@@ -3480,7 +3480,7 @@
   {
    "durchgang": 1,
    "nachRunde": 8,
-   "datum": "2026-12-09",
+   "datum": "2026-12-11",
    "quelle": "berechnet",
    "zeilen": [
     {
@@ -3545,6 +3545,16 @@
     },
     {
      "platz": 7,
+     "mannschaft": "SGWF10",
+     "spiele": 9,
+     "siege": 3,
+     "unentschieden": 1,
+     "niederlagen": 5,
+     "einzel": "39:42",
+     "punkte": 7
+    },
+    {
+     "platz": 8,
      "mannschaft": "LENZ4",
      "spiele": 8,
      "siege": 3,
@@ -3552,16 +3562,6 @@
      "niederlagen": 5,
      "einzel": "30:41",
      "punkte": 6
-    },
-    {
-     "platz": 8,
-     "mannschaft": "SGWF10",
-     "spiele": 8,
-     "siege": 2,
-     "unentschieden": 1,
-     "niederlagen": 5,
-     "einzel": "33:41",
-     "punkte": 5
     },
     {
      "platz": 9,
@@ -3576,11 +3576,11 @@
     {
      "platz": 10,
      "mannschaft": "OLYM4",
-     "spiele": 8,
+     "spiele": 9,
      "siege": 0,
      "unentschieden": 1,
-     "niederlagen": 7,
-     "einzel": "23:48",
+     "niederlagen": 8,
+     "einzel": "24:54",
      "punkte": 1
     }
    ]

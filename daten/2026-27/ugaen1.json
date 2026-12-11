@@ -1,6 +1,6 @@
 {
  "format": "tt-ana/1",
- "stand": "2026-12-10T21:04:40Z",
+ "stand": "2026-12-11T22:10:51Z",
  "quelle": "xttv-api",
  "saison": "2026/27",
  "bewerb": "ugaen1",
@@ -16434,15 +16434,162 @@
    "heim": "UGÄN1",
    "gast": "SGEB1",
    "platztausch": false,
-   "status": "geplant",
+   "status": "gespielt",
    "verschobenVon": null,
    "kampflos": null,
    "bestaetigt": false,
-   "punkteHeim": null,
-   "punkteGast": null,
-   "aufstellungHeim": [],
-   "aufstellungGast": [],
-   "partien": []
+   "punkteHeim": 0,
+   "punkteGast": 6,
+   "aufstellungHeim": [
+    {
+     "name": "Roman",
+     "xttvId": null
+    },
+    {
+     "name": "Paul",
+     "xttvId": null
+    },
+    {
+     "name": "Elias",
+     "xttvId": null
+    }
+   ],
+   "aufstellungGast": [
+    {
+     "name": "Martin",
+     "xttvId": null
+    },
+    {
+     "name": "Ivan",
+     "xttvId": null
+    },
+    {
+     "name": "Sebastian",
+     "xttvId": null
+    }
+   ],
+   "partien": [
+    {
+     "nr": "1",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Roman",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Martin",
+       "xttvId": null
+      }
+     ],
+     "saetze": "1:3",
+     "saetzeDetail": null,
+     "sieger": "gast",
+     "ersatz": null
+    },
+    {
+     "nr": "2",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Paul",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Ivan",
+       "xttvId": null
+      }
+     ],
+     "saetze": "0:3",
+     "saetzeDetail": null,
+     "sieger": "gast",
+     "ersatz": null
+    },
+    {
+     "nr": "3",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Elias",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Sebastian",
+       "xttvId": null
+      }
+     ],
+     "saetze": "0:3",
+     "saetzeDetail": null,
+     "sieger": "gast",
+     "ersatz": null
+    },
+    {
+     "nr": "4",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Paul",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Martin",
+       "xttvId": null
+      }
+     ],
+     "saetze": "0:3",
+     "saetzeDetail": null,
+     "sieger": "gast",
+     "ersatz": null
+    },
+    {
+     "nr": "5",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Roman",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Sebastian",
+       "xttvId": null
+      }
+     ],
+     "saetze": "0:3",
+     "saetzeDetail": null,
+     "sieger": "gast",
+     "ersatz": null
+    },
+    {
+     "nr": "6",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Elias",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Ivan",
+       "xttvId": null
+      }
+     ],
+     "saetze": "0:3",
+     "saetzeDetail": null,
+     "sieger": "gast",
+     "ersatz": null
+    }
+   ]
   },
   {
    "id": 449741,

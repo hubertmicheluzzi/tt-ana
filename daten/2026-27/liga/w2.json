@@ -336,21 +336,21 @@
    "durchgang": 1,
    "runde": 9,
    "datum": "2026-12-11",
-   "heim": "TYR1",
-   "gast": "DOEB6",
-   "status": "geplant",
-   "punkteHeim": null,
-   "punkteGast": null
+   "heim": "NFS14",
+   "gast": "SGPF13",
+   "status": "gespielt",
+   "punkteHeim": 6,
+   "punkteGast": 2
   },
   {
    "durchgang": 1,
    "runde": 9,
    "datum": "2026-12-11",
-   "heim": "NFS14",
-   "gast": "SGPF13",
-   "status": "geplant",
-   "punkteHeim": null,
-   "punkteGast": null
+   "heim": "TYR1",
+   "gast": "DOEB6",
+   "status": "gespielt",
+   "punkteHeim": 6,
+   "punkteGast": 3
   },
   {
    "durchgang": 1,
