@@ -1,6 +1,6 @@
 {
  "format": "tt-ana/1",
- "stand": "2026-12-10T21:04:55Z",
+ "stand": "2026-12-12T20:55:04Z",
  "quelle": "xttv-api",
  "saison": "2026/27",
  "bewerb": "wcupe",
@@ -3067,15 +3067,150 @@
    "heim": "TT141",
    "gast": "DOEB1",
    "platztausch": false,
-   "status": "geplant",
+   "status": "gespielt",
    "verschobenVon": null,
    "kampflos": null,
    "bestaetigt": false,
-   "punkteHeim": null,
-   "punkteGast": null,
-   "aufstellungHeim": [],
-   "aufstellungGast": [],
-   "partien": []
+   "punkteHeim": 1,
+   "punkteGast": 4,
+   "aufstellungHeim": [
+    {
+     "name": "Bernhard",
+     "xttvId": null
+    },
+    {
+     "name": "Kurt",
+     "xttvId": null
+    },
+    {
+     "name": "Rene",
+     "xttvId": null
+    }
+   ],
+   "aufstellungGast": [
+    {
+     "name": "David",
+     "xttvId": null
+    },
+    {
+     "name": "Tobias",
+     "xttvId": null
+    },
+    {
+     "name": "Antoni",
+     "xttvId": null
+    }
+   ],
+   "partien": [
+    {
+     "nr": "1",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Bernhard",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "David",
+       "xttvId": null
+      }
+     ],
+     "saetze": "0:3",
+     "saetzeDetail": null,
+     "sieger": "gast",
+     "ersatz": null
+    },
+    {
+     "nr": "2",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Kurt",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Tobias",
+       "xttvId": null
+      }
+     ],
+     "saetze": "1:3",
+     "saetzeDetail": null,
+     "sieger": "gast",
+     "ersatz": null
+    },
+    {
+     "nr": "3",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Rene",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Antoni",
+       "xttvId": null
+      }
+     ],
+     "saetze": "0:3",
+     "saetzeDetail": null,
+     "sieger": "gast",
+     "ersatz": null
+    },
+    {
+     "nr": "4",
+     "art": "Doppel",
+     "heim": [
+      {
+       "name": "Bernhard",
+       "xttvId": null
+      },
+      {
+       "name": "Rene",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Antoni",
+       "xttvId": null
+      },
+      {
+       "name": "Tobias",
+       "xttvId": null
+      }
+     ],
+     "saetze": "3:2",
+     "saetzeDetail": null,
+     "sieger": "heim",
+     "ersatz": null
+    },
+    {
+     "nr": "5",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Bernhard",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Tobias",
+       "xttvId": null
+      }
+     ],
+     "saetze": "2:3",
+     "saetzeDetail": null,
+     "sieger": "gast",
+     "ersatz": null
+    }
+   ]
   },
   {
    "id": 455559,

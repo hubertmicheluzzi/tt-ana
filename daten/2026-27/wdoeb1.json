@@ -1,6 +1,6 @@
 {
  "format": "tt-ana/1",
- "stand": "2026-12-11T22:10:57Z",
+ "stand": "2026-12-12T20:54:51Z",
  "quelle": "xttv-api",
  "saison": "2026/27",
  "bewerb": "wdoeb1",
@@ -7668,15 +7668,250 @@
    "heim": "DOEB1",
    "gast": "POLI1",
    "platztausch": false,
-   "status": "geplant",
+   "status": "gespielt",
    "verschobenVon": null,
    "kampflos": null,
-   "bestaetigt": false,
-   "punkteHeim": null,
-   "punkteGast": null,
-   "aufstellungHeim": [],
-   "aufstellungGast": [],
-   "partien": []
+   "bestaetigt": true,
+   "punkteHeim": 6,
+   "punkteGast": 4,
+   "aufstellungHeim": [
+    {
+     "name": "Armin",
+     "xttvId": null
+    },
+    {
+     "name": "Samuel",
+     "xttvId": null
+    },
+    {
+     "name": "Gerald",
+     "xttvId": null
+    }
+   ],
+   "aufstellungGast": [
+    {
+     "name": "Stephan",
+     "xttvId": null
+    },
+    {
+     "name": "Irene",
+     "xttvId": null
+    },
+    {
+     "name": "Peter",
+     "xttvId": null
+    }
+   ],
+   "partien": [
+    {
+     "nr": "I",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Armin",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Stephan",
+       "xttvId": null
+      }
+     ],
+     "saetze": "3:0",
+     "saetzeDetail": null,
+     "sieger": "heim",
+     "ersatz": null
+    },
+    {
+     "nr": "II",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Samuel",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Irene",
+       "xttvId": null
+      }
+     ],
+     "saetze": "3:2",
+     "saetzeDetail": null,
+     "sieger": "heim",
+     "ersatz": null
+    },
+    {
+     "nr": "III",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Gerald",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Peter",
+       "xttvId": null
+      }
+     ],
+     "saetze": "0:3",
+     "saetzeDetail": null,
+     "sieger": "gast",
+     "ersatz": null
+    },
+    {
+     "nr": "IIIA",
+     "art": "Doppel",
+     "heim": [
+      {
+       "name": "Samuel",
+       "xttvId": null
+      },
+      {
+       "name": "Gerald",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Stephan",
+       "xttvId": null
+      },
+      {
+       "name": "Peter",
+       "xttvId": null
+      }
+     ],
+     "saetze": "0:3",
+     "saetzeDetail": null,
+     "sieger": "gast",
+     "ersatz": null
+    },
+    {
+     "nr": "IV",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Samuel",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Stephan",
+       "xttvId": null
+      }
+     ],
+     "saetze": "3:0",
+     "saetzeDetail": null,
+     "sieger": "heim",
+     "ersatz": null
+    },
+    {
+     "nr": "V",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Armin",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Peter",
+       "xttvId": null
+      }
+     ],
+     "saetze": "0:3",
+     "saetzeDetail": null,
+     "sieger": "gast",
+     "ersatz": null
+    },
+    {
+     "nr": "VI",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Gerald",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Irene",
+       "xttvId": null
+      }
+     ],
+     "saetze": "3:2",
+     "saetzeDetail": null,
+     "sieger": "heim",
+     "ersatz": null
+    },
+    {
+     "nr": "VII",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Samuel",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Peter",
+       "xttvId": null
+      }
+     ],
+     "saetze": "2:3",
+     "saetzeDetail": null,
+     "sieger": "gast",
+     "ersatz": null
+    },
+    {
+     "nr": "VIII",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Gerald",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Stephan",
+       "xttvId": null
+      }
+     ],
+     "saetze": "3:0",
+     "saetzeDetail": null,
+     "sieger": "heim",
+     "ersatz": null
+    },
+    {
+     "nr": "IX",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Armin",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Irene",
+       "xttvId": null
+      }
+     ],
+     "saetze": "3:1",
+     "saetzeDetail": null,
+     "sieger": "heim",
+     "ersatz": null
+    }
+   ]
   },
   {
    "id": 456555,

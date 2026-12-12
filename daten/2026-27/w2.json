@@ -1,6 +1,6 @@
 {
  "format": "tt-ana/1",
- "stand": "2026-12-09T23:17:02Z",
+ "stand": "2026-12-12T06:47:03Z",
  "quelle": "macmini-nextcloud",
  "saison": "2026/27",
  "bewerb": "w2",
@@ -2037,12 +2037,12 @@
    "heim": "TYR1",
    "gast": "DOEB6",
    "platztausch": false,
-   "status": "geplant",
+   "status": "gespielt",
    "verschobenVon": null,
    "kampflos": null,
    "bestaetigt": false,
-   "punkteHeim": null,
-   "punkteGast": null,
+   "punkteHeim": 6,
+   "punkteGast": 3,
    "aufstellungHeim": [],
    "aufstellungGast": [
     {
@@ -2058,7 +2058,196 @@
      "xttvId": null
     }
    ],
-   "partien": []
+   "partien": [
+    {
+     "nr": "I",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Gerald",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "–",
+       "xttvId": null
+      }
+     ],
+     "saetze": "3:2",
+     "saetzeDetail": null,
+     "sieger": "heim",
+     "ersatz": null
+    },
+    {
+     "nr": "II",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Patrick",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Cyril",
+       "xttvId": null
+      }
+     ],
+     "saetze": "3:0",
+     "saetzeDetail": null,
+     "sieger": "heim",
+     "ersatz": null
+    },
+    {
+     "nr": "III",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Manfred",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Thierry",
+       "xttvId": null
+      }
+     ],
+     "saetze": "0:3",
+     "saetzeDetail": null,
+     "sieger": "gast",
+     "ersatz": null
+    },
+    {
+     "nr": "IIIA",
+     "art": "Doppel",
+     "heim": [
+      {
+       "name": "Patrick",
+       "xttvId": null
+      },
+      {
+       "name": "Gerald",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "–",
+       "xttvId": null
+      },
+      {
+       "name": "Thierry",
+       "xttvId": null
+      }
+     ],
+     "saetze": "3:1",
+     "saetzeDetail": null,
+     "sieger": "heim",
+     "ersatz": null
+    },
+    {
+     "nr": "IV",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Gerald",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Cyril",
+       "xttvId": null
+      }
+     ],
+     "saetze": "3:1",
+     "saetzeDetail": null,
+     "sieger": "heim",
+     "ersatz": null
+    },
+    {
+     "nr": "V",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Manfred",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "–",
+       "xttvId": null
+      }
+     ],
+     "saetze": "0:3",
+     "saetzeDetail": null,
+     "sieger": "gast",
+     "ersatz": null
+    },
+    {
+     "nr": "VI",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Patrick",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Thierry",
+       "xttvId": null
+      }
+     ],
+     "saetze": "3:0",
+     "saetzeDetail": null,
+     "sieger": "heim",
+     "ersatz": null
+    },
+    {
+     "nr": "VII",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Manfred",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Cyril",
+       "xttvId": null
+      }
+     ],
+     "saetze": "2:3",
+     "saetzeDetail": null,
+     "sieger": "gast",
+     "ersatz": null
+    },
+    {
+     "nr": "VIII",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Gerald",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Thierry",
+       "xttvId": null
+      }
+     ],
+     "saetze": "3:0",
+     "saetzeDetail": null,
+     "sieger": "heim",
+     "ersatz": null
+    }
+   ]
   },
   {
    "durchgang": 1,
@@ -3014,6 +3203,104 @@
      "unentschieden": 2,
      "niederlagen": 5,
      "einzel": "17:41",
+     "punkte": 2
+    }
+   ]
+  },
+  {
+   "durchgang": 1,
+   "nachRunde": 9,
+   "datum": "2026-12-11",
+   "quelle": "berechnet",
+   "zeilen": [
+    {
+     "platz": 1,
+     "mannschaft": "NFS14",
+     "spiele": 8,
+     "siege": 7,
+     "unentschieden": 0,
+     "niederlagen": 1,
+     "einzel": "44:17",
+     "punkte": 14
+    },
+    {
+     "platz": 2,
+     "mannschaft": "TYR1",
+     "spiele": 8,
+     "siege": 6,
+     "unentschieden": 1,
+     "niederlagen": 1,
+     "einzel": "44:28",
+     "punkte": 13
+    },
+    {
+     "platz": 3,
+     "mannschaft": "LSV13",
+     "spiele": 8,
+     "siege": 5,
+     "unentschieden": 1,
+     "niederlagen": 2,
+     "einzel": "43:25",
+     "punkte": 11
+    },
+    {
+     "platz": 4,
+     "mannschaft": "SGPF13",
+     "spiele": 8,
+     "siege": 5,
+     "unentschieden": 1,
+     "niederlagen": 2,
+     "einzel": "41:29",
+     "punkte": 11
+    },
+    {
+     "platz": 5,
+     "mannschaft": "SKFL21",
+     "spiele": 7,
+     "siege": 4,
+     "unentschieden": 0,
+     "niederlagen": 3,
+     "einzel": "33:27",
+     "punkte": 8
+    },
+    {
+     "platz": 6,
+     "mannschaft": "OLYM9",
+     "spiele": 7,
+     "siege": 1,
+     "unentschieden": 2,
+     "niederlagen": 4,
+     "einzel": "26:36",
+     "punkte": 4
+    },
+    {
+     "platz": 7,
+     "mannschaft": "GEB2",
+     "spiele": 7,
+     "siege": 1,
+     "unentschieden": 1,
+     "niederlagen": 5,
+     "einzel": "16:38",
+     "punkte": 3
+    },
+    {
+     "platz": 8,
+     "mannschaft": "EDEN13",
+     "spiele": 7,
+     "siege": 1,
+     "unentschieden": 0,
+     "niederlagen": 6,
+     "einzel": "18:38",
+     "punkte": 2
+    },
+    {
+     "platz": 9,
+     "mannschaft": "DOEB6",
+     "spiele": 8,
+     "siege": 0,
+     "unentschieden": 2,
+     "niederlagen": 6,
+     "einzel": "20:47",
      "punkte": 2
     }
    ]
