@@ -2013,16 +2013,16 @@
    "datum": "2026-12-10",
    "heim": "EDEN13",
    "gast": "GEB2",
-   "status": "geplant",
-   "punkteHeim": null,
-   "punkteGast": null,
+   "status": "gespielt",
+   "punkteHeim": 1,
+   "punkteGast": 6,
    "id": null,
    "zeit": null,
    "datumGenau": true,
    "platztausch": false,
    "verschobenVon": null,
    "kampflos": null,
-   "bestaetigt": false,
+   "bestaetigt": true,
    "aufstellungHeim": [],
    "aufstellungGast": [],
    "partien": []
@@ -3210,7 +3210,7 @@
   {
    "durchgang": 1,
    "nachRunde": 9,
-   "datum": "2026-12-11",
+   "datum": "2026-12-13",
    "quelle": "berechnet",
    "zeilen": [
     {
@@ -3265,6 +3265,16 @@
     },
     {
      "platz": 6,
+     "mannschaft": "GEB2",
+     "spiele": 8,
+     "siege": 2,
+     "unentschieden": 1,
+     "niederlagen": 5,
+     "einzel": "22:39",
+     "punkte": 5
+    },
+    {
+     "platz": 7,
      "mannschaft": "OLYM9",
      "spiele": 7,
      "siege": 1,
@@ -3274,23 +3284,13 @@
      "punkte": 4
     },
     {
-     "platz": 7,
-     "mannschaft": "GEB2",
-     "spiele": 7,
-     "siege": 1,
-     "unentschieden": 1,
-     "niederlagen": 5,
-     "einzel": "16:38",
-     "punkte": 3
-    },
-    {
      "platz": 8,
      "mannschaft": "EDEN13",
-     "spiele": 7,
+     "spiele": 8,
      "siege": 1,
      "unentschieden": 0,
-     "niederlagen": 6,
-     "einzel": "18:38",
+     "niederlagen": 7,
+     "einzel": "19:44",
      "punkte": 2
     },
     {

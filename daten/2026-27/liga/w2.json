@@ -328,9 +328,9 @@
    "datum": "2026-12-10",
    "heim": "EDEN13",
    "gast": "GEB2",
-   "status": "geplant",
-   "punkteHeim": null,
-   "punkteGast": null
+   "status": "gespielt",
+   "punkteHeim": 1,
+   "punkteGast": 6
   },
   {
    "durchgang": 1,
