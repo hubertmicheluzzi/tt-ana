@@ -1,6 +1,6 @@
 {
  "format": "tt-ana/1",
- "stand": "2026-12-12T20:54:51Z",
+ "stand": "2026-12-14T23:00:11Z",
  "quelle": "xttv-api",
  "saison": "2026/27",
  "bewerb": "wdoeb1",
@@ -8332,7 +8332,7 @@
    "status": "gespielt",
    "verschobenVon": null,
    "kampflos": null,
-   "bestaetigt": false,
+   "bestaetigt": true,
    "punkteHeim": 6,
    "punkteGast": 3,
    "aufstellungHeim": [
@@ -8523,7 +8523,7 @@
    "status": "gespielt",
    "verschobenVon": null,
    "kampflos": null,
-   "bestaetigt": false,
+   "bestaetigt": true,
    "punkteHeim": 6,
    "punkteGast": 4,
    "aufstellungHeim": [
