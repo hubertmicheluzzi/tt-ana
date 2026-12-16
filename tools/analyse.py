@@ -39,6 +39,10 @@ Regeln:
 - Halte die Spielstärke-Grenzen ein (Abschnitt SPIELSTÄRKE in den Daten): schlag nur Aufstellungen vor, die dort als erlaubt gelten.
   Wer über der Einzelgrenze liegt, darf in dieser Mannschaft nicht spielen. Bei einer Summengrenze zählen die drei Einzelspieler, das Doppel zählt nicht.
   Weise auf Spieler hin, die knapp an einer Grenze liegen.
+- Abschnitt DURCHGANG/KLASSE in den Daten: Ist unser Durchgang abgeschlossen, enthält "Form und Tabelle" ein ausdrückliches Fazit
+  zum Durchgang (Bilanz S-U-N und Punkte, Platz, Vergleich mit dem Saisonziel, falls eines in den Daten steht; sonst mit dem,
+  was nach der Tabelle realistisch ist) und sagt klar, ob die Tabelle schon endgültig ist oder noch Spiele anderer Mannschaften fehlen.
+  Eine spielfreie Runde ist kein fehlendes Spiel.
 
 Aufbau (genau diese Überschriften, jeweils mit "## " am Zeilenanfang):
 ## Kurzfazit
@@ -101,6 +105,7 @@ def zusammenfassung(bid, konf, k_saison, daten, heute):
         z.append('')
     if konf['typ'] != 'cup':
         zeilen, quelle = aktuelle_tabelle(daten, pk, konf)
+        z.extend(durchgang_text(konf, daten, zeilen))
         z.append(f'TABELLE ({quelle}): Platz Mannschaft Spiele S-U-N Spielpunkte Punkte')
         for t in zeilen:
             z.append(f'{t["platz"]}. {t["mannschaft"]} {t["spiele"]} {t["siege"]}-{t["unentschieden"]}-{t["niederlagen"]} '
@@ -154,6 +159,64 @@ def zusammenfassung(bid, konf, k_saison, daten, heute):
         if s['status'] == 'gespielt' and s['punkteHeim'] is not None and F not in (s['heim'], s['gast']):
             z.append(f'{s["datum"]} {s["heim"]} – {s["gast"]} {s["punkteHeim"]}:{s["punkteGast"]}')
     return '\n'.join(z) + '\n'
+
+
+def durchgang_text(konf, daten, zeilen):
+    """Zeilen DURCHGANG und KLASSE: ist unser Durchgang fertig (mit Spielfrei-Runde), wie weit ist die ganze Klasse,
+    ist die Tabelle vorläufig oder endgültig. Für alle Ligen (nicht Cup); bei Play-off nur im 1. Durchgang."""
+    F = daten['fokus']
+    teams = {t['mannschaft'] for t in zeilen} or {x for s in daten['spiele'] for x in (s['heim'], s['gast'])}
+    n = len(teams)
+    if n < 2:
+        return []
+    gespielt = lambda s: s['status'] == 'gespielt' and s['punkteHeim'] is not None
+    eigene = [s for s in daten['spiele'] if F in (s['heim'], s['gast'])]
+    eg = [s for s in eigene if gespielt(s)]
+    dg = max((s['durchgang'] for s in eg), default=1)
+    if konf.get('playoff') and dg > 1:
+        return []                                              # 2. Durchgang in Gruppen, eigene Logik
+    pro_team, pro_dg = n - 1, n * (n - 1) // 2
+    runden_dg = n if n % 2 else n - 1                          # ungerade Mannschaftszahl: jede Runde hat eine Mannschaft frei
+    runden_dg = max([runden_dg] + [s['runde'] for s in daten['spiele'] if s['durchgang'] == dg])
+    im_dg = [s for s in eigene if s['durchgang'] == dg]
+    fertig = [s for s in im_dg if gespielt(s)]
+    offen = [s for s in im_dg if not gespielt(s) and s['status'] != 'abgesagt']
+    frei = sorted(set(range(1, runden_dg + 1)) - {s['runde'] for s in im_dg})
+    frei_t = (', ' + ', '.join(f'R{r}' for r in frei) + ' spielfrei') if frei else ''
+    unbest = sorted(s['runde'] for s in fertig if not s.get('bestaetigt'))
+    unbest_t = ('; Ergebnis ' + ', '.join(f'R{r}' for r in unbest) + ' noch nicht bestätigt') if unbest else ''
+    if len(fertig) >= pro_team and not offen:
+        zeile = f'DURCHGANG: {dg}. Durchgang für {F} abgeschlossen ({len(fertig)} von {pro_team} Spielen{frei_t}{unbest_t}).'
+    else:
+        zeile = (f'DURCHGANG: {dg}. Durchgang für {F} läuft ({len(fertig)} von {pro_team} Spielen gespielt{frei_t}{unbest_t}'
+                 + (f', offen: {", ".join(f"R{s["runde"]}" for s in sorted(offen, key=lambda s: s["runde"]))}' if offen else '') + ').')
+    z = [zeile]
+
+    # Klasse: alle Spiele da (WTTV) -> direkt zählen; nur eigene Spiele (VÖB) -> aus der Spalte "spiele" der Tabelle
+    alle_da = any(F not in (s['heim'], s['gast']) for s in daten['spiele'])
+    if alle_da:
+        k = sum(1 for s in daten['spiele'] if s['durchgang'] == dg and gespielt(s))
+    elif zeilen:
+        summe = sum(t['spiele'] for t in zeilen) // 2
+        k = summe - pro_dg * (dg - 1)                          # frühere Durchgänge gelten als vollständig
+        if dg > 1 and summe < pro_dg * (dg - 1):
+            k = None
+    else:
+        k = None
+    ende = 'Endstand Hinrunde' if dg == 1 else f'Endstand {dg}. Durchgang'
+    if k is None:
+        z.append(f'KLASSE: Stand des {dg}. Durchgangs der ganzen Klasse unbekannt (keine Tabelle), Tabelle als vorläufig behandeln.')
+    elif k >= pro_dg:
+        z.append(f'KLASSE: {dg}. Durchgang vollständig ({pro_dg} von {pro_dg} Spielen, {n} Mannschaften), Tabelle = {ende}.')
+    else:
+        z.append(f'KLASSE: {dg}. Durchgang zu {k} von {pro_dg} Spielen gespielt ({n} Mannschaften; noch offen: {pro_dg - k} '
+                 f'Spiel{"" if pro_dg - k == 1 else "e"}, Tabelle vorläufig).')
+    if zeilen:
+        wir = next((t for t in zeilen if t['mannschaft'] == F), None)
+        if wir and wir['spiele'] < len([s for s in eg if s['durchgang'] <= dg]):
+            z.append(f'HINWEIS: Die Tabelle enthält erst {wir["spiele"]} unserer {len(eg)} gespielten Spiele (Verbandstabelle noch nicht nachgezogen).')
+    z.append('')
+    return z
 
 
 def einzelspieler(s, seite):
@@ -259,10 +322,11 @@ def nach_html(text):
     return '\n'.join(aus)
 
 
-def seite(bid, konf, f, analyse, zeit, key='', iso=''):
-    stand = f' · Stand nach {analyse_stand.runde_text(key)}' if key else ''
+def seite(bid, konf, f, analyse, zeit, key='', iso='', gespielt=''):
+    stand = f' · Stand nach {analyse_stand.beschriftung(key, gespielt)}' if key or gespielt else ''
+    marke = f'{key}|{iso}' + (f'|{gespielt}' if gespielt and gespielt != key else '')
     return (SEITE.replace('__TITEL__', html.escape(konf['label']))
-            .replace('__MARKE__', f'<meta name="ttana-analyse" content="{key}|{iso}">')
+            .replace('__MARKE__', f'<meta name="ttana-analyse" content="{marke}">')
             .replace('__STAND__', stand)
             .replace('__FARBE__', f).replace('__BID__', bid).replace('__ZEIT__', zeit)
             .replace('__ACTIONS__', ACTIONS_URL).replace('__INHALT__', nach_html(analyse)))
@@ -288,6 +352,16 @@ __INHALT__
 <p class="fuss">Von Claude aus den Ergebnisdaten geschrieben, kann Fehler enthalten. Eine neue Analyse entsteht automatisch, sobald die nächste Runde fertig ist (beim Datenabruf zweimal täglich). Sofort neu erstellen: <a href="__ACTIONS__">GitHub → Claude-Analyse → Run workflow</a> (nur mit Anmeldung).</p>
 </main></body></html>
 '''
+
+
+def letzte_gespielte(daten, cup):
+    """Runden-Key der letzten gespielten Runde der eigenen Mannschaft, bestätigt oder nicht."""
+    F = daten['fokus']
+    g = [s for s in daten['spiele'] if F in (s['heim'], s['gast']) and s['status'] == 'gespielt' and s['punkteHeim'] is not None]
+    if not g:
+        return ''
+    s = max(g, key=lambda s: (s['durchgang'], s['datum'], s['runde']))
+    return analyse_stand.runde_key({'dg': s['durchgang'], 'r': s['runde']}, cup)
 
 
 def finde(eingabe, bewerbe):
@@ -351,12 +425,16 @@ def main():
     alt = analyse_stand.lies(pfad)
     if alt:                                                # bisherige Analyse bleibt als ältere Analyse erhalten
         name = analyse_stand.archiv_name(a.bewerb, alt)
+        if os.path.exists(os.path.join(ROOT, 'seiten', name)) and alt[1]:   # ältere Analyse nie überschreiben
+            name = f'analyse_{a.bewerb}_{alt[1][:10]}.html'
         shutil.copyfile(pfad, os.path.join(ROOT, 'seiten', name))
         print(f'bisherige Analyse aufgehoben: seiten/{name}')
     runden = archiv_runden(daten, konf)
-    key = analyse_stand.runde_key(runden[-1], konf['typ'] == 'cup') if runden else ''
+    cup = konf['typ'] == 'cup'
+    key = analyse_stand.runde_key(runden[-1], cup) if runden else ''
+    gespielt = letzte_gespielte(daten, cup)
     with open(pfad, 'w', encoding='utf-8') as fh:
-        fh.write(seite(a.bewerb, konf, f, analyse, jetzt.strftime('%d.%m.%Y %H:%M'), key, jetzt.strftime('%Y-%m-%d %H:%M')))
+        fh.write(seite(a.bewerb, konf, f, analyse, jetzt.strftime('%d.%m.%Y %H:%M'), key, jetzt.strftime('%Y-%m-%d %H:%M'), gespielt))
     print(f'geschrieben: seiten/analyse_{a.bewerb}.html')
 
 
