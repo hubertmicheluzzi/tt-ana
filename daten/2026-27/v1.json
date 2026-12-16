@@ -1,6 +1,6 @@
 {
  "format": "tt-ana/1",
- "stand": "2026-12-12T06:47:03Z",
+ "stand": "2026-12-16T00:25:45Z",
  "quelle": "macmini-nextcloud",
  "saison": "2026/27",
  "bewerb": "v1",
@@ -1808,18 +1808,18 @@
    "id": null,
    "durchgang": 1,
    "runde": 11,
-   "datum": "2027-12-31",
+   "datum": "2026-12-15",
    "zeit": "18:00",
    "datumGenau": true,
    "heim": "DÖB 1",
    "gast": "WN 1",
    "platztausch": false,
-   "status": "geplant",
+   "status": "gespielt",
    "verschobenVon": null,
    "kampflos": null,
    "bestaetigt": false,
-   "punkteHeim": null,
-   "punkteGast": null,
+   "punkteHeim": 6,
+   "punkteGast": 2,
    "aufstellungHeim": [
     {
      "name": "Bary",
@@ -1830,12 +1830,185 @@
      "xttvId": null
     },
     {
+     "name": "Richi",
+     "xttvId": null
+    },
+    {
      "name": "HM",
      "xttvId": null
     }
    ],
    "aufstellungGast": [],
-   "partien": []
+   "partien": [
+    {
+     "nr": "I",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Bary",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Simon",
+       "xttvId": null
+      }
+     ],
+     "saetze": "3:2",
+     "saetzeDetail": null,
+     "sieger": "heim",
+     "ersatz": null
+    },
+    {
+     "nr": "II",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Richi",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Chiril",
+       "xttvId": null
+      }
+     ],
+     "saetze": "0:3",
+     "saetzeDetail": null,
+     "sieger": "gast",
+     "ersatz": null
+    },
+    {
+     "nr": "III",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Georg",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Gerd",
+       "xttvId": null
+      }
+     ],
+     "saetze": "3:1",
+     "saetzeDetail": null,
+     "sieger": "heim",
+     "ersatz": null
+    },
+    {
+     "nr": "IIIA",
+     "art": "Doppel",
+     "heim": [
+      {
+       "name": "Georg",
+       "xttvId": null
+      },
+      {
+       "name": "HM",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Simon",
+       "xttvId": null
+      },
+      {
+       "name": "Chiril",
+       "xttvId": null
+      }
+     ],
+     "saetze": "3:2",
+     "saetzeDetail": null,
+     "sieger": "heim",
+     "ersatz": null
+    },
+    {
+     "nr": "IV",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Bary",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Chiril",
+       "xttvId": null
+      }
+     ],
+     "saetze": "3:1",
+     "saetzeDetail": null,
+     "sieger": "heim",
+     "ersatz": null
+    },
+    {
+     "nr": "V",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Georg",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Simon",
+       "xttvId": null
+      }
+     ],
+     "saetze": "3:0",
+     "saetzeDetail": null,
+     "sieger": "heim",
+     "ersatz": null
+    },
+    {
+     "nr": "VI",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Richi",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Gerd",
+       "xttvId": null
+      }
+     ],
+     "saetze": "0:3",
+     "saetzeDetail": null,
+     "sieger": "gast",
+     "ersatz": null
+    },
+    {
+     "nr": "VII",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Georg",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Chiril",
+       "xttvId": null
+      }
+     ],
+     "saetze": "3:2",
+     "saetzeDetail": null,
+     "sieger": "heim",
+     "ersatz": null
+    }
+   ]
   },
   {
    "id": null,
@@ -2143,6 +2316,124 @@
      "unentschieden": 0,
      "niederlagen": 7,
      "einzel": "26:45",
+     "punkte": 6
+    },
+    {
+     "platz": 11,
+     "mannschaft": "ORF 1",
+     "spiele": 9,
+     "siege": 1,
+     "unentschieden": 2,
+     "niederlagen": 6,
+     "einzel": "28:50",
+     "punkte": 5
+    }
+   ]
+  },
+  {
+   "durchgang": 1,
+   "nachRunde": 11,
+   "datum": "2026-12-16",
+   "quelle": "xttv",
+   "zeilen": [
+    {
+     "platz": 1,
+     "mannschaft": "BRZ 2",
+     "spiele": 9,
+     "siege": 8,
+     "unentschieden": 0,
+     "niederlagen": 1,
+     "einzel": "50:23",
+     "punkte": 24
+    },
+    {
+     "platz": 2,
+     "mannschaft": "BTTC 1",
+     "spiele": 10,
+     "siege": 7,
+     "unentschieden": 1,
+     "niederlagen": 2,
+     "einzel": "53:24",
+     "punkte": 22
+    },
+    {
+     "platz": 3,
+     "mannschaft": "DÖB 1",
+     "spiele": 10,
+     "siege": 7,
+     "unentschieden": 1,
+     "niederlagen": 2,
+     "einzel": "55:28",
+     "punkte": 22
+    },
+    {
+     "platz": 4,
+     "mannschaft": "WN 1",
+     "spiele": 10,
+     "siege": 6,
+     "unentschieden": 1,
+     "niederlagen": 3,
+     "einzel": "47:33",
+     "punkte": 19
+    },
+    {
+     "platz": 5,
+     "mannschaft": "OWA 2",
+     "spiele": 10,
+     "siege": 6,
+     "unentschieden": 0,
+     "niederlagen": 4,
+     "einzel": "49:39",
+     "punkte": 18
+    },
+    {
+     "platz": 6,
+     "mannschaft": "WILI 4",
+     "spiele": 10,
+     "siege": 4,
+     "unentschieden": 1,
+     "niederlagen": 5,
+     "einzel": "42:44",
+     "punkte": 13
+    },
+    {
+     "platz": 7,
+     "mannschaft": "SKH 1",
+     "spiele": 10,
+     "siege": 3,
+     "unentschieden": 2,
+     "niederlagen": 5,
+     "einzel": "33:53",
+     "punkte": 11
+    },
+    {
+     "platz": 8,
+     "mannschaft": "BKA 1",
+     "spiele": 10,
+     "siege": 3,
+     "unentschieden": 0,
+     "niederlagen": 7,
+     "einzel": "32:51",
+     "punkte": 9
+    },
+    {
+     "platz": 9,
+     "mannschaft": "LAND 1",
+     "spiele": 10,
+     "siege": 2,
+     "unentschieden": 2,
+     "niederlagen": 6,
+     "einzel": "34:55",
+     "punkte": 8
+    },
+    {
+     "platz": 10,
+     "mannschaft": "FJB 2",
+     "spiele": 10,
+     "siege": 2,
+     "unentschieden": 0,
+     "niederlagen": 8,
+     "einzel": "28:51",
      "punkte": 6
     },
     {

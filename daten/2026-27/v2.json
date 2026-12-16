@@ -1,6 +1,6 @@
 {
  "format": "tt-ana/1",
- "stand": "2026-12-12T06:47:03Z",
+ "stand": "2026-12-16T00:25:45Z",
  "quelle": "macmini-nextcloud",
  "saison": "2026/27",
  "bewerb": "v2",
@@ -2258,12 +2258,12 @@
    "heim": "HG I 3",
    "gast": "DÖB 2",
    "platztausch": false,
-   "status": "geplant",
+   "status": "gespielt",
    "verschobenVon": null,
    "kampflos": null,
-   "bestaetigt": false,
-   "punkteHeim": null,
-   "punkteGast": null,
+   "bestaetigt": true,
+   "punkteHeim": 6,
+   "punkteGast": 4,
    "aufstellungHeim": [],
    "aufstellungGast": [
     {
@@ -2279,7 +2279,216 @@
      "xttvId": null
     }
    ],
-   "partien": []
+   "partien": [
+    {
+     "nr": "I",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Sonita",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Cyril",
+       "xttvId": null
+      }
+     ],
+     "saetze": "3:0",
+     "saetzeDetail": null,
+     "sieger": "heim",
+     "ersatz": null
+    },
+    {
+     "nr": "II",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Wilhelm",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Fabi",
+       "xttvId": null
+      }
+     ],
+     "saetze": "1:3",
+     "saetzeDetail": null,
+     "sieger": "gast",
+     "ersatz": null
+    },
+    {
+     "nr": "III",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Moritz",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Adi",
+       "xttvId": null
+      }
+     ],
+     "saetze": "2:3",
+     "saetzeDetail": null,
+     "sieger": "gast",
+     "ersatz": null
+    },
+    {
+     "nr": "IIIA",
+     "art": "Doppel",
+     "heim": [
+      {
+       "name": "Wilhelm",
+       "xttvId": null
+      },
+      {
+       "name": "Moritz",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Cyril",
+       "xttvId": null
+      },
+      {
+       "name": "Adi",
+       "xttvId": null
+      }
+     ],
+     "saetze": "3:1",
+     "saetzeDetail": null,
+     "sieger": "heim",
+     "ersatz": null
+    },
+    {
+     "nr": "IV",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Sonita",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Fabi",
+       "xttvId": null
+      }
+     ],
+     "saetze": "3:0",
+     "saetzeDetail": null,
+     "sieger": "heim",
+     "ersatz": null
+    },
+    {
+     "nr": "V",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Moritz",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Cyril",
+       "xttvId": null
+      }
+     ],
+     "saetze": "3:1",
+     "saetzeDetail": null,
+     "sieger": "heim",
+     "ersatz": null
+    },
+    {
+     "nr": "VI",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Wilhelm",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Adi",
+       "xttvId": null
+      }
+     ],
+     "saetze": "3:2",
+     "saetzeDetail": null,
+     "sieger": "heim",
+     "ersatz": null
+    },
+    {
+     "nr": "VII",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Moritz",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Fabi",
+       "xttvId": null
+      }
+     ],
+     "saetze": "2:3",
+     "saetzeDetail": null,
+     "sieger": "gast",
+     "ersatz": null
+    },
+    {
+     "nr": "VIII",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Sonita",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Adi",
+       "xttvId": null
+      }
+     ],
+     "saetze": "2:3",
+     "saetzeDetail": null,
+     "sieger": "gast",
+     "ersatz": null
+    },
+    {
+     "nr": "IX",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Wilhelm",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Cyril",
+       "xttvId": null
+      }
+     ],
+     "saetze": "3:2",
+     "saetzeDetail": null,
+     "sieger": "heim",
+     "ersatz": null
+    }
+   ]
   },
   {
    "id": null,
@@ -2755,6 +2964,134 @@
      "unentschieden": 1,
      "niederlagen": 8,
      "einzel": "24:59",
+     "punkte": 4
+    }
+   ]
+  },
+  {
+   "durchgang": 1,
+   "nachRunde": 11,
+   "datum": "2026-12-16",
+   "quelle": "xttv",
+   "zeilen": [
+    {
+     "platz": 1,
+     "mannschaft": "LENZ 2",
+     "spiele": 11,
+     "siege": 10,
+     "unentschieden": 1,
+     "niederlagen": 0,
+     "einzel": "68:22",
+     "punkte": 31
+    },
+    {
+     "platz": 2,
+     "mannschaft": "KÖST 1",
+     "spiele": 11,
+     "siege": 7,
+     "unentschieden": 2,
+     "niederlagen": 2,
+     "einzel": "55:36",
+     "punkte": 23
+    },
+    {
+     "platz": 3,
+     "mannschaft": "OLY 4",
+     "spiele": 11,
+     "siege": 7,
+     "unentschieden": 0,
+     "niederlagen": 4,
+     "einzel": "51:36",
+     "punkte": 21
+    },
+    {
+     "platz": 4,
+     "mannschaft": "POST 4",
+     "spiele": 10,
+     "siege": 5,
+     "unentschieden": 2,
+     "niederlagen": 3,
+     "einzel": "48:38",
+     "punkte": 17
+    },
+    {
+     "platz": 5,
+     "mannschaft": "FSF 3",
+     "spiele": 11,
+     "siege": 5,
+     "unentschieden": 1,
+     "niederlagen": 5,
+     "einzel": "51:43",
+     "punkte": 16
+    },
+    {
+     "platz": 6,
+     "mannschaft": "HG I 3",
+     "spiele": 11,
+     "siege": 4,
+     "unentschieden": 4,
+     "niederlagen": 3,
+     "einzel": "53:49",
+     "punkte": 16
+    },
+    {
+     "platz": 7,
+     "mannschaft": "BKA 3",
+     "spiele": 11,
+     "siege": 5,
+     "unentschieden": 0,
+     "niederlagen": 6,
+     "einzel": "41:48",
+     "punkte": 15
+    },
+    {
+     "platz": 8,
+     "mannschaft": "ATTW 4",
+     "spiele": 11,
+     "siege": 4,
+     "unentschieden": 1,
+     "niederlagen": 6,
+     "einzel": "38:54",
+     "punkte": 13
+    },
+    {
+     "platz": 9,
+     "mannschaft": "KSVUW 3",
+     "spiele": 11,
+     "siege": 4,
+     "unentschieden": 0,
+     "niederlagen": 7,
+     "einzel": "40:53",
+     "punkte": 12
+    },
+    {
+     "platz": 10,
+     "mannschaft": "DÖB 2",
+     "spiele": 11,
+     "siege": 3,
+     "unentschieden": 2,
+     "niederlagen": 6,
+     "einzel": "42:56",
+     "punkte": 11
+    },
+    {
+     "platz": 11,
+     "mannschaft": "ATTW 5",
+     "spiele": 10,
+     "siege": 2,
+     "unentschieden": 2,
+     "niederlagen": 6,
+     "einzel": "39:52",
+     "punkte": 8
+    },
+    {
+     "platz": 12,
+     "mannschaft": "LAND 2",
+     "spiele": 11,
+     "siege": 1,
+     "unentschieden": 1,
+     "niederlagen": 9,
+     "einzel": "26:65",
      "punkte": 4
     }
    ]

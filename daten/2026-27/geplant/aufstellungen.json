@@ -1,6 +1,6 @@
 {
  "quelle": "doeb-termine/data/termine.json",
- "stand": "2026-12-12T06:47:03Z",
+ "stand": "2026-12-16T00:25:45Z",
  "bewerbe": {
   "w1": [
    {
@@ -16,32 +16,8 @@
    }
   ],
   "w2": [],
-  "v1": [
-   {
-    "durchgang": 1,
-    "runde": 11,
-    "datum": "2027-12-31",
-    "gegner": "WN 1",
-    "spieler": [
-     "Bary",
-     "Georg",
-     "HM"
-    ]
-   }
-  ],
-  "v2": [
-   {
-    "durchgang": 1,
-    "runde": 11,
-    "datum": "2026-12-09",
-    "gegner": "HG I 3",
-    "spieler": [
-     "Fabi",
-     "Cyril",
-     "Adi"
-    ]
-   }
-  ],
+  "v1": [],
+  "v2": [],
   "cupc": [
    {
     "durchgang": 1,
