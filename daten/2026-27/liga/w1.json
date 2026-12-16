@@ -438,9 +438,9 @@
    "datum": "2026-12-16",
    "heim": "LENZ4",
    "gast": "SSH2",
-   "status": "geplant",
-   "punkteHeim": null,
-   "punkteGast": null
+   "status": "gespielt",
+   "punkteHeim": 0,
+   "punkteGast": 7
   },
   {
    "durchgang": 1,

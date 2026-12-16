@@ -2275,16 +2275,16 @@
    "datum": "2026-12-15",
    "heim": "SKFL21",
    "gast": "OLYM9",
-   "status": "geplant",
-   "punkteHeim": null,
-   "punkteGast": null,
+   "status": "gespielt",
+   "punkteHeim": 5,
+   "punkteGast": 5,
    "id": null,
    "zeit": null,
    "datumGenau": true,
    "platztausch": false,
    "verschobenVon": null,
    "kampflos": null,
-   "bestaetigt": false,
+   "bestaetigt": true,
    "aufstellungHeim": [],
    "aufstellungGast": [],
    "partien": []
@@ -3210,7 +3210,7 @@
   {
    "durchgang": 1,
    "nachRunde": 9,
-   "datum": "2026-12-13",
+   "datum": "2026-12-16",
    "quelle": "berechnet",
    "zeilen": [
     {
@@ -3256,15 +3256,25 @@
     {
      "platz": 5,
      "mannschaft": "SKFL21",
-     "spiele": 7,
+     "spiele": 8,
      "siege": 4,
-     "unentschieden": 0,
+     "unentschieden": 1,
      "niederlagen": 3,
-     "einzel": "33:27",
-     "punkte": 8
+     "einzel": "38:32",
+     "punkte": 9
     },
     {
      "platz": 6,
+     "mannschaft": "OLYM9",
+     "spiele": 8,
+     "siege": 1,
+     "unentschieden": 3,
+     "niederlagen": 4,
+     "einzel": "31:41",
+     "punkte": 5
+    },
+    {
+     "platz": 7,
      "mannschaft": "GEB2",
      "spiele": 8,
      "siege": 2,
@@ -3272,16 +3282,6 @@
      "niederlagen": 5,
      "einzel": "22:39",
      "punkte": 5
-    },
-    {
-     "platz": 7,
-     "mannschaft": "OLYM9",
-     "spiele": 7,
-     "siege": 1,
-     "unentschieden": 2,
-     "niederlagen": 4,
-     "einzel": "26:36",
-     "punkte": 4
     },
     {
      "platz": 8,

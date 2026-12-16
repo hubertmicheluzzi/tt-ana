@@ -1,6 +1,6 @@
 {
  "format": "tt-ana/1",
- "stand": "2026-12-16T00:30:48Z",
+ "stand": "2026-12-16T23:28:46Z",
  "quelle": "xttv-api",
  "saison": "2026/27",
  "bewerb": "wcupsenb",
@@ -1247,7 +1247,7 @@
    "status": "gespielt",
    "verschobenVon": null,
    "kampflos": null,
-   "bestaetigt": false,
+   "bestaetigt": true,
    "punkteHeim": 2,
    "punkteGast": 3,
    "aufstellungHeim": [

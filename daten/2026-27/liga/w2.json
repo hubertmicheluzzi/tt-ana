@@ -358,9 +358,9 @@
    "datum": "2026-12-15",
    "heim": "SKFL21",
    "gast": "OLYM9",
-   "status": "geplant",
-   "punkteHeim": null,
-   "punkteGast": null
+   "status": "gespielt",
+   "punkteHeim": 5,
+   "punkteGast": 5
   },
   {
    "durchgang": 2,

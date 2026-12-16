@@ -2420,16 +2420,16 @@
    "datum": "2026-12-16",
    "heim": "LENZ4",
    "gast": "SSH2",
-   "status": "geplant",
-   "punkteHeim": null,
-   "punkteGast": null,
+   "status": "gespielt",
+   "punkteHeim": 0,
+   "punkteGast": 7,
    "id": null,
    "zeit": null,
    "datumGenau": true,
    "platztausch": false,
    "verschobenVon": null,
    "kampflos": null,
-   "bestaetigt": false,
+   "bestaetigt": true,
    "aufstellungHeim": [],
    "aufstellungGast": [],
    "partien": []
@@ -3480,7 +3480,7 @@
   {
    "durchgang": 1,
    "nachRunde": 8,
-   "datum": "2026-12-12",
+   "datum": "2026-12-16",
    "quelle": "berechnet",
    "zeilen": [
     {
@@ -3515,6 +3515,16 @@
     },
     {
      "platz": 4,
+     "mannschaft": "SSH2",
+     "spiele": 9,
+     "siege": 4,
+     "unentschieden": 2,
+     "niederlagen": 3,
+     "einzel": "43:35",
+     "punkte": 10
+    },
+    {
+     "platz": 5,
      "mannschaft": "LSV6",
      "spiele": 9,
      "siege": 3,
@@ -3522,16 +3532,6 @@
      "niederlagen": 3,
      "einzel": "42:44",
      "punkte": 9
-    },
-    {
-     "platz": 5,
-     "mannschaft": "SSH2",
-     "spiele": 8,
-     "siege": 3,
-     "unentschieden": 2,
-     "niederlagen": 3,
-     "einzel": "36:35",
-     "punkte": 8
     },
     {
      "platz": 6,
@@ -3556,11 +3556,11 @@
     {
      "platz": 8,
      "mannschaft": "LENZ4",
-     "spiele": 8,
+     "spiele": 9,
      "siege": 3,
      "unentschieden": 0,
-     "niederlagen": 5,
-     "einzel": "30:41",
+     "niederlagen": 6,
+     "einzel": "30:48",
      "punkte": 6
     },
     {
