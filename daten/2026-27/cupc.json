@@ -1,6 +1,6 @@
 {
  "format": "tt-ana/1",
- "stand": "2026-12-16T00:30:29Z",
+ "stand": "2026-12-17T21:23:30Z",
  "quelle": "xttv-api",
  "saison": "2026/27",
  "bewerb": "cupc",
@@ -3046,7 +3046,7 @@
    "status": "gespielt",
    "verschobenVon": null,
    "kampflos": null,
-   "bestaetigt": false,
+   "bestaetigt": true,
    "punkteHeim": 1,
    "punkteGast": 4,
    "aufstellungHeim": [
