@@ -1,6 +1,6 @@
 {
  "format": "tt-ana/1",
- "stand": "2026-12-16T14:53:17Z",
+ "stand": "2026-12-18T10:17:02Z",
  "quelle": "macmini-nextcloud",
  "saison": "2026/27",
  "bewerb": "w2",
@@ -2406,7 +2406,16 @@
    "punkteHeim": null,
    "punkteGast": null,
    "aufstellungHeim": [],
-   "aufstellungGast": [],
+   "aufstellungGast": [
+    {
+     "name": "Thierry",
+     "xttvId": null
+    },
+    {
+     "name": "Thom",
+     "xttvId": null
+    }
+   ],
    "partien": []
   },
   {
@@ -2525,7 +2534,16 @@
    "bestaetigt": false,
    "punkteHeim": null,
    "punkteGast": null,
-   "aufstellungHeim": [],
+   "aufstellungHeim": [
+    {
+     "name": "Norbert",
+     "xttvId": null
+    },
+    {
+     "name": "Thom",
+     "xttvId": null
+    }
+   ],
    "aufstellungGast": [],
    "partien": []
   },
@@ -2546,7 +2564,16 @@
    "punkteHeim": null,
    "punkteGast": null,
    "aufstellungHeim": [],
-   "aufstellungGast": [],
+   "aufstellungGast": [
+    {
+     "name": "Thierry",
+     "xttvId": null
+    },
+    {
+     "name": "Thom",
+     "xttvId": null
+    }
+   ],
    "partien": []
   },
   {
@@ -2685,7 +2712,16 @@
    "bestaetigt": false,
    "punkteHeim": null,
    "punkteGast": null,
-   "aufstellungHeim": [],
+   "aufstellungHeim": [
+    {
+     "name": "Norbert",
+     "xttvId": null
+    },
+    {
+     "name": "Thom",
+     "xttvId": null
+    }
+   ],
    "aufstellungGast": [],
    "partien": []
   },
@@ -2726,7 +2762,16 @@
    "punkteHeim": null,
    "punkteGast": null,
    "aufstellungHeim": [],
-   "aufstellungGast": [],
+   "aufstellungGast": [
+    {
+     "name": "Thierry",
+     "xttvId": null
+    },
+    {
+     "name": "Thom",
+     "xttvId": null
+    }
+   ],
    "partien": []
   },
   {
@@ -2825,7 +2870,16 @@
    "bestaetigt": false,
    "punkteHeim": null,
    "punkteGast": null,
-   "aufstellungHeim": [],
+   "aufstellungHeim": [
+    {
+     "name": "Thierry",
+     "xttvId": null
+    },
+    {
+     "name": "Thom",
+     "xttvId": null
+    }
+   ],
    "aufstellungGast": [],
    "partien": []
   },
@@ -2886,7 +2940,16 @@
    "punkteHeim": null,
    "punkteGast": null,
    "aufstellungHeim": [],
-   "aufstellungGast": [],
+   "aufstellungGast": [
+    {
+     "name": "Thierry",
+     "xttvId": null
+    },
+    {
+     "name": "Thom",
+     "xttvId": null
+    }
+   ],
    "partien": []
   },
   {
@@ -2985,7 +3048,16 @@
    "bestaetigt": false,
    "punkteHeim": null,
    "punkteGast": null,
-   "aufstellungHeim": [],
+   "aufstellungHeim": [
+    {
+     "name": "Thierry",
+     "xttvId": null
+    },
+    {
+     "name": "Thom",
+     "xttvId": null
+    }
+   ],
    "aufstellungGast": [],
    "partien": []
   },

@@ -1,6 +1,6 @@
 {
  "quelle": "doeb-termine/data/termine.json",
- "stand": "2026-12-16T14:53:17Z",
+ "stand": "2026-12-18T10:17:02Z",
  "bewerbe": {
   "w1": [
    {
@@ -15,7 +15,88 @@
     ]
    }
   ],
-  "w2": [],
+  "w2": [
+   {
+    "durchgang": 2,
+    "runde": 2,
+    "datum": "2027-01-22",
+    "gegner": "NFS14",
+    "spieler": [
+     "Thierry",
+     "Thom"
+    ]
+   },
+   {
+    "durchgang": 2,
+    "runde": 3,
+    "datum": "2027-01-29",
+    "gegner": "GEB2",
+    "spieler": [
+     "Norbert",
+     "Thom"
+    ]
+   },
+   {
+    "durchgang": 2,
+    "runde": 4,
+    "datum": "2027-02-16",
+    "gegner": "SKFL21",
+    "spieler": [
+     "Thierry",
+     "Thom"
+    ]
+   },
+   {
+    "durchgang": 2,
+    "runde": 5,
+    "datum": "2027-02-26",
+    "gegner": "OLYM9",
+    "spieler": [
+     "Norbert",
+     "Thom"
+    ]
+   },
+   {
+    "durchgang": 2,
+    "runde": 6,
+    "datum": "2027-03-04",
+    "gegner": "EDEN13",
+    "spieler": [
+     "Thierry",
+     "Thom"
+    ]
+   },
+   {
+    "durchgang": 2,
+    "runde": 7,
+    "datum": "2027-03-19",
+    "gegner": "SGPF13",
+    "spieler": [
+     "Thierry",
+     "Thom"
+    ]
+   },
+   {
+    "durchgang": 2,
+    "runde": 8,
+    "datum": "2027-04-01",
+    "gegner": "LSV13",
+    "spieler": [
+     "Thierry",
+     "Thom"
+    ]
+   },
+   {
+    "durchgang": 2,
+    "runde": 9,
+    "datum": "2027-04-16",
+    "gegner": "TYR1",
+    "spieler": [
+     "Thierry",
+     "Thom"
+    ]
+   }
+  ],
   "v1": [],
   "v2": [],
   "cupc": [
