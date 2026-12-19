@@ -448,9 +448,9 @@
    "datum": "2026-12-18",
    "heim": "DOEB3",
    "gast": "HAK2",
-   "status": "geplant",
-   "punkteHeim": null,
-   "punkteGast": null
+   "status": "gespielt",
+   "punkteHeim": 5,
+   "punkteGast": 5
   },
   {
    "durchgang": 2,
