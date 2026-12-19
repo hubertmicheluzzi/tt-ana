@@ -1,6 +1,6 @@
 {
  "format": "tt-ana/1",
- "stand": "2026-12-13T20:07:08Z",
+ "stand": "2026-12-19T10:54:43Z",
  "quelle": "xttv-api",
  "saison": "2026/27",
  "bewerb": "wdoeb2",
@@ -9665,15 +9665,190 @@
    "heim": "MAR1",
    "gast": "SGWF5",
    "platztausch": false,
-   "status": "geplant",
+   "status": "gespielt",
    "verschobenVon": null,
    "kampflos": null,
-   "bestaetigt": false,
-   "punkteHeim": null,
-   "punkteGast": null,
-   "aufstellungHeim": [],
-   "aufstellungGast": [],
-   "partien": []
+   "bestaetigt": true,
+   "punkteHeim": 6,
+   "punkteGast": 1,
+   "aufstellungHeim": [
+    {
+     "name": "Arne",
+     "xttvId": null
+    },
+    {
+     "name": "Manuel",
+     "xttvId": null
+    },
+    {
+     "name": "Lorenz",
+     "xttvId": null
+    }
+   ],
+   "aufstellungGast": [
+    {
+     "name": "Erwin",
+     "xttvId": null
+    },
+    {
+     "name": "Taro",
+     "xttvId": null
+    },
+    {
+     "name": "Djordje",
+     "xttvId": null
+    }
+   ],
+   "partien": [
+    {
+     "nr": "I",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Arne",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Erwin",
+       "xttvId": null
+      }
+     ],
+     "saetze": "3:0",
+     "saetzeDetail": null,
+     "sieger": "heim",
+     "ersatz": null
+    },
+    {
+     "nr": "II",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Manuel",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Taro",
+       "xttvId": null
+      }
+     ],
+     "saetze": "3:0",
+     "saetzeDetail": null,
+     "sieger": "heim",
+     "ersatz": null
+    },
+    {
+     "nr": "III",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Lorenz",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Djordje",
+       "xttvId": null
+      }
+     ],
+     "saetze": "3:0",
+     "saetzeDetail": null,
+     "sieger": "heim",
+     "ersatz": null
+    },
+    {
+     "nr": "IIIA",
+     "art": "Doppel",
+     "heim": [
+      {
+       "name": "Arne",
+       "xttvId": null
+      },
+      {
+       "name": "Lorenz",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Taro",
+       "xttvId": null
+      },
+      {
+       "name": "Djordje",
+       "xttvId": null
+      }
+     ],
+     "saetze": "3:2",
+     "saetzeDetail": null,
+     "sieger": "heim",
+     "ersatz": null
+    },
+    {
+     "nr": "IV",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Arne",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Taro",
+       "xttvId": null
+      }
+     ],
+     "saetze": "0:3",
+     "saetzeDetail": null,
+     "sieger": "gast",
+     "ersatz": null
+    },
+    {
+     "nr": "V",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Lorenz",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Erwin",
+       "xttvId": null
+      }
+     ],
+     "saetze": "3:0",
+     "saetzeDetail": null,
+     "sieger": "heim",
+     "ersatz": null
+    },
+    {
+     "nr": "VI",
+     "art": "Einzel",
+     "heim": [
+      {
+       "name": "Manuel",
+       "xttvId": null
+      }
+     ],
+     "gast": [
+      {
+       "name": "Djordje",
+       "xttvId": null
+      }
+     ],
+     "saetze": "3:1",
+     "saetzeDetail": null,
+     "sieger": "heim",
+     "ersatz": null
+    }
+   ]
   },
   {
    "id": 456288,
