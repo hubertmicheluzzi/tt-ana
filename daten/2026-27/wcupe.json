@@ -1,6 +1,6 @@
 {
  "format": "tt-ana/1",
- "stand": "2026-12-19T10:54:53Z",
+ "stand": "2026-12-22T22:14:29Z",
  "quelle": "xttv-api",
  "saison": "2026/27",
  "bewerb": "wcupe",
@@ -3245,7 +3245,7 @@
    "status": "gespielt",
    "verschobenVon": null,
    "kampflos": null,
-   "bestaetigt": false,
+   "bestaetigt": true,
    "punkteHeim": 4,
    "punkteGast": 1,
    "aufstellungHeim": [
@@ -3521,6 +3521,26 @@
      "ersatz": null
     }
    ]
+  },
+  {
+   "id": 455563,
+   "durchgang": 1,
+   "runde": 4,
+   "datum": "2026-12-31",
+   "zeit": "19:00",
+   "datumGenau": true,
+   "heim": "EDEN2",
+   "gast": "NFS1",
+   "platztausch": false,
+   "status": "geplant",
+   "verschobenVon": null,
+   "kampflos": null,
+   "bestaetigt": false,
+   "punkteHeim": null,
+   "punkteGast": null,
+   "aufstellungHeim": [],
+   "aufstellungGast": [],
+   "partien": []
   }
  ],
  "tabellen": [],
