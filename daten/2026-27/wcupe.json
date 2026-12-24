@@ -1,6 +1,6 @@
 {
  "format": "tt-ana/1",
- "stand": "2026-12-22T22:14:29Z",
+ "stand": "2026-12-24T12:40:02Z",
  "quelle": "xttv-api",
  "saison": "2026/27",
  "bewerb": "wcupe",
@@ -3526,7 +3526,7 @@
    "id": 455563,
    "durchgang": 1,
    "runde": 4,
-   "datum": "2026-12-31",
+   "datum": "2027-01-07",
    "zeit": "19:00",
    "datumGenau": true,
    "heim": "EDEN2",
