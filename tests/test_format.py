@@ -1,20 +1,17 @@
 """Tests für tt-ana/1: python3 -m unittest discover tests"""
-import copy, json, os, sys, unittest
-HIER = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, os.path.join(HIER, "..", "tools"))
-from ttana_format import pruefe, lade_konfiguration
+import copy, unittest
+from eingefroren import konfiguration, lade
+from ttana_format import pruefe
 
 class Format(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.bewerbe, _ = lade_konfiguration(os.path.join(HIER, "..", "konfiguration", "2026-27.json"))
-        with open(os.path.join(HIER, "..", "daten", "2026-27", "w1.json"), encoding="utf-8") as f:
-            cls.w1 = json.load(f)
+        cls.bewerbe, _ = konfiguration()
+        cls.w1 = lade("w1")
 
     def test_echte_daten_ohne_fehler(self):
         for bid in ("w1", "w2", "v1", "v2", "cupc"):
-            with open(os.path.join(HIER, "..", "daten", "2026-27", f"{bid}.json"), encoding="utf-8") as f:
-                F, _ = pruefe(json.load(f), self.bewerbe[bid])
+            F, _ = pruefe(lade(bid), self.bewerbe[bid])
             self.assertEqual(F, [], bid)
 
     def _fehler(self, aendern):

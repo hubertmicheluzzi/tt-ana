@@ -1,19 +1,20 @@
-import json, os, sys, unittest
+import unittest
+from unittest import mock
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-sys.path.insert(0, os.path.join(ROOT, 'tools'))
+from eingefroren import DATEN, konfiguration, lade
 import analyse
-from ttana_format import lade_konfiguration
 
 
 class TestAnalyse(unittest.TestCase):
+    def setUp(self):
+        p = mock.patch.object(analyse, 'ROOT', DATEN)      # Spielstärke-Liste ebenfalls eingefroren
+        p.start()
+        self.addCleanup(p.stop)
+
     def test_zusammenfassung_ohne_interna(self):
-        bewerbe, k = lade_konfiguration(os.path.join(ROOT, 'konfiguration', '2026-27.json'))
+        bewerbe, k = konfiguration()
         for bid in bewerbe:
-            pfad = os.path.join(ROOT, 'daten', '2026-27', f'{bid}.json')
-            if not os.path.exists(pfad):
-                continue
-            d = json.load(open(pfad, encoding='utf-8'))
+            d = lade(bid)
             t = analyse.zusammenfassung(bid, bewerbe[bid], k, d, '2026-12-01')
             self.assertIn(d['fokus'], t)
             self.assertNotIn('xttvId', t)
@@ -27,19 +28,17 @@ class TestAnalyse(unittest.TestCase):
         self.assertIn('<li>a &amp; b</li>', h)
 
     def test_spielstaerke_v1(self):
-        bewerbe, k = lade_konfiguration(os.path.join(ROOT, 'konfiguration', '2026-27.json'))
-        d = json.load(open(os.path.join(ROOT, 'daten', '2026-27', 'v1.json'), encoding='utf-8'))
+        bewerbe, k = konfiguration()
+        d = lade('v1')
         t = analyse.spielstaerke_text(bewerbe['v1'], d, '2026-27')
         self.assertIn('Erik + Georg + Richi = 47189', t)   # Huberts Beispiel: nicht erlaubt
         self.assertIn('45500', t)
 
     def test_durchgang_v1(self):
         # echter Fall 16.12.2026: DÖB 1 hat DG1 mit R11 beendet, R7 spielfrei, Klasse 54 von 55
-        bewerbe, k = lade_konfiguration(os.path.join(ROOT, 'konfiguration', '2026-27.json'))
-        d = json.load(open(os.path.join(ROOT, 'daten', '2026-27', 'v1.json'), encoding='utf-8'))
+        bewerbe, k = konfiguration()
+        d = lade('v1')
         t = analyse.zusammenfassung('v1', bewerbe['v1'], k, d, '2026-12-16')
-        if '16.12.2026' not in t:
-            self.skipTest('Daten von V1 haben sich seit dem 16.12. geändert')
         self.assertIn('DURCHGANG: 1. Durchgang für DÖB 1 abgeschlossen (10 von 10 Spielen, R7 spielfrei', t)
         self.assertIn('KLASSE: 1. Durchgang zu 54 von 55 Spielen gespielt', t)
         self.assertIn('Tabelle vorläufig', t)
