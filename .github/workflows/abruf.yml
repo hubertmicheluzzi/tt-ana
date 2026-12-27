@@ -13,6 +13,10 @@ concurrency:
   group: abruf
   cancel-in-progress: false
 
+# Rot (und damit eine Mail) nur, wenn jemand etwas tun muss: Test gescheitert, Absturz, ungültige Daten, Schlüssel ungültig
+# oder XTTV länger als 24 Stunden nicht erreichbar. Ein kurzer Ausfall von XTTV bleibt grün (Hinweis auf der Steuerseite).
+# tools/schritt.py zeigt bei einem Fehler die erste Fehlerzeile ganz oben auf der Seite des Laufs.
+
 jobs:
   abruf:
     runs-on: ubuntu-latest
@@ -21,11 +25,11 @@ jobs:
     steps:
       - uses: actions/checkout@v5
       - name: Tests
-        run: python3 -m unittest discover -s tests
+        run: python3 tools/schritt.py Tests python3 -W ignore -m unittest discover -b -s tests
       - name: Daten holen (nur Bewerbe mit datenweg "action")
         env:
           WTTV_API_KEY: ${{ secrets.WTTV_API_KEY }}
-        run: python3 tools/xttv_abruf.py --ausfuehren
+        run: python3 tools/schritt.py "Daten holen" python3 tools/xttv_abruf.py --ausfuehren
       - name: W1, W2, V1, V2 aus doeb-termine holen (Mac mini schreibt dorthin)
         if: env.DOEB_TOKEN != ''
         uses: actions/checkout@v5
@@ -36,15 +40,15 @@ jobs:
       - name: W1, W2, V1, V2 umwandeln
         run: |
           if [ -d _doeb/data ]; then
-            python3 tools/umwandeln_alt.py --doeb _doeb/data --ausfuehren
+            python3 tools/schritt.py "W1, W2, V1, V2 umwandeln" python3 tools/umwandeln_alt.py --doeb _doeb/data --ausfuehren
             if [ -f _doeb/status/macmini.json ]; then mkdir -p daten/status && cp _doeb/status/macmini.json daten/status/macmini.json; fi
           else
             echo "doeb-termine nicht lesbar (Secret DOEB_TERMINE_TOKEN fehlt) - W1, W2, V1, V2 bleiben unverändert."
           fi
       - name: Daten prüfen
-        run: python3 tools/pruefe_daten.py daten/2026-27/*.json
+        run: python3 tools/schritt.py "Daten prüfen" python3 tools/pruefe_daten.py daten/2026-27/*.json
       - name: LIVE-Seiten erzeugen
-        run: python3 tools/gen_live.py --ausfuehren
+        run: python3 tools/schritt.py "Seiten erzeugen" python3 tools/gen_live.py --ausfuehren
       - name: Claude-Analysen für Mannschaften mit neu fertiger Runde (je ca. 10-15 Cent)
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
@@ -75,3 +79,9 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh api -X POST "repos/${{ github.repository }}/actions/workflows/veroeffentlichen.yml/dispatches" -f ref=main
+      # Erst hier rot, damit alles Übrige vorher gespeichert ist. XTTV_ROT setzt tools/xttv_abruf.py.
+      - name: Fehler beim Datenholen melden
+        if: env.XTTV_ROT != ''
+        run: |
+          echo "::error title=Daten holen::$XTTV_ROT"
+          exit 1

@@ -1,9 +1,7 @@
-import copy, json, math, os, sys, unittest
+import copy, math, unittest
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-sys.path.insert(0, os.path.join(ROOT, 'tools'))
+from eingefroren import konfiguration, lade, vorlage
 import gen_live
-from ttana_format import lade_konfiguration
 
 
 def spiel(dg, r, heim, gast, a, b):
@@ -14,10 +12,10 @@ def spiel(dg, r, heim, gast, a, b):
 
 class TestPlayoff(unittest.TestCase):
     def setUp(self):
-        self.bewerbe, self.k = lade_konfiguration(os.path.join(ROOT, 'konfiguration', '2026-27.json'))
+        self.bewerbe, self.k = konfiguration()
         self.konf = self.bewerbe['ugaen1']
         self.punkte = self.k['verbaende']['oettv']['punkte']
-        d = json.load(open(os.path.join(ROOT, 'daten', '2026-27', 'ugaen1.json'), encoding='utf-8'))
+        d = lade('ugaen1')
         # 1. Durchgang fertig spielen: Heim gewinnt 6:4
         for s in d['spiele']:
             if s['status'] != 'gespielt':
@@ -46,7 +44,7 @@ class TestPlayoff(unittest.TestCase):
         self.assertEqual(eig['bonus'], math.ceil(dg1_p / 2))
         self.assertEqual(eig['punkte'], math.ceil(dg1_p / 2) + 3 + 2)
         self.assertIn('Play-off', quelle)
-        html, info = gen_live.bauen('ugaen1', self.konf, self.k, d, open(os.path.join(ROOT, 'vorlagen', 'live.html'), encoding='utf-8').read(), self.bewerbe)
+        html, info = gen_live.bauen('ugaen1', self.konf, self.k, d, vorlage(), self.bewerbe)
         self.assertIn('Bonus', html)
         self.assertEqual(info['punkte'], eig['punkte'])
 

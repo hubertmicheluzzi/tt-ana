@@ -23,8 +23,10 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  # Auch nach einem roten Abruf veröffentlichen: im Repo liegt immer der letzte gute Stand, und die Steuerseite soll
+  # einen längeren Ausfall von XTTV anzeigen.
   veroeffentlichen:
-    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion != 'cancelled'
     runs-on: ubuntu-latest
     environment:
       name: github-pages

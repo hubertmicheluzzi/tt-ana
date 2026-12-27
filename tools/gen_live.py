@@ -19,7 +19,7 @@ from datetime import date
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from ttana_format import lade_konfiguration, pruefe
-import steuerseite, cup_baum, archiv_seite, verlauf_seite, regeln_seite, konfig_seite, uebersicht_seite, analyse_stand
+import xttv_status, steuerseite, cup_baum, archiv_seite, verlauf_seite, regeln_seite, konfig_seite, uebersicht_seite, analyse_stand
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 WTAG = ['Mo.', 'Di.', 'Mi.', 'Do.', 'Fr.', 'Sa.', 'So.']
@@ -571,12 +571,13 @@ def main():
         if os.path.exists(status_pfad):
             with open(status_pfad, encoding='utf-8') as f:
                 geraet = json.load(f)
+        xttv = xttv_status.lies(os.path.join(ROOT, 'daten', 'status', 'xttv.json'))
         analysen = {}
         for b in infos:
             st = analyse_stand.lies(os.path.join(ziel, f'analyse_{b}.html'))
             if st:
                 analysen[b] = analyse_stand.kurz_datum(st[1])
-        dateien['index.html'] = steuerseite.bauen(infos, k_saison, bewerbe, alle, pruef, farben, geraet, analysen)
+        dateien['index.html'] = steuerseite.bauen(infos, k_saison, bewerbe, alle, pruef, farben, geraet, analysen, xttv)
         dateien['archiv.html'] = archiv_seite.bauen(archive, k_saison, bewerbe, farben, ziel, analysen)
         dateien['verlauf.html'] = verlauf_seite.bauen(alle, bewerbe, k_saison)
         dateien['regeln.html'] = regeln_seite.bauen(bewerbe, k_saison)

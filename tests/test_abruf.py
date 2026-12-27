@@ -1,16 +1,15 @@
 """Tests für tools/xttv_abruf.py mit Offline-XML (tests/xml)."""
-import json, os, sys, unittest
-HIER = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, os.path.join(HIER, "..", "tools"))
+import json, unittest
+from eingefroren import XML, konfiguration
 import xttv_abruf as A
-from ttana_format import pruefe, lade_konfiguration
+from ttana_format import pruefe
 
 
 class Abruf(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.bewerbe, _ = lade_konfiguration(os.path.join(HIER, "..", "konfiguration", "2026-27.json"))
-        cls.daten, cls.gelesen = A.abrufen("cupc", cls.bewerbe["cupc"], A.Quelle(os.path.join(HIER, "xml")), None)
+        cls.bewerbe, _ = konfiguration()
+        cls.daten, cls.gelesen = A.abrufen("cupc", cls.bewerbe["cupc"], A.Quelle(XML), None)
 
     def test_ohne_fehler(self):
         self.assertEqual(pruefe(self.daten, self.bewerbe["cupc"])[0], [])

@@ -1,26 +1,20 @@
-"""Tests für tools/gen_live.py mit den Daten im Repo."""
-import json, os, sys, unittest
-HIER = os.path.dirname(os.path.abspath(__file__))
-ROOT = os.path.join(HIER, "..")
-sys.path.insert(0, os.path.join(ROOT, "tools"))
+"""Tests für tools/gen_live.py mit eingefrorenen Daten (tests/daten)."""
+import os, unittest
+from eingefroren import ROOT, konfiguration, lade, vorlage
 import gen_live as G
 import steuerseite as ST
 import cup_baum as CB
 from ttana_format import pruefe
-from ttana_format import lade_konfiguration
 
 
 class GenLive(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.bewerbe, cls.k = lade_konfiguration(os.path.join(ROOT, "konfiguration", "2026-27.json"))
-        cls.vorlage = open(os.path.join(ROOT, "vorlagen", "live.html"), encoding="utf-8").read()
+        cls.bewerbe, cls.k = konfiguration()
+        cls.vorlage = vorlage()
         cls.erg = {}
         for bid, konf in cls.bewerbe.items():
-            pfad = os.path.join(ROOT, "daten", "2026-27", f"{bid}.json")
-            if os.path.exists(pfad):
-                d = json.load(open(pfad, encoding="utf-8"))
-                cls.erg[bid] = G.bauen(bid, konf, cls.k, d, cls.vorlage, cls.bewerbe)
+            cls.erg[bid] = G.bauen(bid, konf, cls.k, lade(bid), cls.vorlage, cls.bewerbe)
 
     def test_kontrolle_gegen_tabelle(self):
         # Punkte und Spielpunkte des Fokus-Teams müssen zur Tabellenzeile passen
@@ -38,10 +32,7 @@ class GenLive(unittest.TestCase):
 
     def test_zweimal_gleich(self):
         for bid, konf in self.bewerbe.items():
-            if bid in self.erg:
-                with open(os.path.join(ROOT, "daten", "2026-27", f"{bid}.json"), encoding="utf-8") as f:
-                    d = json.load(f)
-                self.assertEqual(G.bauen(bid, konf, self.k, d, self.vorlage, self.bewerbe)[0], self.erg[bid][0])
+            self.assertEqual(G.bauen(bid, konf, self.k, lade(bid), self.vorlage, self.bewerbe)[0], self.erg[bid][0])
 
     def test_tabelle_oettv_reihung(self):
         d = {"spiele": [
@@ -56,8 +47,7 @@ class GenLive(unittest.TestCase):
     def test_steuerseite(self):
         alle, pr, fa = {}, {}, {}
         for bid in self.erg:
-            with open(os.path.join(ROOT, "daten", "2026-27", f"{bid}.json"), encoding="utf-8") as f:
-                alle[bid] = json.load(f)
+            alle[bid] = lade(bid)
             pr[bid] = pruefe(alle[bid], self.bewerbe[bid])
             fa[bid] = G.farbe(self.bewerbe[bid], self.k["verbaende"][self.bewerbe[bid]["verband"]])
         seite = ST.bauen({b: i for b, (_, i) in self.erg.items()}, self.k, self.bewerbe, alle, pr, fa)
@@ -73,8 +63,7 @@ class GenLive(unittest.TestCase):
     def test_cup_baum(self):
         k = self.bewerbe["cupc"]
         self.assertEqual(len(k["auslosung"]), 16)
-        with open(os.path.join(ROOT, "daten", "2026-27", "cupc.json"), encoding="utf-8") as f:
-            d = json.load(f)
+        d = lade("cupc")
         seiten = CB.bauen(d, k, self.k["saison"])
         self.assertEqual(set(seiten), {"cupc_baum.html", "cupc_baum_handy.html"})
         for name, html in seiten.items():
@@ -90,11 +79,11 @@ class GenLive(unittest.TestCase):
         self.assertTrue(all(s["heim"] in teams and s["gast"] in teams for s in r1))
 
     def test_archiv_schnitt(self):
-        with open(os.path.join(ROOT, "daten", "2026-27", "ugaen1.json"), encoding="utf-8") as f:
-            d = json.load(f)
+        d = lade("ugaen1")
         k = self.bewerbe["ugaen1"]
         runden = G.archiv_runden(d, k)
-        self.assertEqual([r["r"] for r in runden], list(range(1, 10)))
+        # R10 ist gespielt, aber noch nicht bestätigt: fehlt im Archiv, auch wenn R11 schon bestätigt ist
+        self.assertEqual([r["r"] for r in runden], [1, 2, 3, 4, 5, 6, 7, 8, 9, 11])
         # nach Runde 5: 5 Spiele, 10 Punkte, Rang 9 (wie im alten UGÄNAna-Archiv)
         r5 = runden[4]
         _, i = G.bauen("ugaen1", k, self.k, G.schnitt(d, r5["dg"], r5["r"], r5["datum"]), self.vorlage, self.bewerbe,
@@ -104,8 +93,6 @@ class GenLive(unittest.TestCase):
     def test_archiv_alt_ohne_nachnamen(self):
         # die übernommenen 2025/26-Seiten dürfen keine eigenen Nachnamen mehr im Text haben
         import glob, re
-        sys.path.insert(0, os.path.join(ROOT, "tools"))
-        import archiv_alt as A
         for f in glob.glob(os.path.join(ROOT, "seiten", "ar2526_*.html")):
             s = open(f, encoding="utf-8").read()
             self.assertIn('content="noindex', s, f)

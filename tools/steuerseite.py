@@ -11,6 +11,8 @@ Wird von gen_live.py aufgerufen.
 """
 import html, json
 
+from xttv_status import ROT_STUNDEN
+
 LAUF_TAGE = 2      # so lange nach dem Spieltag darf ein Ergebnis fehlen, bevor die Ampel gelb wird
 ROT_TAGE = 7       # ab so vielen Tagen ohne Ergebnis wird sie rot
 
@@ -36,7 +38,7 @@ def termine(daten, konf):
 ANALYSE_URL = 'https://github.com/hubertmicheluzzi/tt-ana/actions/workflows/analyse.yml'
 
 
-def bauen(infos, k_saison, bewerbe, alle_daten, pruefungen, farben, geraet=None, analysen=()):
+def bauen(infos, k_saison, bewerbe, alle_daten, pruefungen, farben, geraet=None, analysen=(), xttv=None):
     """infos/alle_daten/pruefungen/farben: dict je Bewerb-id. pruefungen = (fehler, warnungen)."""
     ids = list(infos)
     # ---------- Teil A: Konfiguration je Verband
@@ -77,7 +79,9 @@ def bauen(infos, k_saison, bewerbe, alle_daten, pruefungen, farben, geraet=None,
     js = {'bewerbe': {}, 'termine': [], 'lauf': LAUF_TAGE, 'rot': ROT_TAGE,
           # nur Ampelfarben und Uhrzeit, keine Details (die bleiben privat in Nextcloud)
           'geraet': {'zeit': geraet.get('zeit'), 'bereiche': {k: v for k, v in geraet.get('bereiche', {}).items()
-                                                               if v in ('gruen', 'gelb', 'rot')}} if geraet else None}
+                                                               if v in ('gruen', 'gelb', 'rot')}} if geraet else None,
+          # XTTV-API: letzter gelungener Abruf und Beginn eines Ausfalls (xttv_status.py)
+          'xttv': {'erfolg': xttv.get('letzterErfolg'), 'seit': xttv.get('ausfallSeit'), 'rot': ROT_STUNDEN} if xttv else None}
     for bid in ids:
         k, d = bewerbe[bid], alle_daten[bid]
         fehler, _ = pruefungen[bid]
@@ -129,6 +133,7 @@ a.knopf:hover{background:var(--f);color:#fff} .knopf.aus{border-color:var(--line
 <div class="gesamt"><span class="amp grau" id="amp-gesamt"></span><div><b id="gesamt-text">Status wird geprüft …</b>
 <ul id="meldungen"></ul></div></div>
 <div class="zeile" id="geraet"><span class="amp grau" id="amp-geraet"></span><span id="geraet-text">Mac mini: noch kein Statusbericht.</span></div>
+<div class="zeile"><span class="amp grau" id="amp-xttv"></span><span id="xttv-text">XTTV: noch keine Meldung.</span></div>
 
 <h2>A · Mannschaften dieser Saison</h2>
 __TEIL_A__
@@ -141,7 +146,7 @@ __KARTEN__</div>
 <p class="leer" style="margin:-4px 0 8px">Meisterschaft und Cup, die nächsten 10 Spiele.</p>
 <table><thead><tr><th>Datum</th><th>Team</th><th class="c">H/A</th><th>Gegner</th></tr></thead><tbody id="termine"></tbody></table>
 
-<p class="fuss">Mac mini: gelb, wenn er sich seit mehr als 18 Stunden nicht gemeldet hat, rot nach 36 Stunden. Ampel: grün = alles aktuell · gelb = ein Ergebnis fehlt seit mehr als 2 Tagen · rot = seit mehr als 7 Tagen oder die Daten sind fehlerhaft.</p>
+<p class="fuss">Mac mini: gelb, wenn er sich seit mehr als 18 Stunden nicht gemeldet hat, rot nach 36 Stunden. XTTV: gelb, wenn die Schnittstelle beim letzten Abruf nicht erreichbar war, rot nach mehr als 24 Stunden. Ampel: grün = alles aktuell · gelb = ein Ergebnis fehlt seit mehr als 2 Tagen · rot = seit mehr als 7 Tagen oder die Daten sind fehlerhaft.</p>
 </main>
 <script>
 const D=__DATEN__;
@@ -174,6 +179,18 @@ if(D.geraet&&D.geraet.zeit){
   document.getElementById('geraet-text').innerHTML='Mac mini · '+Object.entries(D.geraet.bereiche).map(([k,v])=>
     '<span class="mini"><span class="amp '+v+'"></span>'+esc(NAMEN[k]||k)+'</span>').join(' ')+
     ' <span class="dim2">· Meldung vor '+(std<1?'weniger als 1':std)+' Std.</span>';
+  if(RANG[st]>RANG[gesamt])gesamt=st;
+}
+if(D.xttv){
+  const zeit=iso=>{if(!iso)return 'unbekannt';const t=new Date(iso),z=n=>String(n).padStart(2,'0');
+    return WT[t.getDay()]+' '+z(t.getDate())+'.'+z(t.getMonth()+1)+'., '+z(t.getHours())+':'+z(t.getMinutes())+' Uhr';};
+  let st='gruen',text='XTTV · letzter Abruf '+zeit(D.xttv.erfolg);
+  if(D.xttv.seit){
+    st=(Date.now()-new Date(D.xttv.seit))/36e5>D.xttv.rot?'rot':'gelb';
+    text='XTTV nicht erreichbar, letzter Stand von '+zeit(D.xttv.erfolg);meld.push(text+'.');
+  }
+  document.getElementById('amp-xttv').className='amp '+st;
+  document.getElementById('xttv-text').textContent=text;
   if(RANG[st]>RANG[gesamt])gesamt=st;
 }
 document.getElementById('amp-gesamt').className='amp '+gesamt;

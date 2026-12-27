@@ -9,13 +9,20 @@
 Testmodus (Standard): zeigt nur, was entstehen würde. Scharf: --ausfuehren
 Ohne Netz testen:     --offline <ordner> liest <bewerb>_results.xml und game_<id>.xml aus dem Ordner.
 
+Fehler und Ausfälle:
+- XTTV antwortet nicht: nach etwa 1-2 Minuten aufgeben, alte Daten behalten, kein Fehler (siehe xttv_status.py).
+- Rot nur bei echten Fehlern (ungültige Daten, falscher Schlüssel, Absturz) oder Ausfall über 24 Stunden. In der Action
+  kommt der Grund als XTTV_ROT in die Umgebung: der Lauf speichert zuerst alles Übrige und endet erst im letzten Schritt rot.
+
 Aufruf: python3 tools/xttv_abruf.py [--bewerb ugaen1] [--ausfuehren] [--offline tests/xml]
 """
-import argparse, json, os, sys, time, urllib.parse, urllib.request
+import argparse, http.client, json, os, sys, time, urllib.error, urllib.parse, urllib.request
 import xml.etree.ElementTree as ET
 from datetime import datetime, timezone
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import xttv_status
+from schritt import meldung
 from ttana_format import FORMAT, pruefe, lade_konfiguration
 
 BASE = "https://oettv.xttv.at/xml/v1/"
@@ -24,11 +31,25 @@ HIER = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HIER)
 
 
+GEDULD = 90   # Sekunden, die ein Lauf insgesamt mit vergeblichen Versuchen verbringt; danach nichts mehr abfragen
+
+
+class NichtErreichbar(RuntimeError):
+    """XTTV antwortet nicht (Netz, Zeitüberschreitung, Serverstörung): vorübergehend, kein Programmfehler."""
+
+
+def voruebergehend(e):
+    if isinstance(e, urllib.error.HTTPError):
+        return e.code >= 500 or e.code == 429      # 401/403 usw.: Schlüssel oder Sperre, da muss jemand hinschauen
+    return isinstance(e, (OSError, http.client.HTTPException))   # URLError und TimeoutError sind OSError
+
+
 class Quelle:
     def __init__(self, offline=None):
         self.offline = offline
         self.key = os.environ.get("WTTV_API_KEY", "").strip()
         self.abfragen = 0
+        self.vergeblich = 0.0
 
     def xml(self, methode, bewerb=None, **params):
         if self.offline:
@@ -41,17 +62,26 @@ class Quelle:
             raise RuntimeError("WTTV_API_KEY fehlt (GitHub: Settings > Secrets and variables > Actions)")
         q = urllib.parse.urlencode({"apikey": self.key, **params})
         req = urllib.request.Request(BASE + methode + ".php?" + q, headers=UA)
-        letzter = None
+        if self.vergeblich >= GEDULD:
+            raise NichtErreichbar(f"{methode} nicht abgefragt (XTTV antwortet nicht)")
+        letzter, netz = None, False
         for versuch in range(3):
+            beginn = time.monotonic()
             try:
                 with urllib.request.urlopen(req, timeout=30) as r:
-                    self.abfragen += 1
-                    time.sleep(0.3)
-                    return ET.fromstring(r.read())
+                    baum = ET.fromstring(r.read())
+                self.abfragen += 1
+                time.sleep(0.3)
+                return baum
             except Exception as e:  # URL enthält den Schlüssel: nur Fehlerart ausgeben
                 letzter = type(e).__name__ + (f": HTTP {e.code}" if hasattr(e, "code") else "")
-                time.sleep(3 * (versuch + 1))
-        raise RuntimeError(f"{methode} fehlgeschlagen ({letzter})")
+                netz = voruebergehend(e)
+                if versuch < 2:
+                    time.sleep(3 * (versuch + 1))
+                self.vergeblich += time.monotonic() - beginn
+                if self.vergeblich >= GEDULD:
+                    break
+        raise (NichtErreichbar if netz else RuntimeError)(f"{methode} fehlgeschlagen ({letzter})")
 
 
 def x(el, tag):
@@ -248,16 +278,26 @@ def main():
     auswahl = a.bewerb or [b for b, k in bewerbe.items() if k.get("datenweg") == "action"]
     quelle = Quelle(a.offline)
     ziel = os.path.join(ROOT, "daten", a.saison)
-    ok = fehler = 0
+    ok, fehler, stumm = 0, [], []
     for bid in auswahl:
         konf = bewerbe[bid]
+        if not konf.get("leagueId"):
+            print(f"  {bid}: noch keine Liga-Nummer (wartet auf die Auslosung)")
+            continue
         pfad = os.path.join(ziel, f"{bid}.json")
         alt = json.load(open(pfad, encoding="utf-8")) if os.path.exists(pfad) else None
         try:
             neu, gelesen = abrufen(bid, konf, quelle, alt)
+        except NichtErreichbar as e:
+            print(f"  {bid}: nicht erreichbar, alter Stand bleibt ({e})")
+            stumm.append(bid)
+            continue
         except Exception as e:
-            print(f"  {bid}: FEHLER {e}")
-            fehler += 1
+            print(f"  {bid}: FEHLER {type(e).__name__}: {e}")
+            fehler.append(f"{bid}: {type(e).__name__}: {e}")
+            continue
+        if not neu["spiele"] and not alt:
+            print(f"  {bid}: die Liga hat in XTTV noch keine Spiele")
             continue
         F, W = pruefe(neu, konf)
         vergleich = lambda d: {k: v for k, v in (d or {}).items() if k != "stand"}
@@ -266,7 +306,7 @@ def main():
               f"{len(F)} Fehler, {len(W)} Warnungen, {'geändert' if geaendert else 'unverändert'}")
         for t in F: print("     FEHLER ", t)
         if F:
-            fehler += 1
+            fehler.append(f"{bid}: ungültige Daten: {F[0]}")
             continue
         if a.ausfuehren and geaendert:
             os.makedirs(ziel, exist_ok=True)
@@ -274,12 +314,29 @@ def main():
                 json.dump(neu, f, ensure_ascii=False, indent=1)
                 f.write("\n")
         ok += 1
-    if not a.bewerb:
+    ausfall = bool(stumm) and quelle.abfragen == 0 and not fehler
+    if not a.bewerb and not ausfall:
         liga_ergaenzen(bewerbe, quelle, ziel, a.ausfuehren)
     if not a.ausfuehren:
         print("TESTMODUS: nichts geschrieben. Mit --ausfuehren schreiben.")
     print(f"{ok} von {len(auswahl)} Bewerben in Ordnung; {quelle.abfragen} API-Abfragen")
-    sys.exit(1 if ok == 0 else 0)
+    # Ganzer Lauf: merken, ob XTTV erreichbar ist (für die Steuerseite und die 24-Stunden-Regel)
+    if a.ausfuehren and not a.bewerb and not a.offline and (ausfall or quelle.abfragen):
+        jetzt = datetime.now(timezone.utc)
+        pfad = os.path.join(ROOT, "daten", "status", "xttv.json")
+        status = xttv_status.neu(xttv_status.lies(pfad), not ausfall, jetzt)
+        xttv_status.schreibe(pfad, status)
+        if ausfall and xttv_status.zu_lange(status, jetzt):
+            fehler.append(xttv_status.hinweis(status))
+        elif ausfall:
+            meldung("warning", "XTTV", xttv_status.hinweis(status) + ". Kein Fehler, der nächste Abruf versucht es wieder.")
+    if stumm and not ausfall:
+        meldung("warning", "XTTV", f"zeitweise nicht erreichbar, alter Stand bleibt bei: {', '.join(stumm)}")
+    if fehler and os.environ.get("GITHUB_ENV"):
+        with open(os.environ["GITHUB_ENV"], "a", encoding="utf-8") as f:
+            f.write("XTTV_ROT=" + " ".join(fehler[0].split()) + "\n")
+        fehler = []                                    # der letzte Schritt der Action endet rot
+    sys.exit(1 if fehler else 0)
 
 
 if __name__ == "__main__":

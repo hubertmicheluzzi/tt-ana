@@ -1,17 +1,15 @@
-import json, os, sys, unittest
+import unittest
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-sys.path.insert(0, os.path.join(ROOT, 'tools'))
+from eingefroren import konfiguration
 import gen_live, umwandeln_alt
 from ttana_format import pruefe
-from gen_live import lade_konfiguration
 
 PUNKTE = {'sieg': 2, 'unentschieden': 1, 'niederlage': 0, 'nichtAngetreten': 0}
 
 
 class TestLigaTabelle(unittest.TestCase):
     def setUp(self):
-        self.bewerbe, _ = lade_konfiguration(os.path.join(ROOT, 'konfiguration', '2026-27.json'))
+        self.bewerbe, _ = konfiguration()
         self.konf = self.bewerbe['w1']
         F = self.konf['fokus']
         self.termine = {'spiele': [
